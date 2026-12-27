@@ -486,7 +486,7 @@ tr.nye-det h6{margin:6px 0 4px}
 </main>
 
 <footer class="app-footer">
-  <p><strong>Actualizado 27-dic-2026.</strong> Horarios y eventos enlazados a fuentes oficiales; clima, afluencia y precios marcados con ≈ son estimaciones. Incluye Mr. &amp; Mrs. Crab (Kirkman) y tiendas cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers y Apple abierto el 1-ene). Las reservas activas se distinguen de tareas pendientes. Revalida cambios operativos en las apps oficiales. El plan funciona offline.</p>
+  <p><strong>Actualizado 27-dic-2026.</strong> Horarios y eventos enlazados a fuentes oficiales; clima, afluencia y precios marcados con ≈ son estimaciones. Incluye Mr. &amp; Mrs. Crab (Kirkman), tiendas cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers y Apple abierto el 1-ene) y dirección visible + ruta Uber/Lyft en cada restaurante. Las reservas activas se distinguen de tareas pendientes. Revalida cambios operativos en las apps oficiales. El plan funciona offline.</p>
 </footer>
 
 <!-- Navegación inferior estilo app (móvil) -->
@@ -525,9 +525,10 @@ tr.nye-det h6{margin:6px 0 4px}
 
 
 <script>
-/* ORLANDO 2027 · Datos normalizados v11.2 · actualización 27-dic-2026
+/* ORLANDO 2027 · Datos normalizados v11.3 · actualización 27-dic-2026
    + Mr. & Mrs. Crab (Kirkman) en COMIDA/AHORRO/COMIDA_DIA.
    + COMPRAS_CERCANAS: 7 tiendas/servicios más cercanos al hotel (con distancias ≈ y Apple 1-ene).
+   + UBICACIONES: dirección por restaurante/snack para buscar en Uber/Lyft (copia visible en tarjeta).
    Sin migraciones push/splice ni decisiones/reservas descartadas. */
 
 const META = {
@@ -536,7 +537,7 @@ const META = {
   "hotel": "Universal's Endless Summer Resort · Dockside Inn & Suites (7000 Universal Blvd) — Early Park Admission + shuttles a Universal y SeaWorld · sin auto",
   "clima": "Pronóstico Open-Meteo consultado 27-dic: NYE 20,9/9,7°C y casi seco. Del 1 al 11 ene el modelo varía; el 5-ene requiere revalidación por lluvia. Revisar radar 24–48 h antes.",
   "reglaOro": "Las niñas de 10 y 15 años pagan tarifa ADULTA en entradas Disney/Universal y en los restaurantes de este plan. Presupuestar 7 adultos; 8 cuando esté el abuelo.",
-  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); precios no publicados marcados como estimados"
+  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); + dirección visible y ruta Uber/Lyft en cada restaurante (UBICACIONES); precios no publicados marcados como estimados"
 };
 
 const PARQUES = {
@@ -2816,6 +2817,95 @@ const ACTIVIDADES = [
     "best": "9–10 ene 11:00–17:00"
   }
 ];
+
+/* v11.3 · Dirección de cada restaurante/snack (para buscar en Uber/Lyft).
+   Claves por id de COMIDA (r##). `dir` = texto visible; `dest` = destino para Google Maps/Uber.
+   Fuera de parques: dirección de calle real. Dentro de parques: parque + zona (el PIN es el parque). */
+const UBICACIONES = {
+  /* — Universal · dentro de parques — */
+  "r2":  { dir: "Hogsmeade · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r3":  { dir: "Lagoon · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r4":  { dir: "Dark Universe · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  "r5":  { dir: "Dark Universe · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  "r6":  { dir: "Super Nintendo World · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  "r7":  { dir: "Diagon Alley · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r8":  { dir: "Production Central · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r56": { dir: "Diagon Alley · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r79": { dir: "Springfield · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r80": { dir: "Production Central · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r81": { dir: "San Francisco · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r57": { dir: "Hogsmeade y Diagon Alley · parques Universal, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r58": { dir: "Port of Entry · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r82": { dir: "Hogsmeade · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r83": { dir: "Seuss Landing · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r84": { dir: "Port of Entry · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r59": { dir: "Celestial Park · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  "r111":{ dir: "Celestial Park · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  "r112":{ dir: "Celestial Park · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  /* — Universal CityWalk — */
+  "r9":  { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r10": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r12": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r13": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r11": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r47": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r48": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r85": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r86": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r87": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  /* — Disney · EPCOT — */
+  "r16": { dir: "America Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r52": { dir: "World Celebration · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r53": { dir: "France Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r67": { dir: "Norway Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r68": { dir: "France Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r69": { dir: "Germany Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r70": { dir: "Canada Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r71": { dir: "Japan Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r72": { dir: "American Adventure · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r122":{ dir: "France Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  /* — Disney Springs — */
+  "r31": { dir: "The Landing · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r32": { dir: "Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r33": { dir: "The Landing · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r34": { dir: "The Landing · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r35": { dir: "The Landing · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r36": { dir: "The Landing · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r37": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r38": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r60": { dir: "The Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r61": { dir: "The Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r88": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r89": { dir: "The Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r90": { dir: "The Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r91": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r92": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r93": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r94": { dir: "The Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  /* — Fuera de parques (dirección de calle real) — */
+  "r39": { dir: "Cafe Mineiro Brazilian Steakhouse · International Drive, Orlando, FL 32819", dest: "Cafe Mineiro Brazilian Steakhouse, International Drive, Orlando, FL" },
+  "r40": { dir: "Bolay Fresh Kitchen · Orlando (cerca de I-Drive), FL", dest: "Bolay Fresh Kitchen, Orlando, FL" },
+  "r41": { dir: "Chipotle / Cava · International Drive, Orlando, FL 32819", dest: "Chipotle, International Drive, Orlando, FL" },
+  "r42": { dir: "Mr. & Mrs. Crab · 3875 S Kirkman Rd, Orlando, FL 32811", dest: "3875 S Kirkman Rd, Orlando, FL 32811" },
+  "r45": { dir: "Publix Super Market · International Drive, Orlando, FL 32819", dest: "Publix, International Drive, Orlando, FL" },
+  "r46": { dir: "Golden Corral · 5535 S Kirkman Rd, Orlando, FL 32811", dest: "5535 S Kirkman Rd, Orlando, FL 32811" },
+  "r114":{ dir: "The Palm · Hard Rock Hotel, 5900 Universal Blvd, Orlando, FL 32819", dest: "Hard Rock Hotel at Universal Orlando, 5900 Universal Blvd, Orlando, FL 32819" }
+};
+/* Resuelve la ubicación: id exacto → parque. `dir` es el texto visible; `dest` el destino de ruta. */
+function UBI(item){
+  if(!item) return null;
+  if(item.id && UBICACIONES[item.id]) return UBICACIONES[item.id];
+  const map = { USF:"Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819",
+    IoA:"Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819",
+    Epic:"Epic Universe, 6400 Universal Blvd, Orlando, FL 32819",
+    EPCOT:"Epcot, 200 Epcot Center Dr, Orlando, FL 32821",
+    Springs:"Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830",
+    CityWalk:"Universal CityWalk, Orlando, FL",
+    SeaWorld:"SeaWorld Orlando, 7007 Sea World Dr, Orlando, FL 32821",
+    Otros:"Orlando, FL" };
+  const d = map[item.park];
+  return d ? { dir: (PARQUES[item.park]||item.park)+", "+d, dest: d } : null;
+}
 
 const COMIDA = [
   {
@@ -5293,8 +5383,8 @@ function dayFoodHTML(d){
   const ids = (typeof COMIDA_DIA==="object" && COMIDA_DIA[d.date]) || [];
   const items = ids.map(id=>COMIDA.find(r=>r.id===id)).filter(Boolean);
   if(!items.length) return "";
-  return `<div class="day-food"><h4>🍴 Dónde comer hoy <small>· toca 🚶 para abrir la ruta a pie en Google Maps</small></h4><ul class="tight">`
-    + items.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · ${esc(r.note)}</span> ${walkLink(r)}${resLink(r)}</li>`).join("")
+  return `<div class="day-food"><h4>🍴 Dónde comer hoy <small>· 🚶 a pie · 🚗 Uber/Lyft desde el hotel (con dirección)</small></h4><ul class="tight">`
+    + items.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · ${esc(r.note)}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${dirLine(r)?` <span class="mut">${dirLine(r)}</span>`:""}</li>`).join("")
     + `</ul></div>`;
 }
 
@@ -5469,8 +5559,18 @@ function proteinStars(n){ return "🥩".repeat(n) + `<em class="pnum">${n}/5</em
 const SERVICE_ICON = {"Rápido":"🥡","Mesa":"🍽️","Buffet":"🥘","Familiar":"👨‍👩‍👧","Café/Snack":"☕"};
 const PARKS_CERRADOS = ["USF","IoA","Epic","Volcano","MK","EPCOT","HS","AK","SeaWorld"];
 function parkChip(r){ const p = PARQUES[r.park]||r.park; return PARKS_CERRADOS.includes(r.park) ? "📍 Dentro de "+p : "📍 "+p; }
-function gmapsWalk(r){ return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(r.name+", "+(PARQUES[r.park]||"Orlando")+", Orlando, FL")+"&travelmode=walking"; }
+/* v11.3: destino para ruta (Uber/Lyft o a pie) desde el hotel. Prioriza UBI(id) → dest del item → parque. */
+function gmapsDest(r){ if(r.dest) return r.dest; if(r.place) return r.place; const u = UBI(r); return u ? u.dest : (r.name+", "+(PARQUES[r.park]||"Orlando")+", Orlando, FL"); }
+function gmapsWalk(r){ return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(gmapsDest(r))+"&travelmode=walking"; }
+function gmapsDrive(r){ return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(gmapsDest(r))+"&travelmode=driving"; }
 function walkLink(r){ return `<a class="chip walk" href="${gmapsWalk(r)}" target="_blank" rel="noopener" title="Abrir la ruta a pie en Google Maps">🚶 Ir caminando</a>`; }
+/* v11.3: abre la ruta en coche (Uber/Lyft usa la misma dirección) desde el hotel. */
+function uberLink(r){ return `<a class="chip walk" href="${gmapsDrive(r)}" target="_blank" rel="noopener" title="Copiar en Uber/Lyft: abre la ruta en coche desde el hotel">🚗 Uber/Lyft</a>`; }
+/* v11.3: dirección visible (para buscar en Uber/Lyft o el mapa) por restaurante o show. */
+function dirLine(r){
+  const u = UBI(r) || (r.place ? { dir: r.place } : null);
+  return u ? `<span>🏠 ${esc(u.dir)}</span>` : "";
+}
 function resLink(r){ const u = (typeof RES_URLS==="object" && RES_URLS[r.id]); return u ? `<a class="chip res" href="${u}" target="_blank" rel="noopener" title="Reservar en la página oficial (si tienes la app instalada, se abre directo en ella)">📅 Reservar</a>` : ""; }
 
 const SNACK_LBL = {cafe:"☕ Café",helado:"🍦 Helado",postre:"🍰 Postre/Dulce",snack:"🍿 Snack salado",bebida:"🥤 Bebida dulce"};
@@ -5504,9 +5604,10 @@ function foodCard(r){
   return `<article class="card ${r.protein>=5?"top-protein":""}">
     <div class="card-top"><h4>${r.protein>=5?"🏆 ":""}${esc(r.name)}</h4>${planBtn(r.id)}</div>
     <div class="chips"><span class="chip park">${esc(parkChip(r))}</span><span class="chip">${SERVICE_ICON[r.service]||"🍴"} ${esc(r.service)}</span>${r.sub?`<span class="chip sub">${SNACK_LBL[r.sub]||esc(r.sub)}</span>`:""}<span class="chip protein">${proteinStars(r.protein)}</span><span class="chip">${esc(r.zone)}</span>${r.priceVerified===true?`<span class="chip">✓ Menú 27-dic</span>`:`<span class="chip">≈ Precio estimado</span>`}${r.hype?`<span class="chip hype">⭐ Viral</span>`:""}</div>
-    <div class="chips link-chips">${walkLink(r)}${resLink(r)}</div>
+    <div class="chips link-chips">${walkLink(r)}${uberLink(r)}${resLink(r)}</div>
     <p class="pnote">${esc(r.proteinNote)}</p>
     <div class="facts">
+      ${dirLine(r)}
       <span>🍽️ ${esc(r.dishes)}</span>
       <span>💺 ${esc(r.seating)}</span>
       <span>📅 ${esc(r.res)}</span>
@@ -5528,7 +5629,7 @@ function renderComida(){
   $("#tab-comida").innerHTML = `<div class="intro-card"><h2>🍗 Comida & análisis proteína/$</h2>
     <p>${COMIDA.length} restaurantes del plan y alternativas vigentes, incluidos los de FUERA de hotel y parques (filtro de zona). ✓ Menú 27-dic = precio oficial consultado; ≈ = referencia estimada sin precio publicado. Costos para tu grupo de ${groupSize()}, antes de impuestos/propina salvo indicación.</p></div>`
     + foodFiltersHTML()
-    + `<p class="count">${list.length} resultados · 🥡 rápido · 🍽️ mesa · 🥘 buffet · 👨‍👩‍👧 familiar · ☕ café/snack — 🚶 abre la ruta a pie en Google Maps · 📅 abre la reserva oficial</p><div class="cards">${list.map(foodCard).join("")}</div>`;
+    + `<p class="count">${list.length} resultados · 🥡 rápido · 🍽️ mesa · 🥘 buffet · 👨‍👩‍👧 familiar · ☕ café/snack — 🚶 a pie · 🚗 Uber/Lyft desde el hotel · 📅 reserva oficial · 🏠 dirección para buscar en el mapa</p><div class="cards">${list.map(foodCard).join("")}</div>`;
   $("#tab-comida").querySelectorAll("[data-f]").forEach(el=>{
     const ev = el.type==="search" ? "input" : "change";
     el.addEventListener(ev, e=>{
@@ -5614,8 +5715,8 @@ function renderShows(){
     <h4>${esc(s.name)}</h4>
     <div class="chips"><span class="chip park">${esc(PARQUES[s.park]||s.park)}</span><span class="chip">${esc(s.type)}</span>
     <span class="chip ${s.seat.startsWith("SÍ")?"seat-yes":"seat-no"}">${s.seat.startsWith("SÍ")?"💺 Con asiento":"🧍 De pie"}</span></div>
-    <div class="chips link-chips">${walkLink(s)}</div>
-    <div class="facts"><span>🕐 ${esc(s.times)}</span>${s.dur?`<span>⏱️ ${s.dur} min</span>`:""}<span>⏰ Llegar: ${esc(s.arrive)}</span><span>🪑 ${esc(s.seat)}</span></div>
+    <div class="chips link-chips">${walkLink(s)}${uberLink(s)}</div>
+    <div class="facts">${dirLine(s)}<span>🕐 ${esc(s.times)}</span>${s.dur?`<span>⏱️ ${s.dur} min</span>`:""}<span>⏰ Llegar: ${esc(s.arrive)}</span><span>🪑 ${esc(s.seat)}</span></div>
     <p class="tip">💡 ${esc(s.note)}</p></article>`).join("");
   $("#tab-shows").innerHTML = `<div class="intro-card"><h2>🎭 Shows, teatro y música en vivo</h2>
     <p>Horarios TÍPICOS (confirmar el mismo día en la app). Los de teatro = descanso sentado gratis: oro puro en días de 14 horas. Conciertos gratis incluidos en EPCOT, Springs y CityWalk.</p></div>
@@ -5639,7 +5740,8 @@ function renderNYE(){
   const fiestas = (NYE.fiestas||[]).map(f=>`<article class="card"><h4>${esc(f.name)}</h4><p class="pnote">📍 ${esc(f.where)}</p><p>${esc(f.what)}</p><div class="chips"><span class="chip">19:00–1:00</span></div></article>`).join("");
   const cenas = NYE.cenas.map(c=>`<article class="card"><h4>${esc(c.name)}</h4>
     <p>${esc(c.v)}</p>
-    <div class="chips link-chips">${c.place?`<a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=walking" target="_blank" rel="noopener" title="Abrir la ruta a pie en Google Maps">🚶 Ir caminando</a>`:""}${c.book?`<a class="chip res" href="${esc(c.book)}" target="_blank" rel="noopener" title="Abrir la página oficial del restaurante">📄 Restaurante oficial</a>`:""}</div>
+    <div class="chips link-chips">${c.place?`<a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=walking" target="_blank" rel="noopener" title="Abrir la ruta a pie en Google Maps">🚶 Ir caminando</a><a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=driving" target="_blank" rel="noopener" title="Copiar en Uber/Lyft: abre la ruta en coche desde el hotel">🚗 Uber/Lyft</a>`:""}${c.book?`<a class="chip res" href="${esc(c.book)}" target="_blank" rel="noopener" title="Abrir la página oficial del restaurante">📄 Restaurante oficial</a>`:""}</div>
+    ${c.place?`<div class="facts"><span>🏠 ${esc(c.place)}</span></div>`:""}
     <div class="facts"><span>💵 ${esc(c.pp)} pp</span><span>👥 ${esc(c.grupo)}</span><span>📅 ${esc(c.res)}</span></div>
     <p class="tip">💡 ${esc(c.note)}</p></article>`).join("");
   const d31 = DIAS.find(x=>x.date==="2026-12-31") || (typeof AVG_DAY!=="undefined"?AVG_DAY:{crowd:8});
@@ -5954,7 +6056,7 @@ function renderNowBody(){
   const ids = (typeof COMIDA_DIA==="object" && COMIDA_DIA[d.date]) || [];
   const food = ids.map(id=>COMIDA.find(r=>r.id===id)).filter(Boolean).slice(0,5);
   const adv = mealAdvice(h);
-  const foodRows = food.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · 👥 ${money(groupCost(r))} grupo · 🥩 ${r.protein}/5</span> ${walkLink(r)}${resLink(r)}</li>`).join("");
+  const foodRows = food.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · 👥 ${money(groupCost(r))} grupo · 🥩 ${r.protein}/5</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}</li>`).join("");
   const foodBox = `<div class="now-card"><h4>🍽️ Comida · cuándo llegar</h4>
     <p class="now-meal"><strong>Almuerzo:</strong> ${esc(adv.lunch)}<br><strong>Cena:</strong> ${esc(adv.dinner)}</p>
     ${foodRows?`<ul class="tight">${foodRows}</ul>`:`<p class="muted small">Sin recomendación de comida para hoy — mira la pestaña 🍗 Comida.</p>`}</div>`;

@@ -1,6 +1,7 @@
-/* ORLANDO 2027 · Datos normalizados v11.2 · actualización 27-dic-2026
+/* ORLANDO 2027 · Datos normalizados v11.3 · actualización 27-dic-2026
    + Mr. & Mrs. Crab (Kirkman) en COMIDA/AHORRO/COMIDA_DIA.
    + COMPRAS_CERCANAS: 7 tiendas/servicios más cercanos al hotel (con distancias ≈ y Apple 1-ene).
+   + UBICACIONES: dirección por restaurante/snack para buscar en Uber/Lyft (copia visible en tarjeta).
    Sin migraciones push/splice ni decisiones/reservas descartadas. */
 
 const META = {
@@ -9,7 +10,7 @@ const META = {
   "hotel": "Universal's Endless Summer Resort · Dockside Inn & Suites (7000 Universal Blvd) — Early Park Admission + shuttles a Universal y SeaWorld · sin auto",
   "clima": "Pronóstico Open-Meteo consultado 27-dic: NYE 20,9/9,7°C y casi seco. Del 1 al 11 ene el modelo varía; el 5-ene requiere revalidación por lluvia. Revisar radar 24–48 h antes.",
   "reglaOro": "Las niñas de 10 y 15 años pagan tarifa ADULTA en entradas Disney/Universal y en los restaurantes de este plan. Presupuestar 7 adultos; 8 cuando esté el abuelo.",
-  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); precios no publicados marcados como estimados"
+  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); + dirección visible y ruta Uber/Lyft en cada restaurante (UBICACIONES); precios no publicados marcados como estimados"
 };
 
 const PARQUES = {
@@ -2289,6 +2290,95 @@ const ACTIVIDADES = [
     "best": "9–10 ene 11:00–17:00"
   }
 ];
+
+/* v11.3 · Dirección de cada restaurante/snack (para buscar en Uber/Lyft).
+   Claves por id de COMIDA (r##). `dir` = texto visible; `dest` = destino para Google Maps/Uber.
+   Fuera de parques: dirección de calle real. Dentro de parques: parque + zona (el PIN es el parque). */
+const UBICACIONES = {
+  /* — Universal · dentro de parques — */
+  "r2":  { dir: "Hogsmeade · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r3":  { dir: "Lagoon · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r4":  { dir: "Dark Universe · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  "r5":  { dir: "Dark Universe · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  "r6":  { dir: "Super Nintendo World · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  "r7":  { dir: "Diagon Alley · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r8":  { dir: "Production Central · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r56": { dir: "Diagon Alley · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r79": { dir: "Springfield · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r80": { dir: "Production Central · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r81": { dir: "San Francisco · Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r57": { dir: "Hogsmeade y Diagon Alley · parques Universal, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r58": { dir: "Port of Entry · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r82": { dir: "Hogsmeade · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r83": { dir: "Seuss Landing · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r84": { dir: "Port of Entry · Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819", dest: "Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819" },
+  "r59": { dir: "Celestial Park · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  "r111":{ dir: "Celestial Park · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  "r112":{ dir: "Celestial Park · Epic Universe, 6400 Universal Blvd, Orlando, FL 32819", dest: "Epic Universe, 6400 Universal Blvd, Orlando, FL 32819" },
+  /* — Universal CityWalk — */
+  "r9":  { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r10": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r12": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r13": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r11": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r47": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r48": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r85": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r86": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  "r87": { dir: "Universal CityWalk, 6000 Universal Blvd, Orlando, FL 32819", dest: "Universal CityWalk, Orlando, FL" },
+  /* — Disney · EPCOT — */
+  "r16": { dir: "America Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r52": { dir: "World Celebration · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r53": { dir: "France Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r67": { dir: "Norway Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r68": { dir: "France Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r69": { dir: "Germany Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r70": { dir: "Canada Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r71": { dir: "Japan Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r72": { dir: "American Adventure · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  "r122":{ dir: "France Pavilion · EPCOT, 200 Epcot Center Dr, Orlando, FL 32821", dest: "Epcot, 200 Epcot Center Dr, Orlando, FL 32821" },
+  /* — Disney Springs — */
+  "r31": { dir: "The Landing · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r32": { dir: "Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r33": { dir: "The Landing · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r34": { dir: "The Landing · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r35": { dir: "The Landing · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r36": { dir: "The Landing · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r37": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r38": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r60": { dir: "The Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r61": { dir: "The Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r88": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r89": { dir: "The Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r90": { dir: "The Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r91": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r92": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r93": { dir: "The West Side · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  "r94": { dir: "The Marketplace · Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830", dest: "Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830" },
+  /* — Fuera de parques (dirección de calle real) — */
+  "r39": { dir: "Cafe Mineiro Brazilian Steakhouse · International Drive, Orlando, FL 32819", dest: "Cafe Mineiro Brazilian Steakhouse, International Drive, Orlando, FL" },
+  "r40": { dir: "Bolay Fresh Kitchen · Orlando (cerca de I-Drive), FL", dest: "Bolay Fresh Kitchen, Orlando, FL" },
+  "r41": { dir: "Chipotle / Cava · International Drive, Orlando, FL 32819", dest: "Chipotle, International Drive, Orlando, FL" },
+  "r42": { dir: "Mr. & Mrs. Crab · 3875 S Kirkman Rd, Orlando, FL 32811", dest: "3875 S Kirkman Rd, Orlando, FL 32811" },
+  "r45": { dir: "Publix Super Market · International Drive, Orlando, FL 32819", dest: "Publix, International Drive, Orlando, FL" },
+  "r46": { dir: "Golden Corral · 5535 S Kirkman Rd, Orlando, FL 32811", dest: "5535 S Kirkman Rd, Orlando, FL 32811" },
+  "r114":{ dir: "The Palm · Hard Rock Hotel, 5900 Universal Blvd, Orlando, FL 32819", dest: "Hard Rock Hotel at Universal Orlando, 5900 Universal Blvd, Orlando, FL 32819" }
+};
+/* Resuelve la ubicación: id exacto → parque. `dir` es el texto visible; `dest` el destino de ruta. */
+function UBI(item){
+  if(!item) return null;
+  if(item.id && UBICACIONES[item.id]) return UBICACIONES[item.id];
+  const map = { USF:"Universal Studios Florida, 6000 Universal Blvd, Orlando, FL 32819",
+    IoA:"Islands of Adventure, 6000 Universal Blvd, Orlando, FL 32819",
+    Epic:"Epic Universe, 6400 Universal Blvd, Orlando, FL 32819",
+    EPCOT:"Epcot, 200 Epcot Center Dr, Orlando, FL 32821",
+    Springs:"Disney Springs, 1486 Buena Vista Dr, Orlando, FL 32830",
+    CityWalk:"Universal CityWalk, Orlando, FL",
+    SeaWorld:"SeaWorld Orlando, 7007 Sea World Dr, Orlando, FL 32821",
+    Otros:"Orlando, FL" };
+  const d = map[item.park];
+  return d ? { dir: (PARQUES[item.park]||item.park)+", "+d, dest: d } : null;
+}
 
 const COMIDA = [
   {

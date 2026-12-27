@@ -208,8 +208,8 @@ function dayFoodHTML(d){
   const ids = (typeof COMIDA_DIA==="object" && COMIDA_DIA[d.date]) || [];
   const items = ids.map(id=>COMIDA.find(r=>r.id===id)).filter(Boolean);
   if(!items.length) return "";
-  return `<div class="day-food"><h4>🍴 Dónde comer hoy <small>· toca 🚶 para abrir la ruta a pie en Google Maps</small></h4><ul class="tight">`
-    + items.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · ${esc(r.note)}</span> ${walkLink(r)}${resLink(r)}</li>`).join("")
+  return `<div class="day-food"><h4>🍴 Dónde comer hoy <small>· 🚶 a pie · 🚗 Uber/Lyft desde el hotel (con dirección)</small></h4><ul class="tight">`
+    + items.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · ${esc(r.note)}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${dirLine(r)?` <span class="mut">${dirLine(r)}</span>`:""}</li>`).join("")
     + `</ul></div>`;
 }
 
@@ -384,8 +384,18 @@ function proteinStars(n){ return "🥩".repeat(n) + `<em class="pnum">${n}/5</em
 const SERVICE_ICON = {"Rápido":"🥡","Mesa":"🍽️","Buffet":"🥘","Familiar":"👨‍👩‍👧","Café/Snack":"☕"};
 const PARKS_CERRADOS = ["USF","IoA","Epic","Volcano","MK","EPCOT","HS","AK","SeaWorld"];
 function parkChip(r){ const p = PARQUES[r.park]||r.park; return PARKS_CERRADOS.includes(r.park) ? "📍 Dentro de "+p : "📍 "+p; }
-function gmapsWalk(r){ return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(r.name+", "+(PARQUES[r.park]||"Orlando")+", Orlando, FL")+"&travelmode=walking"; }
+/* v11.3: destino para ruta (Uber/Lyft o a pie) desde el hotel. Prioriza UBI(id) → dest del item → parque. */
+function gmapsDest(r){ if(r.dest) return r.dest; if(r.place) return r.place; const u = UBI(r); return u ? u.dest : (r.name+", "+(PARQUES[r.park]||"Orlando")+", Orlando, FL"); }
+function gmapsWalk(r){ return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(gmapsDest(r))+"&travelmode=walking"; }
+function gmapsDrive(r){ return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(gmapsDest(r))+"&travelmode=driving"; }
 function walkLink(r){ return `<a class="chip walk" href="${gmapsWalk(r)}" target="_blank" rel="noopener" title="Abrir la ruta a pie en Google Maps">🚶 Ir caminando</a>`; }
+/* v11.3: abre la ruta en coche (Uber/Lyft usa la misma dirección) desde el hotel. */
+function uberLink(r){ return `<a class="chip walk" href="${gmapsDrive(r)}" target="_blank" rel="noopener" title="Copiar en Uber/Lyft: abre la ruta en coche desde el hotel">🚗 Uber/Lyft</a>`; }
+/* v11.3: dirección visible (para buscar en Uber/Lyft o el mapa) por restaurante o show. */
+function dirLine(r){
+  const u = UBI(r) || (r.place ? { dir: r.place } : null);
+  return u ? `<span>🏠 ${esc(u.dir)}</span>` : "";
+}
 function resLink(r){ const u = (typeof RES_URLS==="object" && RES_URLS[r.id]); return u ? `<a class="chip res" href="${u}" target="_blank" rel="noopener" title="Reservar en la página oficial (si tienes la app instalada, se abre directo en ella)">📅 Reservar</a>` : ""; }
 
 const SNACK_LBL = {cafe:"☕ Café",helado:"🍦 Helado",postre:"🍰 Postre/Dulce",snack:"🍿 Snack salado",bebida:"🥤 Bebida dulce"};
@@ -419,9 +429,10 @@ function foodCard(r){
   return `<article class="card ${r.protein>=5?"top-protein":""}">
     <div class="card-top"><h4>${r.protein>=5?"🏆 ":""}${esc(r.name)}</h4>${planBtn(r.id)}</div>
     <div class="chips"><span class="chip park">${esc(parkChip(r))}</span><span class="chip">${SERVICE_ICON[r.service]||"🍴"} ${esc(r.service)}</span>${r.sub?`<span class="chip sub">${SNACK_LBL[r.sub]||esc(r.sub)}</span>`:""}<span class="chip protein">${proteinStars(r.protein)}</span><span class="chip">${esc(r.zone)}</span>${r.priceVerified===true?`<span class="chip">✓ Menú 27-dic</span>`:`<span class="chip">≈ Precio estimado</span>`}${r.hype?`<span class="chip hype">⭐ Viral</span>`:""}</div>
-    <div class="chips link-chips">${walkLink(r)}${resLink(r)}</div>
+    <div class="chips link-chips">${walkLink(r)}${uberLink(r)}${resLink(r)}</div>
     <p class="pnote">${esc(r.proteinNote)}</p>
     <div class="facts">
+      ${dirLine(r)}
       <span>🍽️ ${esc(r.dishes)}</span>
       <span>💺 ${esc(r.seating)}</span>
       <span>📅 ${esc(r.res)}</span>
@@ -443,7 +454,7 @@ function renderComida(){
   $("#tab-comida").innerHTML = `<div class="intro-card"><h2>🍗 Comida & análisis proteína/$</h2>
     <p>${COMIDA.length} restaurantes del plan y alternativas vigentes, incluidos los de FUERA de hotel y parques (filtro de zona). ✓ Menú 27-dic = precio oficial consultado; ≈ = referencia estimada sin precio publicado. Costos para tu grupo de ${groupSize()}, antes de impuestos/propina salvo indicación.</p></div>`
     + foodFiltersHTML()
-    + `<p class="count">${list.length} resultados · 🥡 rápido · 🍽️ mesa · 🥘 buffet · 👨‍👩‍👧 familiar · ☕ café/snack — 🚶 abre la ruta a pie en Google Maps · 📅 abre la reserva oficial</p><div class="cards">${list.map(foodCard).join("")}</div>`;
+    + `<p class="count">${list.length} resultados · 🥡 rápido · 🍽️ mesa · 🥘 buffet · 👨‍👩‍👧 familiar · ☕ café/snack — 🚶 a pie · 🚗 Uber/Lyft desde el hotel · 📅 reserva oficial · 🏠 dirección para buscar en el mapa</p><div class="cards">${list.map(foodCard).join("")}</div>`;
   $("#tab-comida").querySelectorAll("[data-f]").forEach(el=>{
     const ev = el.type==="search" ? "input" : "change";
     el.addEventListener(ev, e=>{
@@ -529,8 +540,8 @@ function renderShows(){
     <h4>${esc(s.name)}</h4>
     <div class="chips"><span class="chip park">${esc(PARQUES[s.park]||s.park)}</span><span class="chip">${esc(s.type)}</span>
     <span class="chip ${s.seat.startsWith("SÍ")?"seat-yes":"seat-no"}">${s.seat.startsWith("SÍ")?"💺 Con asiento":"🧍 De pie"}</span></div>
-    <div class="chips link-chips">${walkLink(s)}</div>
-    <div class="facts"><span>🕐 ${esc(s.times)}</span>${s.dur?`<span>⏱️ ${s.dur} min</span>`:""}<span>⏰ Llegar: ${esc(s.arrive)}</span><span>🪑 ${esc(s.seat)}</span></div>
+    <div class="chips link-chips">${walkLink(s)}${uberLink(s)}</div>
+    <div class="facts">${dirLine(s)}<span>🕐 ${esc(s.times)}</span>${s.dur?`<span>⏱️ ${s.dur} min</span>`:""}<span>⏰ Llegar: ${esc(s.arrive)}</span><span>🪑 ${esc(s.seat)}</span></div>
     <p class="tip">💡 ${esc(s.note)}</p></article>`).join("");
   $("#tab-shows").innerHTML = `<div class="intro-card"><h2>🎭 Shows, teatro y música en vivo</h2>
     <p>Horarios TÍPICOS (confirmar el mismo día en la app). Los de teatro = descanso sentado gratis: oro puro en días de 14 horas. Conciertos gratis incluidos en EPCOT, Springs y CityWalk.</p></div>
@@ -554,7 +565,8 @@ function renderNYE(){
   const fiestas = (NYE.fiestas||[]).map(f=>`<article class="card"><h4>${esc(f.name)}</h4><p class="pnote">📍 ${esc(f.where)}</p><p>${esc(f.what)}</p><div class="chips"><span class="chip">19:00–1:00</span></div></article>`).join("");
   const cenas = NYE.cenas.map(c=>`<article class="card"><h4>${esc(c.name)}</h4>
     <p>${esc(c.v)}</p>
-    <div class="chips link-chips">${c.place?`<a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=walking" target="_blank" rel="noopener" title="Abrir la ruta a pie en Google Maps">🚶 Ir caminando</a>`:""}${c.book?`<a class="chip res" href="${esc(c.book)}" target="_blank" rel="noopener" title="Abrir la página oficial del restaurante">📄 Restaurante oficial</a>`:""}</div>
+    <div class="chips link-chips">${c.place?`<a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=walking" target="_blank" rel="noopener" title="Abrir la ruta a pie en Google Maps">🚶 Ir caminando</a><a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=driving" target="_blank" rel="noopener" title="Copiar en Uber/Lyft: abre la ruta en coche desde el hotel">🚗 Uber/Lyft</a>`:""}${c.book?`<a class="chip res" href="${esc(c.book)}" target="_blank" rel="noopener" title="Abrir la página oficial del restaurante">📄 Restaurante oficial</a>`:""}</div>
+    ${c.place?`<div class="facts"><span>🏠 ${esc(c.place)}</span></div>`:""}
     <div class="facts"><span>💵 ${esc(c.pp)} pp</span><span>👥 ${esc(c.grupo)}</span><span>📅 ${esc(c.res)}</span></div>
     <p class="tip">💡 ${esc(c.note)}</p></article>`).join("");
   const d31 = DIAS.find(x=>x.date==="2026-12-31") || (typeof AVG_DAY!=="undefined"?AVG_DAY:{crowd:8});
@@ -869,7 +881,7 @@ function renderNowBody(){
   const ids = (typeof COMIDA_DIA==="object" && COMIDA_DIA[d.date]) || [];
   const food = ids.map(id=>COMIDA.find(r=>r.id===id)).filter(Boolean).slice(0,5);
   const adv = mealAdvice(h);
-  const foodRows = food.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · 👥 ${money(groupCost(r))} grupo · 🥩 ${r.protein}/5</span> ${walkLink(r)}${resLink(r)}</li>`).join("");
+  const foodRows = food.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · 👥 ${money(groupCost(r))} grupo · 🥩 ${r.protein}/5</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}</li>`).join("");
   const foodBox = `<div class="now-card"><h4>🍽️ Comida · cuándo llegar</h4>
     <p class="now-meal"><strong>Almuerzo:</strong> ${esc(adv.lunch)}<br><strong>Cena:</strong> ${esc(adv.dinner)}</p>
     ${foodRows?`<ul class="tight">${foodRows}</ul>`:`<p class="muted small">Sin recomendación de comida para hoy — mira la pestaña 🍗 Comida.</p>`}</div>`;
