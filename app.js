@@ -597,11 +597,23 @@ function renderCompras(){
     <div class="facts"><span>🕐 ${esc(c.horas)}</span><span>🏬 ${esc(c.tiendas)}</span></div>
     <p class="pnote">🔑 ${esc(c.key)}</p><p class="tip">💡 ${esc(c.tip)}</p></article>`).join("");
   const cal = SHOPPING_DIAS.map(d=>`<tr><td>${esc(d.fecha)}</td><td>${esc(d.nivel)}</td><td>${esc(d.nota)}</td></tr>`).join("");
+  const dirLink = s => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.dir)}&travelmode=driving`;
+  const cercanas = COMPRAS_CERCANAS.map(s=>`<article class="card">
+    <div class="card-top"><h4>${esc(s.name)}</h4></div>
+    <div class="chips"><span class="chip park">📍 ${esc(s.dist)}</span>${s.tel?`<span class="chip">📞 ${esc(s.tel)}</span>`:""}</div>
+    <div class="facts"><span>🏠 ${esc(s.dir)}</span><span>🕐 ${esc(s.horas)}</span></div>
+    <p class="pnote">⚠️ ${esc(s.aviso)}</p>
+    <p class="tip">💡 ${esc(s.nota)}</p>
+    <div class="chips link-chips"><a class="chip walk" href="${dirLink(s)}" target="_blank" rel="noopener" title="Abrir la ruta desde el hotel en Google Maps">🚗 Cómo llegar</a>${s.url?`<a class="chip res" href="${esc(s.url)}" target="_blank" rel="noopener" title="Abrir la página oficial de la cadena">🔗 Oficial</a>`:""}</div>
+  </article>`).join("");
   $("#tab-compras").innerHTML = `<div class="intro-card"><h2>🛍️ Compras, outlets y hard discounts</h2>
     <p>El <strong>martes 5 ene</strong> sigue siendo el día elegido para Vineland + International. Las rebajas y el stock varían por tienda: consultar ofertas actuales y revalidar la lluvia antes de salir.</p></div>
     <h3 class="sect">📅 Calendario de descuentos duros</h3>
     <table class="mini-table full"><tr><th>Fecha</th><th>Nivel</th><th>Nota</th></tr>${cal}</table>
     <h3 class="sect">🏬 Los 4 destinos</h3><div class="cards">${outlets}</div>
+    <h3 class="sect">🛒 Tiendas y servicios más cercanos al hotel</h3>
+    <div class="intro-card"><p>Ordenadas por cercanía a <strong>Dockside (7125 Universal Blvd)</strong>. Las distancias son ≈ en coche desde el hotel; los horarios de festivos pueden cambiar: revalidar en el enlace oficial antes de salir. <strong>Apple Florida Mall está confirmado ABIERTO el 1-ene 10:00–18:00</strong> (Apple Millenia abre 10:00–19:00).</p></div>
+    <div class="cards">${cercanas}</div>
     <div class="intro-card"><h4>🎯 Estrategia recomendada (5 ene)</h4><ul class="tight">
       <li>9:30 llegada a Vineland → Disney Character Warehouse PRIMERO (se agota lo mejor).</li>
       <li>Comparar ofertas por tienda en SIMON+/Premium Outlets; no asumir cupones acumulables ni porcentajes fijos.</li>

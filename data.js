@@ -1,5 +1,6 @@
-/* ORLANDO 2027 · Datos normalizados v11.1 · actualización 27-dic-2026
+/* ORLANDO 2027 · Datos normalizados v11.2 · actualización 27-dic-2026
    + Mr. & Mrs. Crab (Kirkman) en COMIDA/AHORRO/COMIDA_DIA.
+   + COMPRAS_CERCANAS: 7 tiendas/servicios más cercanos al hotel (con distancias ≈ y Apple 1-ene).
    Sin migraciones push/splice ni decisiones/reservas descartadas. */
 
 const META = {
@@ -8,7 +9,7 @@ const META = {
   "hotel": "Universal's Endless Summer Resort · Dockside Inn & Suites (7000 Universal Blvd) — Early Park Admission + shuttles a Universal y SeaWorld · sin auto",
   "clima": "Pronóstico Open-Meteo consultado 27-dic: NYE 20,9/9,7°C y casi seco. Del 1 al 11 ene el modelo varía; el 5-ene requiere revalidación por lluvia. Revisar radar 24–48 h antes.",
   "reglaOro": "Las niñas de 10 y 15 años pagan tarifa ADULTA en entradas Disney/Universal y en los restaurantes de este plan. Presupuestar 7 adultos; 8 cuando esté el abuelo.",
-  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); precios no publicados marcados como estimados"
+  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); precios no publicados marcados como estimados"
 };
 
 const PARQUES = {
@@ -131,6 +132,27 @@ const FUENTES = [
     "type": "Oficial",
     "scope": "Happy hour Dom–Jue 12:00–17:00 y 20:30–22:00 · semanal Lun–Mié · #CrabFam 10% bienvenida",
     "url": "https://mmcseafood.com/specials/"
+  },
+  {
+    "name": "Trader Joe's · Dr. Phillips (horario festivo)",
+    "date": "27-dic-2026",
+    "type": "Oficial",
+    "scope": "8323 Sand Lake Rd · Dom–Sáb 8 AM–9 PM · 31 dic cierra 17:00 · 1 ene CERRADO · reabre 2-ene",
+    "url": "https://locations.traderjoes.com/fl/orlando/768/"
+  },
+  {
+    "name": "Apple Florida Mall · horarios incl. 1-ene",
+    "date": "27-dic-2026",
+    "type": "Oficial",
+    "scope": "8001 S Orange Blossom Trail · 1 ene 10:00–18:00 (horario especial oficial)",
+    "url": "https://www.apple.com/retail/florida-mall/"
+  },
+  {
+    "name": "Apple Millenia · horarios incl. 1-ene",
+    "date": "27-dic-2026",
+    "type": "Oficial",
+    "scope": "4200 Conroy Rd · 1 ene 10:00–19:00 (horario especial oficial)",
+    "url": "https://www.apple.com/retail/millenia/"
   }
 ];
 
@@ -3568,6 +3590,82 @@ const COMPRAS = [
     "key": "El más grande: Nike Factory gigante, Coach, Michael Kors, Polo, Saks Off 5th.",
     "tiendas": "Nike, Coach, Michael Kors, Polo Ralph Lauren, Hugo Boss, Saks Off 5th",
     "tip": "Descargar app SIMON+: cupones extra y cash back gratis."
+  }
+];
+
+/* v11.2 · tiendas/servicios más cercanos al hotel (Dockside, 7125 Universal Blvd).
+   Distancias/tiempos ≈ medidos con Google Maps en coche desde el hotel (27-dic-2026);
+   horarios de festivos verificados en las webs oficiales cuando se indican. */
+const COMPRAS_CERCANAS = [
+  {
+    "name": "Trader Joe's · Dr. Phillips",
+    "dir": "8323 Sand Lake Rd, Orlando, FL 32819",
+    "dist": "≈2,8 mi · 13 min en coche por W Sand Lake Rd",
+    "horas": "Dom–Sáb 8:00 AM–9:00 PM · Vie 8:00 AM–9:00 PM · oficial 8 AM–9 PM",
+    "aviso": "31 dic cierra 17:00 · 1 ene CERRADO (oficial) · reabre 2-ene 8:00",
+    "tel": "(407) 345-0611",
+    "nota": "La sede más cercana al hotel (sede Alafaya queda lejos).",
+    "url": "https://locations.traderjoes.com/fl/orlando/768/"
+  },
+  {
+    "name": "Walmart Supercenter · Turkey Lake",
+    "dir": "8990 Turkey Lake Rd, Orlando, FL 32819",
+    "dist": "≈2,5 mi · 12 min en coche por W Sand Lake Rd",
+    "horas": "Abierto hasta 0:00 · horario festivo por confirmar el 31-dic/1-ene",
+    "aviso": "Supercenter con despensa, farmacia y óptica; confirmar hora de apertura del 1-ene en la tienda",
+    "tel": "(407) 351-2229",
+    "nota": "El supermercado completo más cercano al hotel (tienda 8101 S John Young Pkwy es 2.ª opción).",
+    "url": "https://www.walmart.com/store/finder"
+  },
+  {
+    "name": "Target · Millenia Plaza",
+    "dir": "4750 Millenia Plaza Way, Orlando, FL 32839",
+    "dist": "≈3,9 mi · 15 min en coche por I-4 E",
+    "horas": "Dom–Sáb hasta 23:00 · festivos reducidos (verificar 1 ene)",
+    "aviso": "Próximo a Apple Millenia (4200 Conroy Rd): misma parada",
+    "tel": "(407) 541-0019",
+    "nota": "Opción super/objetivo más cercana al hotel sin ir hasta Disney.",
+    "url": "https://www.target.com/store-locator"
+  },
+  {
+    "name": "Primark · The Florida Mall",
+    "dir": "8001 S Orange Blossom Trail, Suite 1420B, Orlando, FL 32809",
+    "dist": "≈5,3 mi · 19 min en coche",
+    "horas": "Dom 11:00–20:00 · Lun–Jue 10:00–20:00 · Vie–Sáb 10:00–21:00 (puede variar festivos)",
+    "aviso": "Confirmar holiday hours en primark.com antes del 1-ene",
+    "tel": "(321) 241-9058",
+    "nota": "También hay Primark en Vineland Outlets (8249 Vineland Ave) si se hace la salida del 5-ene.",
+    "url": "https://www.primark.com/us/en/stores/fl/orlando/florida-mall"
+  },
+  {
+    "name": "Walgreens · International Dr",
+    "dir": "8959 International Dr, Orlando, FL 32819",
+    "dist": "≈2,2 mi · 9 min en coche · a pie ≈43 min",
+    "horas": "Abierto 24 h (farmacia con horario propio)",
+    "aviso": "Farmacia dentro del complejo Pointe Orlando; verificar farmacia de turno en 1-ene",
+    "tel": "(407) 345-0473",
+    "nota": "Farmacia/viaje 24 h más cercana; alternativas: 6201 International Dr y 9650 Universal Blvd.",
+    "url": "https://www.walgreens.com/storelocator"
+  },
+  {
+    "name": "Skechers Outlet · International Premium Outlets",
+    "dir": "4951 International Dr (local 1C06), Orlando, FL 32819",
+    "dist": "≈2,2 mi · 15 min en coche (o en la salida del 5-ene al outlet)",
+    "horas": "Mismas que el outlet: Dom–Sáb 10:00–21:00 · Dom 10:00–19:00",
+    "aviso": "Outlet de fábrica: descuentos por local, no por centro",
+    "tel": "(407) 352-9600",
+    "nota": "También en Vineland Outlets (8200 Vineland Ave) el día del 5-ene.",
+    "url": "https://www.premiumoutlets.com/outlet/orlando-international/stores/4967-international-dr/skechers"
+  },
+  {
+    "name": "Apple Store · Florida Mall (ABIERTO 1 ENE)",
+    "dir": "8001 S Orange Blossom Trail, Orlando, FL 32809",
+    "dist": "≈5,3 mi · 18 min en coche (misma parada que Primark)",
+    "horas": "1 ene: 10:00–18:00 (horario especial oficial) · habitual 10:00–21:00",
+    "aviso": "Apple Millenia (4200 Conroy Rd, 1 ene 10:00–19:00) está más lejos (≈15 min); ambas abren el 1-ene",
+    "tel": "(407) 563-1020",
+    "nota": "Única Apple verificada con hora publicada de Año Nuevo; reservar Genius Bar si hace falta.",
+    "url": "https://www.apple.com/retail/florida-mall/"
   }
 ];
 
