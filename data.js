@@ -4499,7 +4499,8 @@ const RES_URLS = {
   "r37": "https://disneyworld.disney.go.com/dining/disney-springs/wine-bar-george/",
   "r38": "https://disneyworld.disney.go.com/dining/disney-springs/jaleo/",
   "r111": "https://www.universalorlando.com/web/en/us/things-to-do/dining/the-blue-dragon-pan-asian-restaurant/menu.html",
-  "r114": "https://www.universalorlando.com/web/en/us/things-to-do/dining/the-palm/dinner-menu.html"
+  "r114": "https://www.universalorlando.com/web/en/us/things-to-do/dining/the-palm/dinner-menu.html",
+  "r42": "https://mmcseafood.com/orlando/"
 };
 
 const PERFILES = [
