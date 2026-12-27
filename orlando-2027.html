@@ -529,6 +529,7 @@ tr.nye-det h6{margin:6px 0 4px}
    + Mr. & Mrs. Crab (Kirkman) en COMIDA/AHORRO/COMIDA_DIA.
    + COMPRAS_CERCANAS: 7 tiendas/servicios más cercanos al hotel (con distancias ≈ y Apple 1-ene).
    + UBICACIONES: dirección por restaurante/snack para buscar en Uber/Lyft (copia visible en tarjeta).
+   + 1-ene: almuerzo Mr. & Mrs. Crab (Kirkman) en lugar de Golden Corral.
    Sin migraciones push/splice ni decisiones/reservas descartadas. */
 
 const META = {
@@ -743,7 +744,7 @@ const DIAS = [
     "date": "2027-01-01",
     "label": "Vie 1 ene",
     "crowd": 10,
-    "theme": "😴 Año Nuevo · Golden Corral + noche Epic (8)",
+    "theme": "😴 Año Nuevo · Mr. & Mrs. Crab + noche Epic (8)",
     "parks": [
       "Otros",
       "Epic"
@@ -752,16 +753,17 @@ const DIAS = [
       "Epic": "9:00–22:00 · EPA 8:00"
     },
     "events": [
-      "Recuperación + Golden Corral + Epic por la noche para 8.",
+      "Recuperación + almuerzo Mr. & Mrs. Crab + Epic por la noche para 8.",
       "Epic oficial 9:00–22:00 · EPA 8:00; últimos días de Holidays (hasta 3-ene): Snoggletog y decoración estacional.",
-      "Almuerzo walk-in Golden Corral Kirkman, 5535 S Kirkman Rd; horario y precio festivo deben confirmarse directamente."
+      "Almuerzo walk-in Mr. & Mrs. Crab (Kirkman), 3875 S Kirkman Rd; horario y precios deben confirmarse directamente.",
+      "Golden Corral (5535 S Kirkman Rd) queda como opción alterna del día."
     ],
     "warnings": [
       "No convertir el día de recuperación en una jornada completa de colas.",
-      "Golden Corral: precio y horario de New Year's Day no publicados de forma verificable; llamar antes de salir.",
-      "Presupuesto Golden Corral orientativo, no confirmado; bebidas y propina aparte."
+      "Mr. & Mrs. Crab: horario y promos de New Year's Day no publicados de forma verificable; llamar antes de salir.",
+      "Presupuesto Mr. & Mrs. Crab orientativo, no confirmado; bebidas y propina aparte."
     ],
-    "transport": "Dockside→Golden Corral: 2 Uber/Lyft. Dockside↔Epic: shuttle Universal; confirmar último bus en concierge.",
+    "transport": "Dockside→Mr. & Mrs. Crab (3875 S Kirkman Rd): 2 Uber/Lyft. Dockside↔Epic: shuttle Universal; confirmar último bus en concierge.",
     "weather": {
       "hi": 22.2,
       "lo": 12.6,
@@ -785,7 +787,7 @@ const DIAS = [
         "summary": "Día suave con siesta y Celestial Park iluminado.",
         "steps": [
           "Dormir y desayuno ligero en el hotel.",
-          "12:30 almuerzo Golden Corral Kirkman tras confirmar apertura/precio; alternativa: comida rápida cerca del hotel.",
+          "12:30 almuerzo walk-in Mr. & Mrs. Crab Kirkman (3875 S Kirkman Rd) tras confirmar horario; alternativa: Golden Corral (5535 S Kirkman Rd).",
           "14:00 regreso y siesta real.",
           "17:00 shuttle a Epic; Celestial Park y zonas navideñas hasta 3-ene.",
           "Cena rápida en The Oak & Star Tavern o Das Stakehaus; precios estimados porque Epic no los publica.",
@@ -3313,7 +3315,7 @@ const COMIDA = [
     "dishes": "S-1 Basics $24.95 · S-4 #CrabFam Classic $39.95 · S-5 Big Eats $57.95 (2–3) · snow crab ½ lb $19.95 / 1 lb $37.95 · camarón ½ lb $13.95",
     "res": "Walk-in · app oficial",
     "seating": "Mesas con mantel de papel · ambiente casual de boil",
-    "tips": "3875 S Kirkman Rd · (407) 751-4900 · Dom–Jue 12:00–22:00 · Vie–Sáb 12:00–23:00. Happy hour Dom–Jue 12:00–17:00 y 20:30–22:00: draft $2, house wine $3, house cocktail $4. Almuerzo Lun–Vie 12:00–15:00 desde $7.55 (no festivos/eventos). #CrabFam = 10% de bienvenida por correo. Confirmar antes: el horario y las promos no están garantizados para 4/6-ene.",
+    "tips": "Plan 1-ene (12:30): walk-in Mr. & Mrs. Crab Kirkman, 3875 S Kirkman Rd · (407) 751-4900 · Dom–Jue 12:00–22:00 · Vie–Sáb 12:00–23:00. Llamar antes de salir: el horario de New Year's Day y las promos no están garantizados para 8. Alternativa: Golden Corral 5535 S Kirkman Rd.",
     "priceVerified": true
   },
   {
@@ -3346,7 +3348,7 @@ const COMIDA = [
     "dishes": "Buffet completo + carvery",
     "res": "Walk-in",
     "seating": "Mesas grandes",
-    "tips": "Plan 1-ene: walk-in. Llamar al 5535 S Kirkman Rd para confirmar horario y precio de New Year's Day; no hay total garantizado.",
+    "tips": "Plan alterno 1-ene: walk-in. Llamar al 5535 S Kirkman Rd para confirmar horario y precio de New Year's Day; no hay total garantizado.",
     "priceVerified": false
   },
   {
@@ -4603,7 +4605,7 @@ const VENCIMIENTOS = [
   },
   {
     "f": "2026-12-30",
-    "label": "Check-in del vuelo + clima actualizado + horarios oficiales + confirmar Golden Corral 1-ene y transporte MCO→Dockside."
+    "label": "Check-in del vuelo + clima actualizado + horarios oficiales + confirmar Mr. & Mrs. Crab 1-ene y transporte MCO→Dockside."
   },
   {
     "f": "2026-12-31",
@@ -4692,7 +4694,7 @@ const PREVIAJE = [
       },
       {
         "id": "ver-golden",
-        "t": "Llamar a Golden Corral Kirkman: horario y precio de New Year's Day para 8",
+        "t": "Llamar a Mr. & Mrs. Crab Kirkman (3875 S Kirkman Rd, 407-751-4900): horario y precios de New Year's Day para 8; alternativa Golden Corral",
         "w": "30 dic"
       },
       {
@@ -5089,6 +5091,7 @@ const COMIDA_DIA = {
     "r71"
   ],
   "2027-01-01": [
+    "r42",
     "r46",
     "r112",
     "r111",
