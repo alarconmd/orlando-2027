@@ -15,6 +15,14 @@ try{
   const p = JSON.parse(localStorage.getItem("orlando2027plan")||"[]"); plan = new Set(p);
   const al = JSON.parse(localStorage.getItem("orlando2027alts")||"{}"); if(al&&typeof al==="object"&&!Array.isArray(al)) alts = al;
 }catch(e){}
+/* v11: sanea IDs eliminados y decisiones guardadas de versiones anteriores. */
+plan = new Set([...plan].filter(id=>findItem(id)));
+localStorage.setItem("orlando2027plan",JSON.stringify([...plan]));
+if(localStorage.getItem("orlando2027cleanV11")!=="1"){
+  alts = {};
+  localStorage.setItem("orlando2027alts","{}");
+  localStorage.setItem("orlando2027cleanV11","1");
+}
 let strat = "garantiza"; // filtro global: 🎯 atracción mayor garantizada vs 📊 mayor cantidad de atracciones
 try{ const st = localStorage.getItem("orlando2027strat"); if(st==="garantiza"||st==="cantidad") strat = st; }catch(e){}
 const fOpen = {act:false, food:false, shows:false, snacks:false}; // panel avanzado de filtros abierto (persiste entre re-renders)
@@ -213,7 +221,7 @@ function renderItinerario(){
     <p>${esc(META.rango)}</p><p>🏨 ${esc(META.hotel)}</p><p>🌡️ ${esc(META.clima)}</p>
     <p class="gold-rule">💵 ${esc(META.reglaOro)}</p>
     <div class="plan-chips">${chips}</div>
-    <div class="strat-filter"><span class="sf-label">🧭 Estrategia de día (8 días de parque):</span>
+    <div class="strat-filter"><span class="sf-label">🧭 Estrategia de día (${DIAS.filter(d=>d.estrategias).length} días de parque):</span>
       <button class="btn btn-strat ${strat==="garantiza"?"on":""}" data-strat="garantiza">🎯 Atracción mayor garantizada</button>
       <button class="btn btn-strat ${strat==="cantidad"?"on":""}" data-strat="cantidad">📊 Mayor cantidad de atracciones</button>
       <span class="sf-hint">Cada modo ordena sus ventanas de MENOR a MAYOR ocupación proyectada: la atracción con fila se ataca cuando la ocupación baja y el pico se absorbe con shows/indoor.</span></div>${ccStripHTML()}</div>`;
@@ -263,7 +271,7 @@ function renderItinerario(){
           <span class="occ-rango">rango ${esc(d.ocupacion.rango)} · crowd ${d.crowd}/10</span>
           <span class="occ-meter"><i style="width:${d.ocupacion.pct}%"></i></span></div>
         <p class="tip">${esc(d.ocupacion.porQue)}</p>
-        <p class="muted small">Modelado con el histórico 2022-2026 (sin aforos reales de 2027): re-verificar 7-10 días antes con apps de aforo (queue-times) o la app del parque.</p>
+        <p class="muted small">Modelo histórico orientativo, no aforo ni espera en vivo. Usar la app oficial para decidir colas y cierres del día.</p>
       </div>` : "";
     const stg = d.estrategias ? d.estrategias[strat] : null;
     const sbox = stg ? `
@@ -278,10 +286,10 @@ function renderItinerario(){
     h += `<article class="day-card${d.date===HOY_ISO?" hoy":""}${mobDays&&i>0?" collapsed":""}">
       <header class="day-head"><h3>${esc(d.label)}</h3><span class="theme">${esc(d.theme)}</span>${crowdDots(d.crowd)}${d.date===HOY_ISO?`<span class="chip chip-hoy">📍 HOY</span>`:""}<span class="day-chev" aria-hidden="true">▾</span></header>
       <div class="day-grid">${occ}
-        <div><h5>🕐 Horarios estimados</h5><table class="mini-table">${hours}</table></div>
+        <div>${hours?`<h5>🕐 Horarios publicados · consulta 27-dic</h5><table class="mini-table">${hours}</table>`:`<h5>🕐 Sin parque programado</h5><p class="muted small">No aplica horario de parque en el plan vigente.</p>`}</div>
         <div>${events?`<h5>📌 Eventos</h5><ul class="tight">${events}</ul>`:""}
              ${warns?`<h5 class="warn-t">⚠️ Alertas</h5><ul class="tight warn">${warns}</ul>`:""}
-             ${d.weather?`<h5>🌡️☀️🌧️ Clima del día <small>(promedio 2022-26 · re-verificar 7-10 días antes)</small></h5><p class="tip">Máx ${d.weather.hi}°C (${d.weather.hiF}°F) · Mín ${d.weather.lo}°C (${d.weather.loF}°F) · 🌅 ${d.weather.sr} → 🌇 ${d.weather.ss} · 🌧️ ${d.weather.rain}: ${d.weather.mm} mm de media, prob. ${d.weather.prob} %${d.weather.mmWet>0?` (si llueve ≈ ${d.weather.mmWet} mm)`:``}</p>`:""}
+             ${d.weather?`<h5>🌡️☀️🌧️ Pronóstico Open-Meteo · consulta 27-dic</h5><p class="tip">Máx ${d.weather.hi}°C (${d.weather.hiF}°F) · Mín ${d.weather.lo}°C (${d.weather.loF}°F) · 🌅 ${d.weather.sr} → 🌇 ${d.weather.ss} · 🌧️ ${d.weather.mm} mm previstos · probabilidad máx. ${d.weather.prob}% · revalidar 24–48 h antes</p>`:""}
              ${d.transport?`<h5>🚌 Transporte desde el hotel</h5><p class="tip">${esc(d.transport)}</p>`:""}
               ${d.planB?`<h5>🌧️ Plan B · lluvia o frío</h5><p class="tip">${esc(d.planB)}</p>`:""}</div>
       </div>
@@ -295,17 +303,8 @@ function renderItinerario(){
 
 /* ---------- TAB: CLAVES ---------- */
 function renderInfo(){
-  let h = `<div class="intro-card"><h2>ℹ️ Claves del viaje</h2>
-    <p>Las ${CLAVES.length} reglas que hacen (o rompen) un viaje de 7 personas a Orlando en Nochevieja (8 del 31-dic al 3-ene con el abuelo).</p></div><div class="claves-grid">`;
-  h += CLAVES.map(c=>`<div class="clave-card"><h4>${esc(c.t)}</h4><p>${esc(c.d)}</p></div>`).join("");
-  h += `</div><div class="intro-card"><h3>📋 Checklist de reservas</h3><ul class="tight">
-    <li><strong>🔄 CAMBIO (26-oct):</strong> NYE ahora es EPCOT — tickets comprados y grupo de 8 (se suma el abuelo). ✅ Reservas Universal RESUELTAS (27-oct, v9.7): Bigfire pasó del 31-dic 19:15 al mié 6-ene 20:00 para 7 personas (criterio proteína/$: Bigfire 5 > Cowfish 4 = la mejor cena de esa combinación); Mythos pasó del 31-dic 13:00 (imposible con el vuelo que llega 13:37) al sáb 2-ene 13:00 con 8 personas — ambas modificadas en línea desde el enlace de gestión del correo de confirmación de Universal. El 31-dic queda SIN cena Universal. <strong>Segunda parte del cambio:</strong> el resto del viaje (1-10 ene) es SOLO Universal — pase ilimitado 3 parques ya pagado — con días de hotel y Disney Springs (entrada gratis); NO se compran entradas Disney adicionales.</li>
-    <li><strong>1-nov, 6:00 AM ET (EL día crítico):</strong> cena NYE en EPCOT para 8 — Le Cellier / Teppan Edo / Space 220, pidiendo la hora MÁS TARDÍA disponible. Sin prioridad 2 de Disney: no hay más cenas de parque que comprar.</li><li><strong>5-nov, 6:00 AM ET (60 días antes):</strong> cena Disney Springs del lun 4-ene — Homecomin' / The Boathouse para 7 vía OpenTable o app Disney; si falla, Raglan Road o Morimoto Asia.</li>
-    <li><strong>Universal YA:</strong> ventanas abiertas en el portal/app Universal — Mythos/Toothsome/Cowfish 180 d, Bigfire/Antojitos 90 d, Toadstool (Epic). <strong>En noviembre:</strong> Springs (Raglan Road, Boathouse) vía OpenTable.</li>
-    <li><strong>Entradas:</strong> EPCOT 31-dic COMPRADAS (8) + pase ilimitado Universal YA pagado — cero compras de entradas pendientes. Si amplían un día extra: reseller autorizado (Undercover Tourist) y comparar precio el mismo día.</li>
-    <li><strong>Antes de viajar:</strong> descargar apps, verificar cobertura del pase Universal, comprar hand warmers y power banks.</li>
-  </ul></div>`;
-  $("#tab-info").innerHTML = h;
+  const fuentes=(typeof FUENTES!=="undefined"?FUENTES:[]).map(f=>`<article class="card"><div class="chips"><span class="chip ${f.type==="Oficial"?"park":f.type==="Modelo"?"hype":""}">${esc(f.type)}</span><span class="chip">Consulta: ${esc(f.date)}</span></div><h4>${esc(f.name)}</h4><p class="pnote">${esc(f.scope)}</p><div class="chips link-chips"><a class="chip res" href="${esc(f.url)}" target="_blank" rel="noopener">🔗 Abrir fuente</a></div></article>`).join("");
+  $("#tab-info").innerHTML=`<div class="intro-card"><h2>ℹ️ Claves y fuentes del viaje</h2><p>${esc(META.actualizacion)}. Las reglas siguientes aplican al plan vigente, sin historial de alternativas descartadas.</p></div><div class="claves-grid">${CLAVES.map(c=>`<div class="clave-card"><h4>${esc(c.t)}</h4><p>${esc(c.d)}</p></div>`).join("")}</div><h3 class="sect">🔗 Fuentes y fecha de consulta</h3><div class="intro-card"><p><strong>Oficial</strong> = operador del servicio · <strong>Secundaria</strong> = complemento editorial · <strong>Modelo</strong> = pronóstico, no observación en vivo. Los enlaces necesitan conexión; el resto del plan funciona offline.</p></div><div class="cards">${fuentes}</div>`;
 }
 
 
@@ -419,7 +418,7 @@ function foodCard(r){
   const gc = groupCost(r);
   return `<article class="card ${r.protein>=5?"top-protein":""}">
     <div class="card-top"><h4>${r.protein>=5?"🏆 ":""}${esc(r.name)}</h4>${planBtn(r.id)}</div>
-    <div class="chips"><span class="chip park">${esc(parkChip(r))}</span><span class="chip">${SERVICE_ICON[r.service]||"🍴"} ${esc(r.service)}</span>${r.sub?`<span class="chip sub">${SNACK_LBL[r.sub]||esc(r.sub)}</span>`:""}<span class="chip protein">${proteinStars(r.protein)}</span><span class="chip">${esc(r.zone)}</span>${r.hype?`<span class="chip hype">⭐ Viral</span>`:""}</div>
+    <div class="chips"><span class="chip park">${esc(parkChip(r))}</span><span class="chip">${SERVICE_ICON[r.service]||"🍴"} ${esc(r.service)}</span>${r.sub?`<span class="chip sub">${SNACK_LBL[r.sub]||esc(r.sub)}</span>`:""}<span class="chip protein">${proteinStars(r.protein)}</span><span class="chip">${esc(r.zone)}</span>${r.priceVerified===true?`<span class="chip">✓ Menú 27-dic</span>`:`<span class="chip">≈ Precio estimado</span>`}${r.hype?`<span class="chip hype">⭐ Viral</span>`:""}</div>
     <div class="chips link-chips">${walkLink(r)}${resLink(r)}</div>
     <p class="pnote">${esc(r.proteinNote)}</p>
     <div class="facts">
@@ -430,22 +429,6 @@ function foodCard(r){
     <div class="cost"><strong>👥 Grupo: ~${money(gc)}</strong> · ${esc(r.note)} <span class="pp">(${perPerson(r)})</span></div>
     ${r.tips?`<p class="tip">💡 ${esc(r.tips)}</p>`:""}
   </article>`;
-}
-/* v9.3: matriz buffets/ilimitados · menor precio + vista a fuegos + servicio hasta medianoche */
-function buffetCmpHTML(){
-  const rows = BUFFET_CMP.map(b=>{
-    const r = COMIDA.find(x=>x.id===b.id);
-    if(!r) return "";
-    return `<tr><td><strong>${esc(r.name)}</strong><br><span class="muted small">${esc(b.tag)}</span></td><td>${money(r.a)}<br><span class="muted small">grupo ${money(groupCost(r))}</span></td><td>${esc(b.cierre)}</td><td>${esc(b.nye)}</td><td>${esc(b.fuegos)}</td></tr>`;
-  }).join("");
-  return `<h3 class="sect">🥘🎆 Buffets e ilimitados · menor precio, vista a fuegos y ¿abierto hasta medianoche? <span class="muted small">(precios y horarios verificados en las páginas oficiales de Disney el 23-oct-2026)</span></h3>
-  <div class="intro-card"><ul class="tight">
-    <li><strong>🌙 Hasta medianoche:</strong> NINGÚN buffet verificado sirve hasta las 24:00 — el cierre más tarde es 22:00 ('Ohana y California Grill). Los horarios especiales del 31-dic se publican tarde (Disney ~mediados/finales de dic; Universal ~mediados de nov). California Grill (NO buffet) históricamente hace evento de NYE que pasa la medianoche: confirmar el 1-nov 6:00 AM ET al abrir la ventana de 60 días.</li>
-    <li><strong>💰 Menor precio:</strong> fuera de parques Golden Corral (~$19) y Cafe Mineiro (~$30, proteína/$ #1). Dentro de Disney, los buffets verificados más baratos: Biergarten (~$49), Boma y Cape May (rango oficial $35-59.99). Recuerda: los 7 pagan tarifa ADULTA (10+).</li>
-    <li><strong>🎆 Vista a fuegos:</strong> ningún buffet tiene vista directa verificada. Mejor combo buffet+fuegos: Chef Mickey's + plataforma de observación del piso 4 del Contemporary (mismo edificio). La referencia de vista es California Grill (piso 15, $99 fijo, descrito por Disney como una de las mejores experiencias con fuegos de WDW).</li>
-    <li><strong>🔎 Sin verificar online:</strong> Boston Lobster Feast (I-Drive) y las cadenas económicas bloquean la lectura automática de sus sitios (HTTP 403): confirmar precio y horario en Google o por teléfono el mismo día antes de ir.</li>
-  </ul></div>
-  <table class="timeline full"><tbody><tr><td><strong>Restaurante</strong></td><td><strong>$/adulto · grupo 7</strong></td><td><strong>Cierre normal</strong></td><td><strong>31-dic hasta 24:00</strong></td><td><strong>Vista a fuegos</strong></td></tr>${rows}</tbody></table>`;
 }
 function renderComida(){
   let list = COMIDA.filter(r=>
@@ -458,8 +441,7 @@ function renderComida(){
   else if(foodF.sort==="zone") list.sort((x,y)=>x.zone.localeCompare(y.zone));
   else list.sort((x,y)=>y.protein-x.protein || groupCost(x)-groupCost(y));
   $("#tab-comida").innerHTML = `<div class="intro-card"><h2>🍗 Comida & análisis proteína/$</h2>
-    <p>${COMIDA.length} restaurantes puntuados por proteína por dólar (🥩1-5). Los 🏆 son los campeones proteína/$. Costos estimados para tu grupo de ${groupSize()}. Recuerda: 10+ paga adulto en casi todo.</p></div>`
-    + buffetCmpHTML()
+    <p>${COMIDA.length} restaurantes del plan y alternativas vigentes. ✓ Menú 27-dic = precio oficial consultado; ≈ = referencia estimada sin precio publicado. Costos para tu grupo de ${groupSize()}, antes de impuestos/propina salvo indicación.</p></div>`
     + foodFiltersHTML()
     + `<p class="count">${list.length} resultados · 🥡 rápido · 🍽️ mesa · 🥘 buffet · 👨‍👩‍👧 familiar · ☕ café/snack — 🚶 abre la ruta a pie en Google Maps · 📅 abre la reserva oficial</p><div class="cards">${list.map(foodCard).join("")}</div>`;
   $("#tab-comida").querySelectorAll("[data-f]").forEach(el=>{
@@ -516,9 +498,8 @@ function renderSnacks(){
     return `<h3 class="sect">${esc(label)} <span class="muted small">(${items.length})</span></h3><div class="cards">${items.map(foodCard).join("")}</div>`;
   }).join("");
   const nHype = all.filter(r=>r.hype).length;
-  const nExt = all.filter(r=>r.park==="Otros").length;
   $("#tab-snacks").innerHTML = `<div class="intro-card"><h2>☕ Café · helado · postres · snacks</h2>
-    <p><strong>${all.length} lugares verificados</strong>: los parques de Disney y Universal, Epic, CityWalk, Disney Springs y <strong>${nExt} joyas externas con hype local</strong> (The Glass Knife, Se7en Bites, Donut King, Kelly's…). ${nHype} llevan el sello <span class="chip hype">⭐ Viral</span>.</p>
+    <p><strong>${all.length} opciones</strong> dentro de los parques y zonas del plan. ${nHype} llevan el sello <span class="chip hype">⭐ Viral</span>. Los precios se marcan como oficiales o estimados en cada tarjeta.</p>
     <p>Combina filtros: <strong>📍 parque donde estás</strong> (o usa los atajos de un toque) + 🍭 tipo + 💲 precio + ⭐ hype + 🔎 búsqueda. Cada tarjeta incluye 🚶 ruta a pie en Google Maps. Puntúan bajo en 🥩 a propósito: son antojo y energía, no sustitutos de comida.</p></div>`
     + snackFiltersHTML()
     + `<p class="count">${list.length} resultados${snackF.hype?" · solo ⭐ viral":""}</p>${secs||'<div class="intro-card"><p>Sin resultados con estos filtros: quita alguno o toca ↺ Limpiar.</p></div>'}`;
@@ -570,12 +551,10 @@ function renderShows(){
 
 /* ---------- TAB: NYE ---------- */
 function renderNYE(){
-  const comp = NYE.comparacion.map(c=>`<div class="option ${c.p.includes("✅")?"reco":""}"><h4>${esc(c.p)}</h4>
-    <ul class="tight pro">${c.puntos.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
-    <h5 class="warn-t">En contra</h5><ul class="tight warn">${c.contra.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`).join("");
+  const fiestas = (NYE.fiestas||[]).map(f=>`<article class="card"><h4>${esc(f.name)}</h4><p class="pnote">📍 ${esc(f.where)}</p><p>${esc(f.what)}</p><div class="chips"><span class="chip">19:00–1:00</span></div></article>`).join("");
   const cenas = NYE.cenas.map(c=>`<article class="card"><h4>${esc(c.name)}</h4>
     <p>${esc(c.v)}</p>
-    <div class="chips link-chips">${c.place?`<a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=walking" target="_blank" rel="noopener" title="Abrir la ruta a pie en Google Maps">🚶 Ir caminando</a>`:""}${c.book?`<a class="chip res" href="${esc(c.book)}" target="_blank" rel="noopener" title="Reservar en la página oficial (si tienes la app instalada, se abre directo en ella)">📅 Reservar</a>`:""}</div>
+    <div class="chips link-chips">${c.place?`<a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=walking" target="_blank" rel="noopener" title="Abrir la ruta a pie en Google Maps">🚶 Ir caminando</a>`:""}${c.book?`<a class="chip res" href="${esc(c.book)}" target="_blank" rel="noopener" title="Abrir la página oficial del restaurante">📄 Restaurante oficial</a>`:""}</div>
     <div class="facts"><span>💵 ${esc(c.pp)} pp</span><span>👥 ${esc(c.grupo)}</span><span>📅 ${esc(c.res)}</span></div>
     <p class="tip">💡 ${esc(c.note)}</p></article>`).join("");
   const d31 = DIAS.find(x=>x.date==="2026-12-31") || (typeof AVG_DAY!=="undefined"?AVG_DAY:{crowd:8});
@@ -592,7 +571,7 @@ function renderNYE(){
     const d = det[t[0]]; const tag = i===curIdx ? ` <span class="now-tag">AHORA</span>` : "";
     if(!d) return `<tr class="${i===curIdx?"tl-now":""}"><td class="tl-time">${esc(t[0])}${tag}</td><td>${esc(t[1])}</td></tr>`;
     const hour = d.h!=null ? d.h : t2m(t[0])/60;
-    const atr = (d.atr||[]).map(([nm,why])=>{ const a=ACTIVIDADES.find(x=>x.name===nm); const w=a?waitEst(a,d31,hour):null;
+    const atr = (d.atr||[]).map(([nm,why])=>{ const a=ACTIVIDADES.find(x=>x.name===nm); const isShow=a&&a.cat.some(c=>/Fuegos|Show|Desfile|Concierto/i.test(c)); const w=a&&!isShow?waitEst(a,d31,hour):null;
       return `<li><strong>${esc(nm)}</strong>${w?` <span class="wait-est">⏱ ~${w.lo}-${w.hi} min</span>`:""}<br><span class="mut small">${esc(why)}</span></li>`; }).join("");
     const dec = (d.dec||[]).map(x=>`<li>${esc(x)}</li>`).join("");
     return `<tr class="nye-row ${i===curIdx?"tl-now":""}" data-nye="${i}" aria-expanded="false"><td class="tl-time">${esc(t[0])}${tag}${d.lock?` <span class="lock-dot">🔒</span>`:""}</td><td>${esc(t[1])}
@@ -600,9 +579,9 @@ function renderNYE(){
     <tr class="nye-det" id="nyed${i}" hidden><td colspan="2">${atr?`<h6 class="pro-t">🎢 Mejores atracciones en este tramo</h6><ul class="tight">${atr}</ul>`:""}${dec?`<h6 class="pro-t">🧭 Decisiones en tiempo real</h6><ul class="tight">${dec}</ul>`:""}</td></tr>`;
   }).join("");
   $("#tab-nye").innerHTML = `<div class="intro-card"><h2>🎆 Estrategia Nochevieja · Jue 31 dic en EPCOT (8 personas)</h2><p>${esc(NYE.intro)}</p></div>
-    <h3 class="sect">🎯 Plan NYE · actualizado 26-oct-2026 (fuentes oficiales Disney/Universal, 8 personas)</h3><div class="intro-card"><ul class="tight">${NYE.plan.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
-    <h3 class="sect">⚖️ Dónde cenar en EPCOT · carnes y la reserva más tardía</h3><div class="options">${comp}</div>
-    <h3 class="sect">🍽️ Cena NYE en EPCOT · verificado en páginas oficiales Disney el 26-oct-2026</h3><div class="cards">${cenas}</div>
+    <h3 class="sect">🎯 Plan NYE · actualizado 27-dic-2026</h3><div class="intro-card"><ul class="tight">${NYE.plan.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
+    <h3 class="sect">🍽️ Única cena activa · La Crêperie de Paris</h3><div class="cards">${cenas}</div>
+    <h3 class="sect">🪩 Fiestas y música · 19:00–1:00</h3><div class="intro-card"><p>Programación publicada para el 31-dic; confirmar cambios en My Disney Experience.</p></div><div class="cards">${fiestas}</div>
     <h3 class="sect">🕐 Cronograma del día · interactivo (toca cada fila para las recomendaciones)</h3>${lockBanner}<table class="timeline full nye-tl">${tl}</table>
     <div class="day-grid">
       <div class="intro-card"><h4>🔥 Dónde calentarse (EPCOT)</h4><ul class="tight">${NYE.calor.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>
@@ -619,16 +598,16 @@ function renderCompras(){
     <p class="pnote">🔑 ${esc(c.key)}</p><p class="tip">💡 ${esc(c.tip)}</p></article>`).join("");
   const cal = SHOPPING_DIAS.map(d=>`<tr><td>${esc(d.fecha)}</td><td>${esc(d.nivel)}</td><td>${esc(d.nota)}</td></tr>`).join("");
   $("#tab-compras").innerHTML = `<div class="intro-card"><h2>🛍️ Compras, outlets y hard discounts</h2>
-    <p>Las liquidaciones post-navidad alcanzan su PICO entre el 1 y el 6 de enero (markdowns extra sobre clearance). El plan: <strong>martes 5 ene = día de compras duro</strong>, outlets vacíos tras el fin de semana.</p></div>
+    <p>El <strong>martes 5 ene</strong> sigue siendo el día elegido para Vineland + International. Las rebajas y el stock varían por tienda: consultar ofertas actuales y revalidar la lluvia antes de salir.</p></div>
     <h3 class="sect">📅 Calendario de descuentos duros</h3>
     <table class="mini-table full"><tr><th>Fecha</th><th>Nivel</th><th>Nota</th></tr>${cal}</table>
     <h3 class="sect">🏬 Los 4 destinos</h3><div class="cards">${outlets}</div>
     <div class="intro-card"><h4>🎯 Estrategia recomendada (5 ene)</h4><ul class="tight">
       <li>9:30 llegada a Vineland → Disney Character Warehouse PRIMERO (se agota lo mejor).</li>
-      <li>Comparar siempre con app SIMON+ (cupones extra apilables con clearance).</li>
+      <li>Comparar ofertas por tienda en SIMON+/Premium Outlets; no asumir cupones acumulables ni porcentajes fijos.</li>
       <li>13:00 almuerzo proteico barato (Bolay/Chipotle) → 15:00 International Premium Outlets.</li>
       <li>19:00 cena Cafe Mineiro: rodizio ilimitado, premio del día.</li>
-      <li>Regla de oro: si no es ≥40% de descuento sobre precio normal, no es hard discount.</li>
+      <li>Comparar precio final con historial/otras tiendas; un letrero de “clearance” no prueba que sea una buena oferta.</li>
       <li>Sin auto: 2 Uber/Lyft al primer outlet (~$12-18 por vehículo) y de ahí a I-Drive (~$10); I-Drive queda a ~2 mi del hotel, ideal para una segunda vuelta rápida.</li>
     </ul></div>`;
 }
@@ -698,6 +677,9 @@ try{ const b = JSON.parse(localStorage.getItem("orlando2027budget")||"{}"); if(b
 /* v7: programas de ahorro activados (suscripciones, apps de fidelidad, bundles) */
 let saves = {};
 try{ const s = JSON.parse(localStorage.getItem("orlando2027save")||"{}"); if(s&&typeof s==="object"&&!Array.isArray(s)) saves = s; }catch(e){}
+const validSaveIds = new Set(AHORRO.flatMap(s=>s.items.map(it=>it.id)));
+saves = Object.fromEntries(Object.entries(saves).filter(([id])=>validSaveIds.has(id)));
+localStorage.setItem("orlando2027save",JSON.stringify(saves));
 function renderPresupuesto(){
   let total = 0;
   const secs = PRESUPUESTO.map(s=>{
@@ -716,7 +698,7 @@ function renderPresupuesto(){
       if(saves[it.id]){ act += it.save; cnt++; }
       return `<article class="card"><div class="card-top"><h4>${esc(it.prog)}</h4>
         <label class="save-toggle"><input type="checkbox" data-save="${it.id}" ${saves[it.id]?"checked":""}> Activado</label></div>
-        <div class="chips"><span class="chip">${esc(it.costo)}</span>${it.save>0?`<span class="chip hype">💰 Ahorra ~$${it.save}</span>`:`<span class="chip">✅ Ya incluido</span>`}</div>
+        <div class="chips"><span class="chip">${esc(it.costo)}</span>${it.save>0?`<span class="chip hype">💰 Ahorra ~$${it.save}</span>`:it.included?`<span class="chip">✅ Incluido</span>`:`<span class="chip">🔎 No descontado</span>`}</div>
         <p class="pnote">${esc(it.d)}</p>
         ${it.url?`<div class="chips link-chips"><a class="chip res" href="${esc(it.url)}" target="_blank" rel="noopener" title="Abrir el registro oficial">🔗 Registrarse</a></div>`:""}
       </article>`;
@@ -726,8 +708,8 @@ function renderPresupuesto(){
   $("#tab-presupuesto").innerHTML = `<div class="intro-card"><h2>💰 Presupuesto total del viaje</h2>
     <p>Estimaciones EDITABLES para ${groupSize()} personas (montos = total del grupo; no incluye vuelos ni hotel salvo que los agregues). Todo se guarda en este navegador: ajusta a los precios reales a medida que reserves.</p></div>
     ${secs}
-    <h3 class="sect">🏷️ Ahorro inteligente: suscripciones, apps y programas de fidelidad</h3>
-    <div class="intro-card"><p>Todo aquí es gratis o se paga solo: baja costos SIN bajar calidad (mismo parque, misma cena, menor precio). Marca <strong>Activado</strong> cuando completes cada registro. Potencial total: <strong>~${money(pot)}</strong> · activado hasta ahora: <strong>~${money(act)}</strong> (${cnt}/${svN} programas).</p></div>
+    <h3 class="sect">🏷️ Promociones y beneficios · verificados 27-dic</h3>
+    <div class="intro-card"><p>Las ofertas incompatibles con el plan se identifican, pero no se venden como ahorro. <strong>Ningún descuento se resta del presupuesto sin confirmación aplicada.</strong> Marca <strong>Activado</strong> solo cuando tengas la tarifa o beneficio confirmado. ${pot>0?`Ahorro confirmable registrado: <strong>~${money(pot)}</strong>; activado: <strong>~${money(act)}</strong>.`:`Ahorro pendiente de cotización: <strong>no calculado ni descontado</strong>.`} (${cnt}/${svN} activados).</p></div>
     ${svSecs}
     <div class="total-bar">Total estimado del viaje: <strong>${money(total)}</strong> · ~${money(total/Math.max(1,groupSize()))} por persona${act?` · con el ahorro activado: <strong>≈ ${money(Math.max(0,total-act))}</strong>`:""}
       <button class="btn btn-ghost" id="btn-reset-budget">↺ Restablecer estimaciones</button>

@@ -404,7 +404,7 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 }
 @media print{.now-controls{display:none}}
 
-/* ===== v10: cronograma NYE interactivo + personalización por edad ===== */
+/* ===== v11: cronograma NYE interactivo + personalización por edad ===== */
 .nye-lock{margin:0 0 10px;padding:10px 14px;border:1px solid #7a2f2f;background:#2a1420;color:#ffced6;border-radius:10px;font-size:.88rem;line-height:1.5}
 .nye-tl tr.nye-row{cursor:pointer}
 .nye-tl tr.nye-row:hover td{background:rgba(122,85,180,.07)}
