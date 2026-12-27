@@ -209,7 +209,7 @@ function dayFoodHTML(d){
   const items = ids.map(id=>COMIDA.find(r=>r.id===id)).filter(Boolean);
   if(!items.length) return "";
   return `<div class="day-food"><h4>🍴 Dónde comer hoy <small>· 🚶 a pie · 🚗 Uber/Lyft desde el hotel (con dirección)</small></h4><ul class="tight">`
-    + items.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · ${esc(r.note)}${r.famoso?` · ⭐ ${esc(r.famoso)}`:""}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${dirLine(r)?` <span class="mut">${dirLine(r)}</span>`:""}</li>`).join("")
+    + items.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · ${esc(r.note)}${r.famoso?` · ⭐ ${esc(r.famoso)}`:""}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}${dirLine(r)?` <span class="mut">${dirLine(r)}</span>`:""}</li>`).join("")
     + `</ul></div>`;
 }
 
@@ -397,6 +397,7 @@ function dirLine(r){
   return u ? `<span>🏠 ${esc(u.dir)}</span>` : "";
 }
 function resLink(r){ const u = (typeof RES_URLS==="object" && RES_URLS[r.id]); return u ? `<a class="chip res" href="${u}" target="_blank" rel="noopener" title="Reservar en la página oficial (si tienes la app instalada, se abre directo en ella)">📅 Reservar</a>` : ""; }
+function menuLink(r){ const u = (typeof MENU_URLS==="object" && MENU_URLS[r.id]); return u ? `<a class="chip res" href="${u}" target="_blank" rel="noopener" title="Ver el menú oficial de este restaurante en una pestaña nueva">📝 Menú</a>` : ""; }
 
 const SNACK_LBL = {cafe:"☕ Café",helado:"🍦 Helado",postre:"🍰 Postre/Dulce",snack:"🍿 Snack salado",bebida:"🥤 Bebida dulce"};
 const HOY_ISO = (()=>{ const n=new Date(); return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"); })();
@@ -429,7 +430,7 @@ function foodCard(r){
   return `<article class="card ${r.protein>=5?"top-protein":""}">
     <div class="card-top"><h4>${r.protein>=5?"🏆 ":""}${esc(r.name)}</h4>${planBtn(r.id)}</div>
     <div class="chips"><span class="chip park">${esc(parkChip(r))}</span><span class="chip">${SERVICE_ICON[r.service]||"🍴"} ${esc(r.service)}</span>${r.sub?`<span class="chip sub">${SNACK_LBL[r.sub]||esc(r.sub)}</span>`:""}<span class="chip protein">${proteinStars(r.protein)}</span><span class="chip">${esc(r.zone)}</span>${r.priceVerified===true?`<span class="chip">✓ Menú 27-dic</span>`:`<span class="chip">≈ Precio estimado</span>`}${r.hype?`<span class="chip hype">⭐ Viral</span>`:""}</div>
-    <div class="chips link-chips">${walkLink(r)}${uberLink(r)}${resLink(r)}</div>
+    <div class="chips link-chips">${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}</div>
     ${r.famoso?`<p class="pnote famoso">⭐ <strong>El más famoso:</strong> ${esc(r.famoso)}</p>`:""}
     <p class="pnote">${esc(r.proteinNote)}</p>
     <div class="facts">
@@ -882,7 +883,7 @@ function renderNowBody(){
   const ids = (typeof COMIDA_DIA==="object" && COMIDA_DIA[d.date]) || [];
   const food = ids.map(id=>COMIDA.find(r=>r.id===id)).filter(Boolean).slice(0,5);
   const adv = mealAdvice(h);
-  const foodRows = food.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · 👥 ${money(groupCost(r))} grupo · 🥩 ${r.protein}/5${r.famoso?` · ⭐ ${esc(r.famoso)}`:""}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}</li>`).join("");
+  const foodRows = food.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · 👥 ${money(groupCost(r))} grupo · 🥩 ${r.protein}/5${r.famoso?` · ⭐ ${esc(r.famoso)}`:""}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}</li>`).join("");
   const foodBox = `<div class="now-card"><h4>🍽️ Comida · cuándo llegar</h4>
     <p class="now-meal"><strong>Almuerzo:</strong> ${esc(adv.lunch)}<br><strong>Cena:</strong> ${esc(adv.dinner)}</p>
     ${foodRows?`<ul class="tight">${foodRows}</ul>`:`<p class="muted small">Sin recomendación de comida para hoy — mira la pestaña 🍗 Comida.</p>`}</div>`;

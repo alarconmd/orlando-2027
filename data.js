@@ -4548,6 +4548,20 @@ const AHORRO = [
   }
 ];
 
+/* MAPA_URLS: mapa oficial de restaurantes sin página propia (fuente: página oficial del restaurante) */
+const MAPA_URLS = {
+  "r122": "https://disneyworld.disney.go.com/dining/epcot/creperie-de-paris/"
+};
+/* MENU_URLS: enlace directo al menú de los 6 locales con reserva confirmada en el viaje
+   (v11.4.1). Verificado 27-dic-2026 en navegador. */
+const MENU_URLS = {
+  "r122": "https://disneyworld.disney.go.com/dining/epcot/creperie-de-paris/",          /* La Crêperie de Paris: sin menú dedicado; oficial con "Ver menú" */
+  "r3":   "https://www.universalorlando.com/web/en/us/things-to-do/dining/mythos-restaurant/menu.html",
+  "r114": "https://www.universalorlando.com/web/en/us/things-to-do/dining/the-palm/dinner-menu.html",
+  "r111": "https://www.universalorlando.com/web/en/us/things-to-do/dining/the-blue-dragon-pan-asian-restaurant/menu.html",
+  "r9":   "https://www.universalorlando.com/web/en/us/things-to-do/dining/bigfire/menu.html",
+  "r42":  "https://mmcseafood.com/menu/"
+};
 const RES_URLS = {
   "r122": "https://disneyworld.disney.go.com/dining/epcot/creperie-de-paris/",
   "r3": "https://www.universalorlando.com/web/en/us/things-to-do/dining/mythos-restaurant/menu.html",
