@@ -3,6 +3,7 @@
    + COMPRAS_CERCANAS: 7 tiendas/servicios más cercanos al hotel (con distancias ≈ y Apple 1-ene).
    + UBICACIONES: dirección por restaurante/snack para buscar en Uber/Lyft (copia visible en tarjeta).
    + 1-ene: almuerzo Mr. & Mrs. Crab (Kirkman) en lugar de Golden Corral.
+   + FAMOSO: plato más famoso de cada local (63/63), visible en Comida, Café/Snacks y bloques de comida.
    Sin migraciones push/splice ni decisiones/reservas descartadas. */
 
 const META = {
@@ -2386,6 +2387,7 @@ const COMIDA = [
   {
     "id": "r2",
     "name": "Three Broomsticks",
+    "famoso": "Great Feast",
     "park": "IoA",
     "zone": "Universal",
     "service": "Rápido",
@@ -2403,6 +2405,7 @@ const COMIDA = [
   {
     "id": "r3",
     "name": "Mythos",
+    "famoso": "Medallones de res",
     "park": "IoA",
     "zone": "Universal",
     "service": "Mesa",
@@ -2420,6 +2423,7 @@ const COMIDA = [
   {
     "id": "r4",
     "name": "Spit Fyre Grill",
+    "famoso": "Ribs",
     "park": "Epic",
     "zone": "Universal",
     "service": "Rápido",
@@ -2437,6 +2441,7 @@ const COMIDA = [
   {
     "id": "r5",
     "name": "Das Stakehaus",
+    "famoso": "Steak",
     "park": "Epic",
     "zone": "Universal",
     "service": "Rápido",
@@ -2454,6 +2459,7 @@ const COMIDA = [
   {
     "id": "r6",
     "name": "Toadstool Cafe",
+    "famoso": "Super Mushroom Soup",
     "park": "Epic",
     "zone": "Universal",
     "service": "Mesa",
@@ -2471,6 +2477,7 @@ const COMIDA = [
   {
     "id": "r7",
     "name": "The Leaky Cauldron",
+    "famoso": "Bangers & mash",
     "park": "USF",
     "zone": "Universal",
     "service": "Rápido",
@@ -2487,6 +2494,7 @@ const COMIDA = [
   {
     "id": "r8",
     "name": "Today Cafe",
+    "famoso": "Bowls de proteína",
     "park": "USF",
     "zone": "Universal",
     "service": "Rápido",
@@ -2504,6 +2512,7 @@ const COMIDA = [
   {
     "id": "r9",
     "name": "Bigfire",
+    "famoso": "Chuleta BBQ",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -2521,6 +2530,7 @@ const COMIDA = [
   {
     "id": "r10",
     "name": "NBC Sports Grill & Brew",
+    "famoso": "Alitas",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -2537,6 +2547,7 @@ const COMIDA = [
   {
     "id": "r12",
     "name": "The Cowfish",
+    "famoso": "Burgushi",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -2553,6 +2564,7 @@ const COMIDA = [
   {
     "id": "r13",
     "name": "Voodoo Doughnut",
+    "famoso": "Donas gigantes",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Rápido",
@@ -2569,6 +2581,7 @@ const COMIDA = [
   {
     "id": "r16",
     "name": "Regal Eagle Smokehouse",
+    "famoso": "Brisket",
     "park": "EPCOT",
     "zone": "Disney",
     "service": "Rápido",
@@ -2585,6 +2598,7 @@ const COMIDA = [
   {
     "id": "r11",
     "name": "Antojitos",
+    "famoso": "Fajitas",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -2601,6 +2615,7 @@ const COMIDA = [
   {
     "id": "r31",
     "name": "The Polite Pig",
+    "famoso": "Brisket",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Rápido",
@@ -2617,6 +2632,7 @@ const COMIDA = [
   {
     "id": "r32",
     "name": "Chicken Guy!",
+    "famoso": "Chicken tenders con salsas",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Rápido",
@@ -2633,6 +2649,7 @@ const COMIDA = [
   {
     "id": "r33",
     "name": "Homecomin'",
+    "famoso": "Fried chicken",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Mesa",
@@ -2649,6 +2666,7 @@ const COMIDA = [
   {
     "id": "r34",
     "name": "The Boathouse",
+    "famoso": "Lobster roll",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Mesa",
@@ -2665,6 +2683,7 @@ const COMIDA = [
   {
     "id": "r35",
     "name": "Raglan Road",
+    "famoso": "Fish & chips",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Mesa",
@@ -2681,6 +2700,7 @@ const COMIDA = [
   {
     "id": "r36",
     "name": "Morimoto Asia",
+    "famoso": "Pato Pekín",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Mesa",
@@ -2697,6 +2717,7 @@ const COMIDA = [
   {
     "id": "r37",
     "name": "Wine Bar George",
+    "famoso": "Mac & cheese trufado",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Mesa",
@@ -2713,6 +2734,7 @@ const COMIDA = [
   {
     "id": "r38",
     "name": "Jaleo",
+    "famoso": "Paella",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Mesa",
@@ -2729,6 +2751,7 @@ const COMIDA = [
   {
     "id": "r39",
     "name": "Cafe Mineiro Brazilian Steakhouse",
+    "famoso": "Rodizio de carnes",
     "park": "Otros",
     "zone": "Fuera (I-Drive)",
     "service": "Buffet",
@@ -2745,6 +2768,7 @@ const COMIDA = [
   {
     "id": "r40",
     "name": "Bolay",
+    "famoso": "Bol personalizable",
     "park": "Otros",
     "zone": "Fuera (varios)",
     "service": "Rápido",
@@ -2761,6 +2785,7 @@ const COMIDA = [
   {
     "id": "r41",
     "name": "Chipotle / Cava (I-Drive)",
+    "famoso": "Burrito bowl",
     "park": "Otros",
     "zone": "Fuera (I-Drive)",
     "service": "Rápido",
@@ -2777,6 +2802,7 @@ const COMIDA = [
   {
     "id": "r42",
     "name": "Mr. & Mrs. Crab (Kirkman)",
+    "famoso": "S-4 #CrabFam Classic (boil en bolsa)",
     "park": "Otros",
     "zone": "Fuera (I-Drive)",
     "service": "Mesa",
@@ -2794,6 +2820,7 @@ const COMIDA = [
   {
     "id": "r45",
     "name": "Publix (supermercado)",
+    "famoso": "Pub Sub",
     "park": "Otros",
     "zone": "Fuera (varios)",
     "service": "Rápido",
@@ -2810,6 +2837,7 @@ const COMIDA = [
   {
     "id": "r46",
     "name": "Golden Corral",
+    "famoso": "Buffet + carvery",
     "park": "Otros",
     "zone": "Fuera (varios)",
     "service": "Buffet",
@@ -2827,6 +2855,7 @@ const COMIDA = [
   {
     "id": "r47",
     "name": "Toothsome Chocolate Emporium",
+    "famoso": "Milkshakes gigantes",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -2843,6 +2872,7 @@ const COMIDA = [
   {
     "id": "r48",
     "name": "Vivo Italian Kitchen",
+    "famoso": "Pizza / pollo parm",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -2859,6 +2889,7 @@ const COMIDA = [
   {
     "id": "r52",
     "name": "Connections Café (Starbucks)",
+    "famoso": "Frappuccino",
     "park": "EPCOT",
     "zone": "Disney",
     "service": "Café/Snack",
@@ -2876,6 +2907,7 @@ const COMIDA = [
   {
     "id": "r53",
     "name": "L'Artisan des Glaces",
+    "famoso": "Brioche prensado con helado",
     "park": "EPCOT",
     "zone": "Disney",
     "service": "Café/Snack",
@@ -2894,6 +2926,7 @@ const COMIDA = [
   {
     "id": "r56",
     "name": "Florean Fortescue's Ice-Cream",
+    "famoso": "Helado de butterbeer",
     "park": "USF",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -2912,6 +2945,7 @@ const COMIDA = [
   {
     "id": "r57",
     "name": "Butterbeer (carros de Hogsmeade y Diagon)",
+    "famoso": "Butterbeer fría",
     "park": "IoA",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -2931,6 +2965,7 @@ const COMIDA = [
   {
     "id": "r58",
     "name": "Starbucks IoA (Port of Entry)",
+    "famoso": "Frappuccino",
     "park": "IoA",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -2948,6 +2983,7 @@ const COMIDA = [
   {
     "id": "r59",
     "name": "Moonship Chocolates & Celestial Sweets",
+    "famoso": "Chocolate Celestial",
     "park": "Epic",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -2966,6 +3002,7 @@ const COMIDA = [
   {
     "id": "r60",
     "name": "Gideon's Bakehouse",
+    "famoso": "Cookie de media libra",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Café/Snack",
@@ -2984,6 +3021,7 @@ const COMIDA = [
   {
     "id": "r61",
     "name": "Ghirardelli Soda Fountain",
+    "famoso": "Sundae de chocolate",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Café/Snack",
@@ -3001,6 +3039,7 @@ const COMIDA = [
   {
     "id": "r67",
     "name": "Kringla Bakeri Og Kafe",
+    "famoso": "School Bread",
     "park": "EPCOT",
     "zone": "Disney",
     "service": "Café/Snack",
@@ -3019,6 +3058,7 @@ const COMIDA = [
   {
     "id": "r68",
     "name": "Les Halles Boulangerie-Patisserie",
+    "famoso": "Macaron",
     "park": "EPCOT",
     "zone": "Disney",
     "service": "Café/Snack",
@@ -3037,6 +3077,7 @@ const COMIDA = [
   {
     "id": "r79",
     "name": "Lard Lad Donuts",
+    "famoso": "Big Pink Donut",
     "park": "USF",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -3055,6 +3096,7 @@ const COMIDA = [
   {
     "id": "r80",
     "name": "TODAY Cafe",
+    "famoso": "Café de especialidad",
     "park": "USF",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -3072,6 +3114,7 @@ const COMIDA = [
   {
     "id": "r81",
     "name": "San Francisco Pastry Company",
+    "famoso": "Croissant",
     "park": "USF",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -3089,6 +3132,7 @@ const COMIDA = [
   {
     "id": "r82",
     "name": "Honeydukes",
+    "famoso": "Chocolate Frog",
     "park": "IoA",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -3107,6 +3151,7 @@ const COMIDA = [
   {
     "id": "r83",
     "name": "Hop on Pop Ice Cream Shop",
+    "famoso": "Cono estilo Dr. Seuss",
     "park": "IoA",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -3124,6 +3169,7 @@ const COMIDA = [
   {
     "id": "r84",
     "name": "Croissant Moon Bakery",
+    "famoso": "Croissant",
     "park": "IoA",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -3141,6 +3187,7 @@ const COMIDA = [
   {
     "id": "r85",
     "name": "Cinnabon",
+    "famoso": "Cinnamon roll",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -3158,6 +3205,7 @@ const COMIDA = [
   {
     "id": "r86",
     "name": "Cold Stone Creamery",
+    "famoso": "Helado mezclado en piedra fría",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -3175,6 +3223,7 @@ const COMIDA = [
   {
     "id": "r87",
     "name": "Starbucks CityWalk",
+    "famoso": "Frappuccino",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -3192,6 +3241,7 @@ const COMIDA = [
   {
     "id": "r88",
     "name": "Amorette's Patisserie",
+    "famoso": "Mickey Dome Cake",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Café/Snack",
@@ -3210,6 +3260,7 @@ const COMIDA = [
   {
     "id": "r89",
     "name": "The Ganachery",
+    "famoso": "Ganache de 16 sabores",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Café/Snack",
@@ -3227,6 +3278,7 @@ const COMIDA = [
   {
     "id": "r90",
     "name": "Vivoli il Gelato",
+    "famoso": "Gelato",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Café/Snack",
@@ -3244,6 +3296,7 @@ const COMIDA = [
   {
     "id": "r91",
     "name": "Salt & Straw",
+    "famoso": "Sea Salt con Caramel Ribbons",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Café/Snack",
@@ -3262,6 +3315,7 @@ const COMIDA = [
   {
     "id": "r92",
     "name": "Sprinkles",
+    "famoso": "Cupcake",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Café/Snack",
@@ -3280,6 +3334,7 @@ const COMIDA = [
   {
     "id": "r93",
     "name": "Everglazed Donuts & Cold Brew",
+    "famoso": "Dona maple bacon",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Café/Snack",
@@ -3298,6 +3353,7 @@ const COMIDA = [
   {
     "id": "r94",
     "name": "Sunshine Churros",
+    "famoso": "Churros rellenos",
     "park": "Springs",
     "zone": "Disney Springs",
     "service": "Café/Snack",
@@ -3315,6 +3371,7 @@ const COMIDA = [
   {
     "id": "r69",
     "name": "Karamel-Küche",
+    "famoso": "Manzana acaramelada",
     "park": "EPCOT",
     "zone": "Disney",
     "service": "Café/Snack",
@@ -3332,6 +3389,7 @@ const COMIDA = [
   {
     "id": "r70",
     "name": "Refreshment Port",
+    "famoso": "Poutine",
     "park": "EPCOT",
     "zone": "Disney",
     "service": "Café/Snack",
@@ -3350,6 +3408,7 @@ const COMIDA = [
   {
     "id": "r71",
     "name": "Kabuki Café",
+    "famoso": "Kakigori",
     "park": "EPCOT",
     "zone": "Disney",
     "service": "Café/Snack",
@@ -3367,6 +3426,7 @@ const COMIDA = [
   {
     "id": "r72",
     "name": "Funnel Cakes (pabellón USA)",
+    "famoso": "Funnel cake",
     "park": "EPCOT",
     "zone": "Disney",
     "service": "Café/Snack",
@@ -3384,6 +3444,7 @@ const COMIDA = [
   {
     "id": "r111",
     "name": "The Blue Dragon",
+    "famoso": "Wagyu",
     "park": "Epic",
     "zone": "Universal",
     "service": "Mesa",
@@ -3401,6 +3462,7 @@ const COMIDA = [
   {
     "id": "r112",
     "name": "The Oak & Star Tavern",
+    "famoso": "Costillas BBQ",
     "park": "Epic",
     "zone": "Universal",
     "service": "Rápido",
@@ -3418,6 +3480,7 @@ const COMIDA = [
   {
     "id": "r114",
     "name": "The Palm (Hard Rock Hotel)",
+    "famoso": "NY Strip / Filet mignon (prime)",
     "park": "Otros",
     "zone": "Universal (hoteles)",
     "service": "Mesa",
@@ -3435,6 +3498,7 @@ const COMIDA = [
   {
     "id": "r122",
     "name": "La Crêperie de Paris",
+    "famoso": "Galette Complete (jamón, queso, huevo)",
     "park": "EPCOT",
     "zone": "Disney",
     "service": "Mesa",

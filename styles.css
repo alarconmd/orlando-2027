@@ -151,6 +151,8 @@ ul.tight.pro li{color:#b3f1c2}
 .chip.seat-no{background:#3a1d1d;color:var(--red)}
 .card p{font-size:.87rem;color:var(--muted);margin:4px 0}
 .pnote{color:var(--text)!important;font-weight:500}
+.pnote.famoso{background:rgba(245,185,66,.12);border-left:3px solid var(--gold);padding:5px 8px;border-radius:6px;margin:6px 0}
+.pnote.famoso strong{color:var(--gold)}
 .facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);margin:8px 0}
 .cost{margin-top:8px;font-size:.86rem;color:var(--text)}
 .cost strong{color:var(--accent)}
