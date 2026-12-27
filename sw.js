@@ -1,5 +1,5 @@
 /* Service Worker · Orlando 2027 — actualización fresca + fallback 100% offline */
-const CACHE = "orlando2027-v11-refresh";
+const CACHE = "orlando2027-v111-crab";
 const SHELL = ["./","./index.html","./styles.css","./data.js","./app.js","./manifest.json","./icon.svg"];
 /* reload evita que una versión nueva del SW vuelva a llenar su caché con assets viejos del caché HTTP. */
 const fresh = input => fetch(input, {cache:"reload"});

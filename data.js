@@ -1,4 +1,5 @@
-/* ORLANDO 2027 · Datos normalizados v11 · actualización 27-dic-2026
+/* ORLANDO 2027 · Datos normalizados v11.1 · actualización 27-dic-2026
+   + Mr. & Mrs. Crab (Kirkman) en COMIDA/AHORRO/COMIDA_DIA.
    Sin migraciones push/splice ni decisiones/reservas descartadas. */
 
 const META = {
@@ -7,7 +8,7 @@ const META = {
   "hotel": "Universal's Endless Summer Resort · Dockside Inn & Suites (7000 Universal Blvd) — Early Park Admission + shuttles a Universal y SeaWorld · sin auto",
   "clima": "Pronóstico Open-Meteo consultado 27-dic: NYE 20,9/9,7°C y casi seco. Del 1 al 11 ene el modelo varía; el 5-ene requiere revalidación por lluvia. Revisar radar 24–48 h antes.",
   "reglaOro": "Las niñas de 10 y 15 años pagan tarifa ADULTA en entradas Disney/Universal y en los restaurantes de este plan. Presupuestar 7 adultos; 8 cuando esté el abuelo.",
-  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados; precios no publicados marcados como estimados"
+  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); precios no publicados marcados como estimados"
 };
 
 const PARQUES = {
@@ -109,6 +110,27 @@ const FUENTES = [
     "type": "Oficial",
     "scope": "Dockside no figura; servicio compartido no usable",
     "url": "https://www.mearsconnect.com/hotels-serviced"
+  },
+  {
+    "name": "Mr. & Mrs. Crab · sede Kirkman y menú oficial",
+    "date": "27-dic-2026",
+    "type": "Oficial",
+    "scope": "Horarios 12:00–22:00 Dom–Jue / 12:00–23:00 Vie–Sáb · menú con precios · almuerzo y happy hour",
+    "url": "https://mmcseafood.com/orlando/"
+  },
+  {
+    "name": "Mr. & Mrs. Crab · Our Menu (precios)",
+    "date": "27-dic-2026",
+    "type": "Oficial",
+    "scope": "Chef's Pick S-1 a S-5, boil por libra, lunch 12:00–15:00 Lun–Vie; no festivos/eventos",
+    "url": "https://mmcseafood.com/menu/"
+  },
+  {
+    "name": "Mr. & Mrs. Crab · Specials y #CrabFam",
+    "date": "27-dic-2026",
+    "type": "Oficial",
+    "scope": "Happy hour Dom–Jue 12:00–17:00 y 20:30–22:00 · semanal Lun–Mié · #CrabFam 10% bienvenida",
+    "url": "https://mmcseafood.com/specials/"
   }
 ];
 
@@ -2639,6 +2661,23 @@ const COMIDA = [
     "tips": "Pedir bowl (no burrito) con doble carne = máxima proteína/$."
   },
   {
+    "id": "r42",
+    "name": "Mr. & Mrs. Crab (Kirkman)",
+    "park": "Otros",
+    "zone": "Fuera (I-Drive)",
+    "service": "Mesa",
+    "a": 25,
+    "c": null,
+    "note": "Chef's Pick $24.95–$57.95 · S-4 Classic $39.95 · snow crab 1 lb $37.95 · menú oficial 27-dic",
+    "protein": 5,
+    "proteinNote": "Seafood boil a la libra con camarón, cangrejo y salchicha: proteína alta y compartible",
+    "dishes": "S-1 Basics $24.95 · S-4 #CrabFam Classic $39.95 · S-5 Big Eats $57.95 (2–3) · snow crab ½ lb $19.95 / 1 lb $37.95 · camarón ½ lb $13.95",
+    "res": "Walk-in · app oficial",
+    "seating": "Mesas con mantel de papel · ambiente casual de boil",
+    "tips": "3875 S Kirkman Rd · (407) 751-4900 · Dom–Jue 12:00–22:00 · Vie–Sáb 12:00–23:00. Happy hour Dom–Jue 12:00–17:00 y 20:30–22:00: draft $2, house wine $3, house cocktail $4. Almuerzo Lun–Vie 12:00–15:00 desde $7.55 (no festivos/eventos). #CrabFam = 10% de bienvenida por correo. Confirmar antes: el horario y las promos no están garantizados para 4/6-ene.",
+    "priceVerified": true
+  },
+  {
     "id": "r45",
     "name": "Publix (supermercado)",
     "park": "Otros",
@@ -4219,6 +4258,30 @@ const AHORRO = [
         "d": "Cupones y BOGO variables para agua, fruta y desayuno. Comparar precio local; útil para llegar temprano a EPA sin desayuno sentado."
       },
       {
+        "id": "sv-mmc-crabfam",
+        "prog": "Mr. & Mrs. Crab · #CrabFam (10% de bienvenida)",
+        "costo": "Gratis · suscripción por correo",
+        "save": 0,
+        "url": "https://mmcseafood.com/crabfam/",
+        "d": "Cupón de bienvenida al unirse; también cumpleaños y promos mensuales. No descuentado hasta canjearlo. Aplicar en 4-ene o 6-ene si la visita queda fuera de holidays/special events."
+      },
+      {
+        "id": "sv-mmc-hh",
+        "prog": "Mr. & Mrs. Crab · happy hour bebidas",
+        "costo": "Draft $2 · house wine $3 · house cocktail $4",
+        "save": 0,
+        "url": "https://mmcseafood.com/the-drinks/",
+        "d": "Dom–Jue 12:00–17:00 y 20:30–22:00; excluye holidays y special events. En el viaje: 4-ene y 6-ene (no el 1-ene ni fin de semana 31-dic/2-ene/3-ene). Combinar con almuerzo 12:00–15:00 solo Lun–Vie."
+      },
+      {
+        "id": "sv-mmc-lunch",
+        "prog": "Mr. & Mrs. Crab · lunch special boil",
+        "costo": "Desde $7.55 · camarón ½ lb $12.95",
+        "save": 0,
+        "url": "https://mmcseafood.com/menu/",
+        "d": "Lun–Vie 12:00–15:00; no disponible en holidays ni special events. Aplica 4-ene; el 6-ene (Mié) solo si el local no lo marca como holiday/evento — confirmar al llegar o por (407) 751-4900."
+      },
+      {
         "id": "sv-ftf",
         "prog": "Tarjeta 0% comisión internacional",
         "costo": "Verificar con el banco",
@@ -4348,6 +4411,7 @@ const COMIDA_DIA = {
   "2027-01-05": [
     "r40",
     "r41",
+    "r42",
     "r39",
     "r45"
   ],

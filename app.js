@@ -441,7 +441,7 @@ function renderComida(){
   else if(foodF.sort==="zone") list.sort((x,y)=>x.zone.localeCompare(y.zone));
   else list.sort((x,y)=>y.protein-x.protein || groupCost(x)-groupCost(y));
   $("#tab-comida").innerHTML = `<div class="intro-card"><h2>🍗 Comida & análisis proteína/$</h2>
-    <p>${COMIDA.length} restaurantes del plan y alternativas vigentes. ✓ Menú 27-dic = precio oficial consultado; ≈ = referencia estimada sin precio publicado. Costos para tu grupo de ${groupSize()}, antes de impuestos/propina salvo indicación.</p></div>`
+    <p>${COMIDA.length} restaurantes del plan y alternativas vigentes, incluidos los de FUERA de hotel y parques (filtro de zona). ✓ Menú 27-dic = precio oficial consultado; ≈ = referencia estimada sin precio publicado. Costos para tu grupo de ${groupSize()}, antes de impuestos/propina salvo indicación.</p></div>`
     + foodFiltersHTML()
     + `<p class="count">${list.length} resultados · 🥡 rápido · 🍽️ mesa · 🥘 buffet · 👨‍👩‍👧 familiar · ☕ café/snack — 🚶 abre la ruta a pie en Google Maps · 📅 abre la reserva oficial</p><div class="cards">${list.map(foodCard).join("")}</div>`;
   $("#tab-comida").querySelectorAll("[data-f]").forEach(el=>{
