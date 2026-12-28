@@ -217,6 +217,17 @@ table.timeline td{padding:6px 10px;border-bottom:1px solid var(--border);font-si
 .strat-win ul.tight li{font-size:.85rem;margin:2px 0}
 @media(max-width:560px){.occ-head{flex-direction:column;align-items:flex-start}.occ-meter{width:100%}.win-top{flex-direction:column;gap:4px}}
 @media print{.strat-filter{display:none!important}}
+/* ====== v11.8: orden festivo por sectores, compatible con ambos modos ====== */
+.fest-route{background:linear-gradient(135deg,#172d25,#242038);border:1px solid #436b58;border-left:4px solid var(--green);border-radius:12px;padding:12px 14px;margin:12px 0}
+.fest-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fest-head h5{margin:0;font-size:1rem}.fest-badge{color:#b8f2cf;border:1px solid #47765d;border-radius:999px;padding:3px 9px;font-size:.74rem;font-weight:700}
+.fest-rule{color:var(--text);font-size:.86rem;margin:8px 0}.fest-stops{list-style:none;counter-reset:fest;margin:8px 0 0}
+.fest-stop{counter-increment:fest;display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.1)}
+.fest-stop::before{content:counter(fest);grid-row:1/3;align-self:start;justify-self:start;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#07150e;font-weight:800;margin-top:2px}
+.fest-time{grid-column:2;color:var(--accent2);font-weight:700;font-size:.8rem}.fest-zone{grid-column:2;font-weight:700;font-size:.9rem}.fest-what{grid-column:2;color:var(--muted);font-size:.84rem;line-height:1.45}
+.fest-base{font-size:.76rem;color:var(--muted);margin:10px 0 0}
+@media(max-width:560px){.fest-stop{grid-template-columns:32px minmax(0,1fr);gap:3px 8px}.fest-stop::before{grid-row:1/4}.fest-head{align-items:flex-start}}
+
 
 /* ====== v4: cuenta regresiva + preparación + presupuesto ====== */
 .countdown{margin-top:10px;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.86rem}
@@ -490,7 +501,7 @@ tr.nye-det h6{margin:6px 0 4px}
 </main>
 
 <footer class="app-footer">
-  <p><strong>Actualizado 28-dic-2026.</strong> Horarios y eventos enlazados a fuentes oficiales; clima, afluencia y precios marcados con ≈ son estimaciones. Incluye Mr. &amp; Mrs. Crab (Kirkman), tiendas cercanas al hotel, dirección visible + ruta Uber/Lyft en cada restaurante, ficha 🏨 Hotel y guía 📸 PhotoPass para EPCOT 31-dic con Memory Maker confirmado en la cuenta de Ivan, mejores ubicaciones oficiales, medios de vinculación y vencimiento de descargas. Las reservas activas se distinguen de tareas pendientes. Revalida cambios operativos en las apps oficiales. El plan funciona offline.</p>
+  <p><strong>Actualizado 28-dic-2026.</strong> Horarios y eventos enlazados a fuentes oficiales; clima, afluencia y precios marcados con ≈ son estimaciones. Incluye Mr. &amp; Mrs. Crab (Kirkman), tiendas cercanas al hotel, dirección visible + ruta Uber/Lyft en cada restaurante, ficha 🏨 Hotel, guía 📸 PhotoPass con Memory Maker confirmado y rutas 🎄 festivas por sectores revisadas con fuentes oficiales, planificadores y experiencias de Reddit. Las reservas activas se distinguen de tareas pendientes. Revalida cambios operativos en las apps oficiales. El plan funciona offline.</p>
 </footer>
 
 <!-- Navegación inferior estilo app (móvil) -->
@@ -530,7 +541,9 @@ tr.nye-det h6{margin:6px 0 4px}
 
 
 <script>
-/* ORLANDO 2027 · Datos normalizados v11.7 · actualización 28-dic-2026
+/* ORLANDO 2027 · Datos normalizados v11.8 · actualización 28-dic-2026
+   + Orden por sectores y anclas festivas: EPCOT NYE, Epic 1/3-ene y USF/IoA 2-ene.
+   + Grinchmas adelantado a 10:15; EPA Epic corregido con pruebas TouringPlans oct-2026.
    + Memory Maker confirmado en la cuenta de Ivan + ruta PhotoPass EPCOT para NYE.
    + Mr. & Mrs. Crab (Kirkman) en COMIDA/AHORRO/COMIDA_DIA.
    + COMPRAS_CERCANAS: 7 tiendas/servicios más cercanos al hotel (con distancias ≈ y Apple 1-ene).
@@ -545,7 +558,7 @@ const META = {
   "hotel": "Universal's Endless Summer Resort · Dockside Inn & Suites (7125 Universal Blvd) — Early Park Admission + shuttles a Universal y SeaWorld · sin auto",
   "clima": "Pronóstico Open-Meteo consultado 27-dic: NYE 20,9/9,7°C y casi seco. Del 1 al 11 ene el modelo varía; el 5-ene requiere revalidación por lluvia. Revisar radar 24–48 h antes.",
   "reglaOro": "Las niñas de 10 y 15 años pagan tarifa ADULTA en entradas Disney/Universal y en los restaurantes de este plan. Presupuestar 7 adultos; 8 cuando esté el abuelo.",
-  "actualizacion": "28-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); + dirección visible y ruta Uber/Lyft en cada restaurante (UBICACIONES); precios no publicados marcados como estimados · v11.6: pestaña 🏨 Hotel con ficha de Dockside (Pier 8 Market, Sunset Lounge, Oasis Beach Bar, Starbucks, pizza a la habitación, tienda, shuttles cada 15 min, Wi-Fi y Coca-Cola Freestyle) · v11.6.1: ficha ampliada con la ficha oficial de Universal y su API de hoteles (lavandería, recepción 24 h/ATM, pool bars 21+, Sunset Lounge con cerveza artesanal, teléfonos); los horarios de outlets no se publican en la web (remiten a la app) · v11.7: Memory Maker confirmado en la cuenta de Ivan para EPCOT 31-dic, ruta PhotoPass priorizada, medios de vinculación y vencimiento de descargas"
+  "actualizacion": "28-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); + dirección visible y ruta Uber/Lyft en cada restaurante (UBICACIONES); precios no publicados marcados como estimados · v11.6: pestaña 🏨 Hotel con ficha de Dockside (Pier 8 Market, Sunset Lounge, Oasis Beach Bar, Starbucks, pizza a la habitación, tienda, shuttles cada 15 min, Wi-Fi y Coca-Cola Freestyle) · v11.6.1: ficha ampliada con la ficha oficial de Universal y su API de hoteles (lavandería, recepción 24 h/ATM, pool bars 21+, Sunset Lounge con cerveza artesanal, teléfonos); los horarios de outlets no se publican en la web (remiten a la app) · v11.7: Memory Maker confirmado en la cuenta de Ivan para EPCOT 31-dic, ruta PhotoPass priorizada, medios de vinculación y vencimiento de descargas · v11.8: rutas festivas por sectores para 31-dic y 1/2/3-ene, Grinchmas 10:15, anclas preservadas en ambos modos, EPA Epic actualizada con TouringPlans oct-2026 y fuentes de Reddit"
 };
 
 const PARQUES = {
@@ -626,6 +639,55 @@ const FUENTES = [
     "type": "Oficial",
     "scope": "Temporada 14-nov → 3-ene · Grinchmas y Macy's 2-ene",
     "url": "https://www.universalorlando.com/web/en/us/things-to-do/events/holidays-at-universal"
+  },
+  {
+    "name": "TouringPlans · Holidays at Universal Orlando 2026",
+    "date": "28-dic-2026",
+    "type": "Secundaria",
+    "scope": "Guía actualizada 14-nov-2026: eventos incluidos hasta 3-ene; Grinchmas temprano y márgenes de llegada; Macy's, Celestina, Frog Choir, Hogwarts al anochecer, Tribute Store y CityWalk",
+    "url": "https://touringplans.com/blog/getting-to-know-holidays-at-universal-orlando/"
+  },
+  {
+    "name": "TouringPlans · Epic Universe Rope Drop Guide",
+    "date": "28-dic-2026",
+    "type": "Secundaria",
+    "scope": "Prueba 29-oct-2026: llegar 45–90 min antes de EPA; Mine-Cart→Ministry si se está al frente, invertir si no; lista EPA variable y verificación del pase",
+    "url": "https://www.touringplans.com/blog/2026/10/29/epic-universe-rope-drop-guide/"
+  },
+  {
+    "name": "TouringPlans · decoración navideña 2026 en Universal",
+    "date": "28-dic-2026",
+    "type": "Secundaria",
+    "scope": "Reporte 19-dic-2026: árboles de Celestial Park, figuras Mario/Luigi, detalles Snoggletog, luces de Ministry, Tribute Store y nuevo globo de Earl",
+    "url": "https://touringplans.com/blog/the-saturday-six-looks-at-the-holiday-season-at-universal-orlando/"
+  },
+  {
+    "name": "Disney Tourist Blog · EPCOT New Year's Eve",
+    "date": "28-dic-2026",
+    "type": "Secundaria",
+    "scope": "Reporte actualizado 26-dic-2026: priorizar ambiente sobre filas, Cheers ≈8 min, posición sin acampar, dragón/fuego en China y salida lenta tras medianoche",
+    "url": "https://www.disneytouristblog.com/epcot-new-years-eve/"
+  },
+  {
+    "name": "TouringPlans · Guía NYE Walt Disney World 2026",
+    "date": "28-dic-2026",
+    "type": "Secundaria",
+    "scope": "Programación 31-dic: fiestas EPCOT 19:00–1:00 incluidas con entrada, foto 2027, Goofy Santa y recomendación de llegar temprano",
+    "url": "https://www.touringplans.com/blog/guide-to-new-years-eve-at-walt-disney-world/"
+  },
+  {
+    "name": "Reddit r/UniversalOrlando · día festivo centrado en Harry Potter",
+    "date": "28-dic-2026",
+    "type": "Experiencia",
+    "scope": "Experiencia individual 13-dic-2025 consultada en archivo público: Hogsmeade→Seuss→tren→Diagon→USF; demuestra que shows/decoración llenan el día y que desfile y castillo compiten por la noche",
+    "url": "https://www.reddit.com/r/UniversalOrlando/comments/1plnb86/how_we_spent_our_day_at_ioa_us_unable_to_do_rides/"
+  },
+  {
+    "name": "Reddit r/WaltDisneyWorld · New Years Eve at EPCOT",
+    "date": "28-dic-2026",
+    "type": "Experiencia",
+    "scope": "Experiencias individuales consultadas en archivo público: congestión al caminar entre países y salidas; se usan como advertencia, no como horarios ni reglas oficiales",
+    "url": "https://www.reddit.com/r/WaltDisneyWorld/comments/13qn6tz/new_years_eve_at_epcot/"
   },
   {
     "name": "Universal · menús",
@@ -778,7 +840,8 @@ const DIAS = [
       "✈️ Vuelo confirmado por la familia: despegue 9:00 y llegada MCO 13:15; habitaciones 16:00 y salida a EPCOT 16:30.",
       "🎟️ Entradas EPCOT compradas para 8; no hay otro parque previsto hoy.",
       "Oficial Disney: EPCOT 9:00–1:00 · Luminous 18:30 · Cheers to the New Year 23:54.",
-      "Fiestas y música 19:00–1:00 en World Celebration y World Showcase; Japón, Italia, China, Reino Unido/Canadá, America Gardens y CommuniCore."
+      "Fiestas y música 19:00–1:00 en World Celebration y World Showcase; ruta base Francia→Marruecos→Japón→Italia/America Gardens→China, sin intentar todas.",
+      "Exclusivos de la noche: foto 2027 en World Celebration; Goofy Santa en Odyssey 11:30–15:15 y 16:10–18:30; PaJAMa Jam con countdowns familiares; dragón/fuego en China según programación."
     ],
     "warnings": [
       "🔒 CENA: La Crêperie de Paris, 2 mesas de 4 · Ivan 18:10 #356305081685 · Lina 18:20 #356305087171. Host 17:55 y pedir mesas adyacentes.",
@@ -810,9 +873,9 @@ const DIAS = [
           "16:30 salida a EPCOT; objetivo dentro 17:00–17:15.",
           "17:15–17:45 paseo corto hacia Francia; ninguna atracción que comprometa la cena.",
           "17:55 host stand; 18:10/18:20 La Crêperie en 2 mesas de 4 adyacentes.",
-          "19:45 fiestas 19:00–1:00: Japón, Silent DJ Reino Unido/Canadá, Italia o CommuniCore según energía.",
-          "22:00–22:15 elegir posición junto a la laguna siguiendo indicaciones de Cast Members; baños antes.",
-          "23:54 Cheers to the New Year; medianoche y salida escalonada con transporte por app."
+          "19:45 ruta base Francia→Marruecos→Japón→Italia/America Gardens→China, con paradas cortas. Variante: Silent DJ/Reino Unido o PaJAMa Jam sustituyendo Italia/China, nunca añadiéndolos todos.",
+          "22:00–22:15 elegir posición disponible en el sector donde estén, siguiendo a Cast Members; baños antes y no regresar corriendo a Japón.",
+          "23:54 Cheers to the New Year; tras medianoche seguir dentro hasta 00:45–1:00 y usar la última hora de fiestas antes de una salida lenta."
         ]
       }
     ]
@@ -831,7 +894,7 @@ const DIAS = [
     },
     "events": [
       "Recuperación + almuerzo Mr. & Mrs. Crab + Epic por la noche para 8.",
-      "Epic oficial 9:00–22:00 · EPA 8:00; últimos días de Holidays (hasta 3-ene): Snoggletog y decoración estacional.",
+      "Epic oficial 9:00–22:00 · EPA 8:00; Holidays hasta 3-ene: árboles de Celestial Park, figuras Mario/Luigi, Snoggletog en Berk, luces de Ministry y decoración de Pizza Moon.",
       "Almuerzo walk-in Mr. & Mrs. Crab (Kirkman), 3875 S Kirkman Rd; horario y precios deben confirmarse directamente.",
       "Golden Corral (5535 S Kirkman Rd) queda como opción alterna del día."
     ],
@@ -866,8 +929,9 @@ const DIAS = [
           "Dormir y desayuno ligero en el hotel.",
           "12:30 almuerzo walk-in Mr. & Mrs. Crab Kirkman (3875 S Kirkman Rd) tras confirmar horario; alternativa: Golden Corral (5535 S Kirkman Rd).",
           "14:00 regreso y siesta real.",
-          "17:00 shuttle a Epic; Celestial Park y zonas navideñas hasta 3-ene.",
-          "Cena rápida en The Oak & Star Tavern o Das Stakehaus; precios estimados porque Epic no los publica.",
+          "16:30 shuttle a Epic; ≈17:00 árboles de Celestial Park y fotos junto a Chronos/Luna/Cosmos.",
+          "17:20 Nintendo: figuras Mario/Luigi y guirnaldas; 18:20 Snoggletog en Berk; 19:00 cena rápida en Spit Fyre Grill si está sirviendo (precios Epic estimados/no publicados); alternativa en Celestial Park.",
+          "19:45 luces navideñas de Ministry; 20:25 Celestial Park iluminado y decoración de Pizza Moon; una atracción opcional solo con espera real ≤30 min.",
           "21:00 regreso temprano; el 2-ene comienza con EPA a las 8:00."
         ]
       }
@@ -888,14 +952,16 @@ const DIAS = [
     },
     "events": [
       "USF e IoA 9:00–21:00 · EPA confirmado en IoA 8:00–9:00.",
-      "Holidays oficial hasta 3-ene. Grinchmas 2-ene: 10:15, 11:15, 12:15, 13:15, 15:30, 16:30, 17:30, 18:30.",
-      "Desfile Macy's 2-ene 17:30 (oficial).",
+      "Holidays oficial hasta 3-ene. Grinchmas 2-ene: 10:15, 11:15, 12:15, 13:15, 15:30, 16:30, 17:30, 18:30; se elige la primera función 10:15.",
+      "Desfile Macy's 2-ene 17:30 (oficial) + Celestina en Diagon, Frog Choir navideño y The Magic of Christmas at Hogwarts Castle al anochecer; funciones variables en app.",
+      "USF: Tribute Store 2026 dedicada al centenario de Macy's, Earl the Squirrel y Blues Brothers navideños al pasar; no añadir todos como filas separadas.",
       "MYTHOS 13:00 para 8 · ID 639283096121236992.",
       "THE PALM 20:00 para 8 · OpenTable #2110135415."
     ],
     "warnings": [
       "Desayuno rápido en Dockside: la EPA de IoA empieza 8:00; Starbucks CityWalk solo sirve si se entra a las 9:00.",
-      "Grinchmas elegido 12:15: llegar 11:55; salir hacia Mythos al terminar.",
+      "Grinchmas elegido 10:15: fila 9:30 por crowd 9/10; show ≈30 min. Si se pierde, usar 11:15/12:15 solo si Mythos 13:00 sigue protegido; no asumir asiento.",
+      "Hogwarts nocturno: confirmar en app y salir de Hogsmeade a más tardar 19:10. Si el grupo no puede cumplirlo, omitir el castillo antes que The Palm.",
       "The Palm: llegar 19:45, dress code resort/business-casual; no-show $50/pp según confirmación.",
       "Mythos aplica 18% automático a grupos de 6+; revisar cada política en la reserva."
     ],
@@ -911,7 +977,7 @@ const DIAS = [
       "mm": 0,
       "prob": 0
     },
-    "planB": "Si llueve: Bourne Stuntacular, Horror Make-Up Show y Grinchmas son 100% bajo techo; Forbidden Journey y Gringotts son indoor. Si el abuelo se cansa: dividir el grupo — las niñas y adultos a rides, el abuelo con un adulto descansa en Three Broomsticks (salón grande, butterbeer caliente) o en el lobby del Hard Rock.",
+    "planB": "Si llueve: Grinchmas es techado y sigue siendo el ancla; Tribute Store, Forbidden Journey y restaurantes sirven de pausa. Macy's y el castillo pueden cancelarse por clima: no prometerlos ni retrasar The Palm esperando una reposición. Si el abuelo se cansa, dividir el grupo y descansar en Mythos/Hard Rock sin separarlo sin un adulto.",
     "ocupacion": {
       "pct": 88,
       "rango": "82-94%",
@@ -919,75 +985,75 @@ const DIAS = [
     },
     "estrategias": {
       "garantiza": {
-        "desc": "Proteger Hagrid's y VelociCoaster con EPA, y encajar espectáculos y reservas sin esperas innecesarias.",
+        "desc": "EPA asegura las atracciones volátiles; Grinchmas 10:15, Mythos, Celestina/Frog Choir, Macy's, Hogwarts y The Palm son anclas. Bourne/Gringotts ceden si compiten.",
         "pasos": [
           {
-            "h": "07:15-10:00",
+            "h": "07:15-09:30",
             "occ": 50,
             "items": [
-              "Desayuno en Dockside y shuttle 7:15; EPA IoA 8:00",
-              "Hagrid's primero y VelociCoaster después"
+              "Desayuno Dockside, shuttle 7:15 y EPA IoA 8:00",
+              "Hagrid's primero y VelociCoaster después; salir hacia Seuss a las 9:30"
             ]
           },
           {
-            "h": "10:00-12:00",
+            "h": "09:30-12:50",
             "occ": 68,
             "items": [
-              "Forbidden Journey y Spider-Man",
-              "Baños y llegada 11:55 a Grinchmas 12:15"
+              "Grinchmas 10:15 con 45 min de margen; decoración Seuss al salir",
+              "Forbidden Journey o Spider-Man solo si la cola permite llegar a Mythos 12:50"
             ]
           },
           {
-            "h": "12:15-17:00",
+            "h": "12:50-16:30",
             "occ": 90,
             "items": [
-              "Grinchmas 12:15 y Mythos 13:00",
-              "Hogwarts Express a USF y Bourne Stuntacular"
+              "Mythos 13:00; Frog Choir navideño en Hogsmeade y tren a USF si el pase lo permite",
+              "Diagon: Celestina en función compatible + Tribute Store; posición Macy's 16:30"
             ]
           },
           {
-            "h": "17:00-21:00",
+            "h": "16:30-20:00",
             "occ": 93,
             "items": [
-              "Desfile Macy's 17:30",
-              "The Palm 20:00 para 8"
+              "Macy's 17:30; después reingreso a pie a IoA para Hogwarts navideño si la app lo confirma",
+              "Salir de Hogsmeade a más tardar 19:10; The Palm host 19:45 y cena 20:00 para 8"
             ]
           }
         ]
       },
       "cantidad": {
-        "desc": "Priorizar atracciones de espera corta sin sacrificar las reservas confirmadas.",
+        "desc": "Sumar atracciones cortas solo en los huecos: se mantienen Grinchmas 10:15, Mythos, Macy's, los shows navideños posibles y The Palm. El modo cantidad no convierte Macy's en opcional.",
         "pasos": [
           {
-            "h": "07:15-10:00",
+            "h": "07:15-09:30",
             "occ": 50,
             "items": [
-              "EPA IoA: Hagrid's o VelociCoaster según cola real",
-              "Otra atracción solo si la espera es menor de 30 min"
+              "EPA IoA: Hagrid's y VelociCoaster si operan; usar single rider solo si el grupo acepta separarse",
+              "No superar las 9:30: la primera Grinchmas también es prioridad en este modo"
             ]
           },
           {
-            "h": "10:00-12:00",
+            "h": "09:30-12:50",
             "occ": 68,
             "items": [
-              "Forbidden Journey, Spider-Man y Kong según espera",
-              "Grinchmas 12:15 si el grupo prioriza el descanso"
+              "Grinchmas 10:15; después elegir Forbidden Journey, Spider-Man o Kong, no los tres",
+              "Baños y host Mythos 12:50; reserva 13:00 intacta"
             ]
           },
           {
-            "h": "12:15-17:00",
+            "h": "12:50-16:30",
             "occ": 90,
             "items": [
-              "Mythos 13:00 es obligatorio por reserva",
-              "USF: Gringotts, Mummy y Bourne según colas"
+              "Tras Mythos: Frog Choir + tren; Diagon/Celestina y Tribute Store forman el bloque festivo",
+              "Una atracción USF de espera <20 min solo si no desplaza esos anclas ni la posición Macy's 16:30"
             ]
           },
           {
-            "h": "17:00-21:00",
+            "h": "16:30-20:00",
             "occ": 93,
             "items": [
-              "Desfile 17:30 opcional; re-rides de espera corta",
-              "The Palm 20:00 para 8"
+              "Macy's 17:30 completo; Hogwarts navideño solo si aparece en app y permite salir 19:10",
+              "Sin re-rides que comprometan The Palm 20:00; las cantidades se recuperan el 6 y 9"
             ]
           }
         ]
@@ -996,17 +1062,16 @@ const DIAS = [
     "options": [
       {
         "reco": true,
-        "title": "EPA IoA + Grinchmas 12:15 + Mythos + Macy's + The Palm",
-        "summary": "Mañana de atracciones, descansos programados y reservas sin conflictos.",
+        "title": "EPA IoA + Grinchmas 10:15 + Harry Potter navideño + Macy's + The Palm",
+        "summary": "Festividades por sectores, dos headliners temprano y ambas reservas intactas; atracciones secundarias solo en huecos.",
         "steps": [
-          "06:45 desayuno rápido Dockside Market & Grill o alimentos comprados la noche anterior.",
-          "07:15 shuttle; 08:00 EPA IoA: Hagrid's y VelociCoaster según elegibilidad.",
-          "10:00 Forbidden Journey y Spider-Man; descansos breves.",
-          "11:55 llegada a Grinchmas 12:15; 13:00 Mythos para 8.",
-          "14:30 Hogwarts Express a USF si el pase es park-to-park; Bourne Stuntacular y Diagon Alley.",
-          "17:00 posición para desfile Macy's 17:30 en Hollywood.",
-          "18:15 paseo corto/café hacia Hard Rock; 19:45 llegada a The Palm.",
-          "20:00 cena para 8; shuttle al hotel al terminar."
+          "06:45 desayuno rápido Dockside o alimentos comprados; 07:15 shuttle; 08:00 EPA IoA: Hagrid's y VelociCoaster según elegibilidad.",
+          "09:30 fila Seuss; 10:15 Grinchmas; decoración/Whos al salir y una atracción compatible antes de Mythos.",
+          "12:50 host Mythos; 13:00 almuerzo para 8; 14:15 Frog Choir navideño en la primera función compatible de la app.",
+          "15:10 Hogwarts Express a USF si el pase es park-to-park; Celestina, Diagon y Tribute Store sin añadir Bourne/Gringotts si retrasan la tarde.",
+          "16:30 posición New York/Mummy para Macy's 17:30; alternativa tardía junto a Transformers.",
+          "18:00 salida a pie por CityWalk y reingreso a IoA; Hogwarts navideño solo si la app lo confirma; salida obligatoria de Hogsmeade 19:10.",
+          "19:45 host The Palm; 20:00 cena para 8; shuttle al hotel al terminar."
         ]
       }
     ]
@@ -1024,15 +1089,16 @@ const DIAS = [
     },
     "events": [
       "Epic oficial 10:00–21:00 · EPA 9:00.",
-      "Último día de Holidays Universal: Snoggletog en Isle of Berk y decoración estacional.",
+      "Último día de Holidays Universal: Snoggletog en Berk, decoración Nintendo, luces de Ministry y árboles de Celestial Park; nada de esto se pospone al 4-ene.",
       "THE BLUE DRAGON 19:00 para 8 · ID 639291479245311104."
     ],
     "warnings": [
-      "Comprobar en la app las atracciones participantes de EPA; no asumir que todo Epic abre temprano.",
+      "Comprobar esa mañana la lista EPA y elegibilidad individual. La guía TouringPlans oct-2026 incluía Ministry, Nintendo, Berk y Stardust; la lista ha cambiado varias veces.",
+      "Día cargado: fila de shuttle ≈7:15 y turnstiles ≈7:30 para EPA 9:00; no llegar a las 8:15 esperando estar al frente.",
       "Blue Dragon exige entrada válida al parque y aplica 18% automático para grupos de 6+.",
       "El menú de Blue Dragon no publica precios: el presupuesto por persona es estimado."
     ],
-    "transport": "Shuttle Dockside↔Epic; llegar 8:15 para EPA 9:00 y confirmar último bus de regreso.",
+    "transport": "Shuttle Dockside↔Epic: estar en la fila ≈7:15 para llegar a turnstiles ≈7:30 (45–90 min antes de EPA 9:00 según prueba TouringPlans). Confirmar operación y último bus en concierge.",
     "weather": {
       "hi": 23.5,
       "lo": 14.3,
@@ -1052,75 +1118,75 @@ const DIAS = [
     },
     "estrategias": {
       "garantiza": {
-        "desc": "Usar EPA para las atracciones participantes y reservar el pico para shows y comida.",
+        "desc": "Atacar las colas costosas con EPA y dedicar el pico a decoración/shows. Mine-Cart/Ministry se ordenan por posición real; Snoggletog y Blue Dragon no se mueven.",
         "pasos": [
           {
-            "h": "08:15-10:00",
+            "h": "07:15-10:00",
             "occ": 50,
             "items": [
-              "Shuttle 8:15 y EPA 9:00",
-              "Mario Kart y Monsters Unchained si están en la lista EPA"
+              "Fila shuttle ≈7:15, turnstiles ≈7:30 y EPA 9:00; mostrar elegibilidad",
+              "Si están al frente: Mine-Cart Madness→Battle at the Ministry; si no, invertir. Verificar lista/operación del día"
             ]
           },
           {
-            "h": "10:00-12:00",
+            "h": "10:00-14:00",
             "occ": 68,
             "items": [
-              "Battle at the Ministry según espera real",
-              "Snoggletog y Isle of Berk en su último día navideño"
+              "Nintendo: figuras y guirnaldas si están de paso; no repetir si quedaron completas el 1-ene",
+              "Berk: Snoggletog + The Untrainable Dragon en función compatible + almuerzo Spit Fyre"
             ]
           },
           {
-            "h": "12:00-16:00",
+            "h": "14:00-17:20",
             "occ": 88,
             "items": [
-              "Le Cirque Arcanus y The Untrainable Dragon",
-              "Almuerzo rápido en Oak & Star o Spit Fyre"
+              "Le Cirque Arcanus, Monsters Unchained y pendientes cortos; evitar una sola fila de horas",
+              "Stardust Racers solo si opera y encaja antes de la transición al anochecer"
             ]
           },
           {
-            "h": "16:00-21:00",
+            "h": "17:20-21:00",
             "occ": 93,
             "items": [
-              "Dark Universe y Stardust Racers si opera",
-              "Blue Dragon 19:00 para 8"
+              "Celestial Park al anochecer; luces Ministry pendientes con salida 18:25 hacia cena",
+              "Blue Dragon host 18:45/cena 19:00; cierre con árboles iluminados y Pizza Moon"
             ]
           }
         ]
       },
       "cantidad": {
-        "desc": "Maximizar atracciones cortas sin comprometer la cena de las 19:00.",
+        "desc": "Más atracciones cortas en los huecos, pero sin borrar el último Snoggletog ni la cena. EPA prioriza Mine-Cart/Ministry; Berk y Celestial son bloques fijos aunque no sumen rides.",
         "pasos": [
           {
-            "h": "08:15-10:00",
+            "h": "07:15-10:00",
             "occ": 50,
             "items": [
-              "EPA: atracciones participantes de espera corta",
-              "Stardust Racers si la espera es menor de 30 min"
+              "Llegada temprana y EPA: Mine-Cart→Ministry al frente; invertir si ya hay mucha gente",
+              "Si alguna no opera: Mario Kart, Hiccup's o Stardust según lista y espera real, sin asumir Monsters en EPA"
             ]
           },
           {
-            "h": "10:00-12:00",
+            "h": "10:00-14:00",
             "occ": 68,
             "items": [
-              "Isle of Berk y Dark Universe por zonas",
-              "Ministry solo si la espera cabe antes del almuerzo"
+              "Nintendo: decoración + una espera corta; Berk: Snoggletog, show compatible y Spit Fyre",
+              "Toothless solo si la familia lo elige sobre otra atracción: su fila puede consumir la ventana"
             ]
           },
           {
-            "h": "12:00-16:00",
+            "h": "14:00-17:20",
             "occ": 88,
             "items": [
-              "Shows y almuerzo durante el pico",
-              "Nintendo: elegir solo esperas manejables"
+              "Le Cirque Arcanus en el pico y luego Dark Universe/Nintendo por zonas con esperas <40 min",
+              "Ministry solo si no se hizo en EPA; no reiniciar el día cruzando por una espera larga"
             ]
           },
           {
-            "h": "16:00-21:00",
+            "h": "17:20-21:00",
             "occ": 93,
             "items": [
-              "Pendientes hasta las 18:30",
-              "Blue Dragon 19:00 y cierre tranquilo"
+              "Detener el recuento para árboles/luces del último día; host Blue Dragon 18:45",
+              "Cena 19:00 y cierre Celestial; re-rides únicamente después si quedan tiempo y energía"
             ]
           }
         ]
@@ -1132,13 +1198,12 @@ const DIAS = [
         "title": "Epic completo + último día Holidays + Blue Dragon",
         "summary": "EPA 9:00, mundos principales y cena confirmada para 8.",
         "steps": [
-          "08:15 shuttle; 09:00 EPA según atracciones publicadas en app.",
-          "Priorizar Mario Kart y Monsters Unchained si participan en EPA; Battle at the Ministry según cola real.",
-          "Shows con asiento: Le Cirque Arcanus y The Untrainable Dragon.",
-          "Almuerzo en The Oak & Star Tavern o Spit Fyre Grill; último día de Snoggletog.",
-          "Tarde en Isle of Berk y Dark Universe; Stardust Racers al anochecer si opera.",
-          "18:45 llegada a The Blue Dragon; 19:00 cena para 8.",
-          "Cierre en Celestial Park y shuttle al hotel."
+          "07:15 fila de shuttle; ≈07:30 turnstiles; 09:00 EPA con lista y elegibilidad confirmadas.",
+          "Al frente: Donkey Kong Mine-Cart Madness→Battle at the Ministry; si no, invertir. Sustituir según operación, sin asumir Monsters Unchained en EPA.",
+          "10:00 detalles Nintendo de paso; 11:00 último Snoggletog en Berk + The Untrainable Dragon en función compatible + almuerzo Spit Fyre.",
+          "Tarde: Le Cirque Arcanus y Dark Universe/Nintendo por zonas; Stardust Racers solo si opera y la espera encaja.",
+          "17:20 árboles de Celestial Park; luces Ministry pendientes con salida 18:25 hacia la cena.",
+          "18:45 llegada a The Blue Dragon; 19:00 cena para 8; cierre con árboles iluminados y decoración de Pizza Moon; shuttle al hotel."
         ]
       }
     ]
@@ -1499,14 +1564,14 @@ const DIAS = [
     },
     "estrategias": {
       "garantiza": {
-        "desc": "Garantiza Battle at the Ministry y Mario Kart —las dos volátiles de Epic— en la primera hora y cierra el parque con las estrellas seguras.",
+        "desc": "Usar la lista EPA real para Mine-Cart Madness y Battle at the Ministry, las dos colas más costosas en la prueba TouringPlans oct-2026; Mario Kart queda después según espera.",
         "pasos": [
           {
             "h": "08:00-10:00",
             "occ": 50,
             "items": [
-              "EPA si aplica: Mario Kart + Monsters Unchained primero (Ministry NO entra en EPA)",
-              "Luego rope drop/cola virtual de Battle at the Ministry antes de que crezca"
+              "Confirmar EPA y estar en turnstiles 45–60 min antes; Ministry sí figuraba en la prueba oct-2026, pero la lista puede cambiar",
+              "Al frente: Mine-Cart Madness→Battle at the Ministry; si no, invertir. Mario Kart/Monsters después según lista y cola real"
             ]
           },
           {
@@ -1541,8 +1606,8 @@ const DIAS = [
             "h": "08:00-10:00",
             "occ": 50,
             "items": [
-              "Lote frío: Yoshi's Adventure + Stardust Racers + Constellation Carousel (colas casi nulas)",
-              "Dark Universe al abrir: Monsters Unchained antes de inflarse la fila"
+              "EPA confirmada: Mine-Cart/Ministry según posición; alternativas Yoshi's o Stardust si figuran y tienen cola corta",
+              "Sin EPA: Curse of the Werewolf→Stardust Racers→Hiccup's Wing Gliders según prueba TouringPlans; Monsters cuando ceda"
             ]
           },
           {
@@ -2088,6 +2153,68 @@ const DIAS = [
   }
 ];
 
+/* v11.8 · Rutas festivas visibles en todos los modos: las reservas y los eventos
+   irrepetibles son anclas; las atracciones se intercambian alrededor de ellos. */
+const RUTAS_FESTIVAS = {
+  "2026-12-31": {
+    "titulo": "🎆 EPCOT · fiestas exclusivas sin cruzar el parque",
+    "badge": "SOLO 31-DIC · entrada regular",
+    "regla": "Cena y Cheers mandan. Elegir la ruta base de World Showcase O una variante; no intentar las ocho fiestas ni una atracción con espera larga. Los horarios se revalidan en My Disney Experience.",
+    "sectores": [
+      {"hora":"17:00–17:25", "zona":"World Celebration → Francia", "que":"Foto 2027 y Spaceship Earth solo sin fila. Goofy Santa en Odyssey figura hasta 18:30, pero se omite si hay espera. Salir hacia La Crêperie a tiempo."},
+      {"hora":"17:50–19:40", "zona":"Francia · cena protegida", "que":"Host 17:55; Ivan 18:10 y Lina 18:20. Luminous 18:30 queda excluido por incompatibilidad real."},
+      {"hora":"19:45–22:00", "zona":"Ruta base: Francia → Marruecos → Japón → Italia/America Gardens → China", "que":"Paradas cortas de ambiente y PhotoPass activo. Priorizar Japón, Italia y el dragón iluminado/fuego de China; elegir posición de fuegos en el sector disponible sin regresar corriendo a Japón."},
+      {"hora":"Variante, NO adicional", "zona":"Reino Unido/Canadá o Imagination!", "que":"Si la familia prefiere Silent DJ + rock británico, sustituir Italia/China. Si prefiere personajes y countdowns familiares, elegir PaJAMa Jam y renunciar a China/Italia; así se evita un doble cruce."},
+      {"hora":"22:15–00:00", "zona":"Laguna · Cheers 23:54", "que":"Baños antes, posición segura indicada por Cast Members y permanecer en ella. Cheers dura aproximadamente 8 minutos: no hace falta acampar toda la tarde."},
+      {"hora":"00:00–1:00", "zona":"Fiestas + salida lenta", "que":"Aprovechar la última hora dentro de EPCOT y pedir transporte sin sumarse de inmediato a la avalancha de salida; mantener el punto de encuentro."}
+    ],
+    "base": "Base: programación oficial Disney; TouringPlans y Disney Tourist Blog para estrategia; Reddit solo como experiencia de congestión."
+  },
+  "2027-01-01": {
+    "titulo": "🎄 Epic de noche · decoración por mundos",
+    "badge": "HOLIDAYS HASTA 3-ENE",
+    "regla": "Es recuperación, no maratón: cinco paradas festivas alrededor del eje Celestial Park y una sola atracción opcional con espera real ≤30 min. Si falta energía, proteger Nintendo, Snoggletog y Celestial Park nocturno.",
+    "sectores": [
+      {"hora":"17:00–17:20", "zona":"Celestial Park · entrada", "que":"Chronos, Luna Overlook y Cosmos Fountain con árboles antes del anochecer; fotos sin alejarse del eje central."},
+      {"hora":"17:20–18:20", "zona":"SUPER NINTENDO WORLD", "que":"Figuras de nieve de Mario y Luigi en el portal, guirnaldas con bloques/estrellas/hongos y gráficos de copos en la iluminación. Atracción solo si no desplaza la ruta."},
+      {"hora":"18:20–19:45", "zona":"Isle of Berk · Snoggletog + cena", "que":"Árboles, coronas de cuernos, detalles de manzanas junto a Spit Fyre y ambiente vikingo. Cena rápida en Spit Fyre Grill si está sirviendo según la app; alternativa en Celestial Park sin desplazamiento extra."},
+      {"hora":"19:45–20:25", "zona":"Ministry of Magic", "que":"Place Cachée y su paquete de luces navideñas ya de noche; paseo ambiental, sin añadir Ministry si la espera es larga."},
+      {"hora":"20:25–21:00", "zona":"Celestial Park + Pizza Moon", "que":"Árboles iluminados y la decoración temática de Pizza Moon antes del shuttle. No quedarse hasta el cierre si el grupo está agotado."}
+    ],
+    "base": "Base: fechas oficiales Universal + reporte fotográfico TouringPlans 19-dic-2026. La decoración es ambiente, no una función con asiento garantizado."
+  },
+  "2027-01-02": {
+    "titulo": "🎄 USF + IoA · anclas festivas sin desvíos innecesarios",
+    "badge": "PENÚLTIMO FIN DE SEMANA · crowd 9/10",
+    "regla": "Hoy se sacrifican Bourne, Gringotts y re-rides si compiten con la ruta: se recuperan el 6 o 9; Grinchmas, Celestina, Frog Choir, Macy's y Hogwarts navideño terminan el 3-ene. Shows callejeros dependen de la app y asientos/posiciones no están garantizados.",
+    "sectores": [
+      {"hora":"07:15–09:30", "zona":"IoA · EPA → Hogsmeade/Jurassic", "que":"Shuttle 7:15; Hagrid's y VelociCoaster según elegibilidad y operación. No añadir Spider-Man si pone en riesgo la llegada a Seuss."},
+      {"hora":"09:30–10:45", "zona":"Seuss Landing · Grinchmas 10:15", "que":"Fila a las 9:30 (45 min de margen en día cargado), primera función 10:15 y salida aproximada 10:45. La primera función suele ser menos demandada; no hay Express ni asiento reservado incluido."},
+      {"hora":"10:45–12:50", "zona":"Seuss → Marvel/Hogsmeade → Mythos", "que":"Decoración y Whos de paso; Forbidden Journey o Spider-Man solo con cola compatible. Baños antes; host de Mythos 12:50 y reserva 13:00 para 8."},
+      {"hora":"14:15–15:10", "zona":"Hogsmeade · Frog Choir navideño", "que":"Primera función compatible publicada en la app, decoración de tiendas y fotos. Después Hogwarts Express a USF si el pase es park-to-park; si no, salida/cruce por CityWalk."},
+      {"hora":"15:30–16:30", "zona":"Diagon Alley → New York", "que":"Celestina Warbeck en su primera función compatible; decoración de Diagon y Tribute Store 2026 dedicada al centenario de Macy's. Earl solo si el encuentro/cola encaja; Blues Brothers navideño únicamente al pasar."},
+      {"hora":"16:30–18:00", "zona":"New York · Macy's 17:30", "que":"Posición 16:30 por ser día 9/10: primera opción frente a Mummy/Palace Arcade junto al árbol; alternativa de último momento, lado de laguna de Transformers. Desfile ≈30 min; no sentarse a comer durante esta ventana."},
+      {"hora":"18:00–19:10", "zona":"CityWalk → IoA · Hogwarts al anochecer", "que":"Salir de USF y reingresar a IoA a pie, sin depender de la cola del tren. Ver The Magic of Christmas at Hogwarts Castle, que suele repetirse desde el anochecer, solo si aparece en la app. Salida obligatoria de Hogsmeade a más tardar 19:10."},
+      {"hora":"19:10–20:00", "zona":"IoA → CityWalk → Hard Rock", "que":"Caminata directa a The Palm; host 19:45 y cena 20:00 para 8. Si el grupo no puede cumplir el límite de 19:10, se omite el castillo antes que arriesgar la reserva."}
+    ],
+    "base": "Base: Universal fija temporada/funciones; TouringPlans aporta márgenes y posiciones; Orlando Informer y Reddit validan que la noche obliga a elegir entre desfile y castillo. Esta ruta los separa con margen, no los garantiza."
+  },
+  "2027-01-03": {
+    "titulo": "🎄 Epic · último día para cerrar cada mundo festivo",
+    "badge": "ÚLTIMO DÍA HOLIDAYS",
+    "regla": "Snoggletog y la decoración no se posponen al 4-ene. Llegada temprana para las dos colas más costosas; shows y decoración durante el pico; Blue Dragon sigue bloqueado a las 19:00.",
+    "sectores": [
+      {"hora":"07:15–10:00", "zona":"Entrada → Nintendo/Ministry · EPA 9:00", "que":"Estar en fila de shuttle ≈7:15 y en turnstiles ≈7:30 por día cargado. Confirmar elegibilidad y lista EPA: si están al frente, Mine-Cart Madness→Battle at the Ministry; si no, invertir. Sustituir por Mario Kart/Berk si la lista u operación lo exige."},
+      {"hora":"10:00–11:00", "zona":"SUPER NINTENDO WORLD", "que":"Figuras Mario/Luigi, guirnaldas temáticas y copos en iluminación mientras ya están en el mundo; no cruzar el parque solo para repetirlas si quedaron completas el 1-ene."},
+      {"hora":"11:00–14:00", "zona":"Isle of Berk · Snoggletog completo", "que":"Árboles, coronas, manzanas junto a Spit Fyre y fotos; The Untrainable Dragon en la función publicada que encaje y almuerzo en Spit Fyre. Toothless solo si su cola no sacrifica el show ni el almuerzo."},
+      {"hora":"14:00–17:20", "zona":"Ministry/Dark Universe/Celestial · pico", "que":"Le Cirque Arcanus en función publicada, Monsters Unchained o pendientes cortos. Stardust Racers si opera y la espera encaja; evitar consumir toda la tarde en una sola fila."},
+      {"hora":"17:20–18:35", "zona":"Celestial Park + Ministry al anochecer", "que":"Árboles de Luna/Cosmos y foto navideña. Si las luces de Ministry quedaron pendientes del 1-ene, hacerlas ahora y salir hacia el restaurante a más tardar 18:25."},
+      {"hora":"18:35–cierre", "zona":"The Blue Dragon → Celestial Park", "que":"Host 18:45 y cena 19:00 para 8. Después, última vista de árboles iluminados, detalles de Pizza Moon y cierre tranquilo; no programar otra atracción obligatoria."}
+    ],
+    "base": "Base: Universal para último día y app para operación; TouringPlans 29-oct-2026 para EPA y reporte 19-dic-2026 para los detalles por mundo."
+  }
+};
+
 const ACTIVIDADES = [
   {
     "id": "u1",
@@ -2250,8 +2377,10 @@ const ACTIVIDADES = [
     "a": 0,
     "c": null,
     "note": "Incluido · estacional",
-    "tips": "Ver desde el inicio de la ruta (Hollywood) para terminar antes.",
-    "best": "2-ene 17:30 · oficial"
+    "tips": "Día cargado: posición 16:30 frente a Mummy/Palace Arcade; si llegan tarde, lado de laguna de Transformers. Después, salida hacia IoA sin retrasar The Palm.",
+    "best": "2-ene 17:30 · oficial",
+    "validFrom": "2026-11-14",
+    "validTo": "2027-01-03"
   },
   {
     "id": "u11",
@@ -2395,8 +2524,10 @@ const ACTIVIDADES = [
     "a": 0,
     "c": null,
     "note": "Incluido · estacional",
-    "tips": "Teatro techado: perfecto para descansar. Llegar 30 min antes.",
-    "best": "2-ene: 10:15, 11:15, 12:15, 13:15, 15:30–18:30"
+    "tips": "Primera función 10:15; fila 9:30 en este día 9/10. Otras funciones exigen 45–60 min; sin Express ni asiento reservado incluido.",
+    "best": "2-ene 10:15 · elegida",
+    "validFrom": "2026-11-14",
+    "validTo": "2027-01-03"
   },
   {
     "id": "u21",
@@ -4137,6 +4268,18 @@ const SHOWS = [
   },
   {
     "park": "EPCOT",
+    "name": "Cheers to the New Year: A Sparkling Celebration",
+    "type": "Nocturno",
+    "times": "31-dic 23:54 · oficial",
+    "dur": 8,
+    "arrive": "Posición disponible 22:15; no exige acampar",
+    "seat": "No",
+    "note": "Presentación breve y exclusiva de NYE; prioridad sobre atracciones. Cena 18:10/18:20 intacta.",
+    "validFrom": "2026-12-31",
+    "validTo": "2026-12-31"
+  },
+  {
+    "park": "EPCOT",
     "name": "Voices of Liberty",
     "type": "Musical",
     "times": "~12:15-17:15 cada hora (verif.)",
@@ -4213,7 +4356,21 @@ const SHOWS = [
     "dur": 30,
     "arrive": "30 min",
     "seat": "No",
-    "note": "Horario oficial consultado 27-dic."
+    "note": "2-ene: posición 16:30 frente a Mummy/Palace Arcade; alternativa tardía junto a Transformers.",
+    "validFrom": "2026-11-14",
+    "validTo": "2027-01-03"
+  },
+  {
+    "park": "USF",
+    "name": "Celestina Warbeck and the Banshees · Navidad",
+    "type": "Calle/Musical",
+    "times": "Funciones durante el día · repertorio navideño hasta 3-ene; hora exacta en app",
+    "dur": 20,
+    "arrive": "10-15 min",
+    "seat": "No",
+    "note": "Diagon Alley: elegir la primera función compatible después de Mythos; no cruzar USF solo por una hora no confirmada.",
+    "validFrom": "2026-11-14",
+    "validTo": "2027-01-03"
   },
   {
     "park": "IoA",
@@ -4221,9 +4378,11 @@ const SHOWS = [
     "type": "Teatro/Musical",
     "times": "2-ene 10:15, 11:15, 12:15, 13:15, 15:30, 16:30, 17:30, 18:30",
     "dur": 30,
-    "arrive": "30 min",
-    "seat": "SÍ · techado",
-    "note": "Elegida 12:15 antes de Mythos; temporada hasta 3-ene."
+    "arrive": "45 min en día cargado",
+    "seat": "SÍ · techado · no reservado",
+    "note": "Elegida primera función 10:15 con fila 9:30; temporada hasta 3-ene.",
+    "validFrom": "2026-11-14",
+    "validTo": "2027-01-03"
   },
   {
     "park": "IoA",
@@ -4233,7 +4392,19 @@ const SHOWS = [
     "dur": 15,
     "arrive": "10 min",
     "seat": "No",
-    "note": "Coro de ranas de Hogwarts + baile de Beauxbatons/Durmstrang en Hogsmeade."
+    "note": "Coro de ranas de Hogwarts + baile de Beauxbatons/Durmstrang en Hogsmeade. Repertorio Frog Choir navideño hasta 3-ene."
+  },
+  {
+    "park": "IoA",
+    "name": "The Magic of Christmas at Hogwarts Castle",
+    "type": "Nocturno",
+    "times": "Desde anochecer hasta cierre · suele repetirse ≈cada 20 min · hasta 3-ene; app manda",
+    "dur": 0,
+    "arrive": "15 min antes del anochecer",
+    "seat": "No",
+    "note": "2-ene: después de Macy's mediante reingreso a pie a IoA; salir de Hogsmeade 19:10 para The Palm.",
+    "validFrom": "2026-11-14",
+    "validTo": "2027-01-03"
   },
   {
     "park": "IoA",
@@ -4264,6 +4435,18 @@ const SHOWS = [
     "arrive": "30 min",
     "seat": "SÍ · teatro",
     "note": "Dragones volando sobre el público."
+  },
+  {
+    "park": "Epic",
+    "name": "Snoggletog + Navidad en Epic Universe",
+    "type": "Ambientación",
+    "times": "Durante horario del parque · último día 3-ene",
+    "dur": 0,
+    "arrive": "-",
+    "seat": "No",
+    "note": "Berk, Nintendo, Ministry y Celestial Park: seguir la ruta festiva del día; es decoración/ambiente, no función garantizada.",
+    "validFrom": "2026-11-14",
+    "validTo": "2027-01-03"
   },
   {
     "park": "Epic",
@@ -4448,7 +4631,7 @@ const SHOPPING_DIAS = [
 ];
 
 const NYE = {
-  "intro": "31-dic-2026 en EPCOT para 8. Vuelo MCO 13:15 → habitaciones 16:00 → salida 16:30 → EPCOT aproximadamente 17:00. Parque oficial 9:00–1:00. Cena protegida en La Crêperie 18:10/18:20. Luminous 18:30 no es compatible con la cena; Cheers to the New Year comienza 23:54. Fiestas y música 19:00–1:00.",
+  "intro": "31-dic-2026 en EPCOT para 8. Vuelo MCO 13:15 → habitaciones 16:00 → salida 16:30 → EPCOT aproximadamente 17:00. Parque oficial 9:00–1:00. Cena protegida en La Crêperie 18:10/18:20. Luminous 18:30 no es compatible; Cheers 23:54 sí. Ruta base de fiestas: Francia→Marruecos→Japón→Italia/America Gardens→China; variantes sustituyen, no se acumulan.",
   "plan": [
     "Entradas EPCOT para 8 compradas; una reserva de restaurante no garantiza acceso ni reingreso por capacidad.",
     "La Crêperie: Ivan 18:10 #356305081685 y Lina 18:20 #356305087171, 2 mesas de 4. Host 17:55 y solicitud de mesas adyacentes.",
@@ -4629,7 +4812,7 @@ const NYE = {
     ],
     [
       "19:45",
-      "Fiestas 19:00–1:00 y fotos nocturnas de paso en Francia, Marruecos, Japón e Italia según mapa; Luminous ya terminó."
+      "Ruta base Francia→Marruecos→Japón→Italia/America Gardens→China; paradas cortas y PhotoPass activo. Silent DJ o PaJAMa Jam son variantes que sustituyen Italia/China."
     ],
     [
       "22:15",
@@ -4645,7 +4828,7 @@ const NYE = {
     ],
     [
       "00:30",
-      "Salida escalonada; comparar Uber/Lyft/taxi sin abandonar el punto seguro."
+      "Seguir dentro para fiestas hasta 1:00; comparar Uber/Lyft/taxi sin sumarse de inmediato a la avalancha de salida."
     ],
     [
       "1:00",
@@ -4716,9 +4899,9 @@ const NYE = {
         ]
       ],
       "dec": [
-        "Elegir entre fiestas y una sola atracción, no intentar todo.",
-        "Ruta PhotoPass sugerida: Francia → Marruecos → Japón → Italia; pedir Magic Shots disponibles y terminar antes de buscar posición 22:15.",
-        "PaJAMa Jam ofrece countdown cada hora; Silent DJ tiene cinco géneros."
+        "Elegir fiestas sobre una atracción con espera larga: la experiencia exclusiva de NYE tiene prioridad.",
+        "Ruta base: Francia → Marruecos → Japón → Italia/America Gardens → China. Pedir Magic Shots disponibles y terminar antes de buscar posición 22:15 en el sector disponible.",
+        "No añadir Silent DJ ni PaJAMa Jam a esa ruta: cada variante sustituye Italia/China. PaJAMa Jam ofrece countdown cada hora; Silent DJ tiene cinco géneros."
       ]
     },
     "22:15": {
@@ -4749,7 +4932,7 @@ const NYE = {
     "00:30": {
       "h": 24.5,
       "dec": [
-        "Comparar Uber y Lyft; caminar al punto oficial de recogida solo cuando la app lo indique."
+        "Aprovechar las fiestas hasta el cierre; comparar Uber/Lyft mientras baja la salida y caminar al punto oficial solo cuando la app lo indique."
       ]
     }
   },
@@ -4763,7 +4946,8 @@ const NYE = {
     "No salir de EPCOT por cierre de capacidad: la reserva de cena no garantiza reingreso.",
     "Pronóstico 27-dic: mínima diaria 9,7°C; consultar sensación térmica antes de decidir guantes/hand warmers.",
     "Dos confirmaciones de cena guardadas en dos teléfonos y también offline.",
-    "Punto de encuentro fijo y batería externa para cada subgrupo."
+    "Punto de encuentro fijo y batería externa para cada subgrupo.",
+    "NYE es ambiente, no recuento de atracciones: máximo 3–4 fiestas en una ruta; quedarse dentro hasta 00:45–1:00 ayuda a evitar la primera avalancha."
   ]
 };
 
@@ -4838,19 +5022,23 @@ const VENCIMIENTOS = [
   },
   {
     "f": "2026-12-30",
-    "label": "Check-in del vuelo + clima actualizado + horarios oficiales + confirmar Mr. & Mrs. Crab 1-ene y transporte MCO→Dockside."
+    "label": "Check-in del vuelo + clima + horarios oficiales; guardar en app Universal las funciones 2/3-ene de Grinchmas, Macy's, Celestina, Frog Choir y Hogwarts; confirmar Mr. & Mrs. Crab y transporte MCO→Dockside."
   },
   {
     "f": "2026-12-31",
     "label": "La Crêperie 18:10/18:20 · host 17:55 · EPCOT Luminous 18:30 (no compatible) y Cheers 23:54 · no salir por capacidad."
   },
   {
+    "f": "2027-01-01",
+    "label": "Epic ≈17:00: Celestial Park→Nintendo→Snoggletog Berk/cena Spit Fyre→Ministry→Celestial/Pizza Moon; salida ≈21:00."
+  },
+  {
     "f": "2027-01-02",
-    "label": "EPA IoA 8:00 · Grinchmas 12:15 · Mythos 13:00×8 · Macy's 17:30 · The Palm 20:00×8 (llegar 19:45)."
+    "label": "EPA IoA 8:00 · fila Grinchmas 9:30/show 10:15 · Mythos 13:00×8 · posición Macy's 16:30/show 17:30 · salir Hogsmeade 19:10 · The Palm 20:00×8."
   },
   {
     "f": "2027-01-03",
-    "label": "Epic EPA 9:00 · último día Holidays · Blue Dragon 19:00×8 (llegar 18:45)."
+    "label": "Epic fila shuttle ≈7:15/EPA 9:00 · último día Holidays: Nintendo→Snoggletog Berk→Celestial/Ministry · Blue Dragon 19:00×8 (host 18:45)."
   },
   {
     "f": "2027-01-05",
@@ -5352,7 +5540,7 @@ const PERFILES = [
     "t": "El abuelo",
     "dias": "8 personas: 31-dic → 3-ene",
     "pts": [
-      "Pausas sentadas: Grinchmas 12:15, Mythos, shows Epic y cenas confirmadas.",
+      "Pausas sentadas: Grinchmas 10:15, Mythos, shows Epic y cenas confirmadas.",
       "NYE: mínima diaria 9,7°C según modelo 27-dic; decidir capas con pronóstico actualizado.",
       "Movilidad: cotizar ECV/silla directamente con proveedor; no hay precio de alquiler verificado en esta actualización.",
       "Ritmo: pausa sentada al menos cada 2 h y desayuno rápido preparado para EPA."
@@ -5846,7 +6034,7 @@ function renderItinerario(){
     <div class="strat-filter"><span class="sf-label">🧭 Estrategia de día (${DIAS.filter(d=>d.estrategias).length} días de parque):</span>
       <button class="btn btn-strat ${strat==="garantiza"?"on":""}" data-strat="garantiza">🎯 Atracción mayor garantizada</button>
       <button class="btn btn-strat ${strat==="cantidad"?"on":""}" data-strat="cantidad">📊 Mayor cantidad de atracciones</button>
-      <span class="sf-hint">Cada modo ordena sus ventanas de MENOR a MAYOR ocupación proyectada: la atracción con fila se ataca cuando la ocupación baja y el pico se absorbe con shows/indoor.</span></div>${ccStripHTML()}</div>`;
+      <span class="sf-hint">Cada modo ordena sus ventanas de MENOR a MAYOR ocupación proyectada. En los días con tarjeta 🎄 festiva, sus anclas y reservas se conservan en ambos modos; solo cambian las atracciones flexibles.</span></div>${ccStripHTML()}</div>`;
   const mobDays = !!(window.matchMedia && window.matchMedia("(max-width:767px)").matches);
   DIAS.forEach((d,i)=>{
     const hours = Object.entries(d.hours).map(([k,v])=>`<tr><td>${esc(PARQUES[k]||k)}</td><td>${esc(v)}</td></tr>`).join("");
@@ -5895,6 +6083,12 @@ function renderItinerario(){
         <p class="tip">${esc(d.ocupacion.porQue)}</p>
         <p class="muted small">Modelo histórico orientativo, no aforo ni espera en vivo. Usar la app oficial para decidir colas y cierres del día.</p>
       </div>` : "";
+    const fest = (typeof RUTAS_FESTIVAS!=="undefined" && RUTAS_FESTIVAS[d.date]) || null;
+    const festBox = fest ? `<section class="fest-route" aria-label="Ruta festiva por sectores">
+      <div class="fest-head"><h5>${esc(fest.titulo)}</h5><span class="fest-badge">${esc(fest.badge)}</span></div>
+      <p class="fest-rule"><strong>Regla del día:</strong> ${esc(fest.regla)}</p>
+      <ol class="fest-stops">${fest.sectores.map(s=>`<li class="fest-stop"><span class="fest-time">${esc(s.hora)}</span><strong class="fest-zone">${esc(s.zona)}</strong><span class="fest-what">${esc(s.que)}</span></li>`).join("")}</ol>
+      <p class="fest-base">🔎 ${esc(fest.base)}</p></section>` : "";
     const stg = d.estrategias ? d.estrategias[strat] : null;
     const sbox = stg ? `
       <div class="strat-box">
@@ -5916,6 +6110,7 @@ function renderItinerario(){
               ${d.planB?`<h5>🌧️ Plan B · lluvia o frío</h5><p class="tip">${esc(d.planB)}</p>`:""}</div>
       </div>
       ${sbox}
+      ${festBox}
       ${dayFoodHTML(d)}
       <div class="options">${opts}${panel}</div>
     </article>`;
@@ -5926,7 +6121,7 @@ function renderItinerario(){
 /* ---------- TAB: CLAVES ---------- */
 function renderInfo(){
   const fuentes=(typeof FUENTES!=="undefined"?FUENTES:[]).map(f=>`<article class="card"><div class="chips"><span class="chip ${f.type==="Oficial"?"park":f.type==="Modelo"?"hype":""}">${esc(f.type)}</span><span class="chip">Consulta: ${esc(f.date)}</span></div><h4>${esc(f.name)}</h4><p class="pnote">${esc(f.scope)}</p><div class="chips link-chips"><a class="chip res" href="${esc(f.url)}" target="_blank" rel="noopener">🔗 Abrir fuente</a></div></article>`).join("");
-  $("#tab-info").innerHTML=`<div class="intro-card"><h2>ℹ️ Claves y fuentes del viaje</h2><p>${esc(META.actualizacion)}. Las reglas siguientes aplican al plan vigente, sin historial de alternativas descartadas.</p></div><div class="claves-grid">${CLAVES.map(c=>`<div class="clave-card"><h4>${esc(c.t)}</h4><p>${esc(c.d)}</p></div>`).join("")}</div><h3 class="sect">🔗 Fuentes y fecha de consulta</h3><div class="intro-card"><p><strong>Oficial</strong> = operador del servicio · <strong>Secundaria</strong> = complemento editorial · <strong>Modelo</strong> = pronóstico, no observación en vivo. Los enlaces necesitan conexión; el resto del plan funciona offline.</p></div><div class="cards">${fuentes}</div>`;
+  $("#tab-info").innerHTML=`<div class="intro-card"><h2>ℹ️ Claves y fuentes del viaje</h2><p>${esc(META.actualizacion)}. Las reglas siguientes aplican al plan vigente, sin historial de alternativas descartadas.</p></div><div class="claves-grid">${CLAVES.map(c=>`<div class="clave-card"><h4>${esc(c.t)}</h4><p>${esc(c.d)}</p></div>`).join("")}</div><h3 class="sect">🔗 Fuentes y fecha de consulta</h3><div class="intro-card"><p><strong>Oficial</strong> = operador del servicio · <strong>Secundaria</strong> = complemento editorial · <strong>Experiencia</strong> = relato individual de Reddit, no garantía · <strong>Modelo</strong> = pronóstico, no observación en vivo. Los enlaces necesitan conexión; el resto del plan funciona offline.</p></div><div class="cards">${fuentes}</div>`;
 }
 
 
@@ -6533,6 +6728,7 @@ function waitEst(a, day, hour){
 }
 const AVG_DAY = {crowd:7, ocupacion:{pct:75}};
 function waitRangePeak(a){ const w = waitEst(a, AVG_DAY, 13); return w.lo+"-"+w.hi; }
+function availableOn(x,date){ return (!x.validFrom || date>=x.validFrom) && (!x.validTo || date<=x.validTo); }
 function showTimes(s){ const out=[], re=/(\d{1,2}):(\d{2})/g; let m; const t=String(s.times||""); while((m=re.exec(t))) out.push(+m[1]+(+m[2])/60); return out; }
 function mealAdvice(h){
   let lunch, dinner;
@@ -6582,7 +6778,7 @@ function renderNowBody(){
     <ol class="now-steps">${(opt.steps||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
     <a href="#" data-tabgo="itinerario">✏️ Comparar los planes del día</a></div>`;
   const closed = a => /CERRAD/i.test(a.note||"") || a.best==="—";
-  const board = parks.length ? ACTIVIDADES.filter(a=>parks.indexOf(a.park)>=0 && !closed(a)).map(a=>({a,w:waitEst(a,d,h)})).sort((x,y)=>x.w.mid-y.w.mid) : [];
+  const board = parks.length ? ACTIVIDADES.filter(a=>parks.indexOf(a.park)>=0 && availableOn(a,d.date) && !closed(a)).map(a=>({a,w:waitEst(a,d,h)})).sort((x,y)=>x.w.mid-y.w.mid) : [];
   const top = board.slice(0,12);
   const rows = top.map(o=>`<div class="now-row">
       <div class="now-row-t"><strong>${esc(o.a.name)}</strong> <span class="chip park">${esc(PARQUES[o.a.park]||o.a.park)}</span></div>
@@ -6591,7 +6787,7 @@ function renderNowBody(){
     <p class="muted small">Ordenado de MENOR a MAYOR fila: sube lo barato ahora y deja los headliners para su franja baja. Modelo offline (emoción × afluencia del día × hora) — la espera <strong>real</strong> está en las apps oficiales cuando haya señal.</p>
     ${rows || `<p class="muted">Sin atracciones registradas para los parques de hoy.</p>`}
     ${board.length>top.length?`<a href="#" data-tabgo="actividades">Ver las ${board.length} atracciones del día con filtros →</a>`:""}</div>` : "";
-  const showList = SHOWS.filter(s=>parks.indexOf(s.park)>=0);
+  const showList = SHOWS.filter(s=>parks.indexOf(s.park)>=0 && availableOn(s,d.date));
   const upcoming=[], rolling=[];
   showList.forEach(s=>{ const t=showTimes(s);
     if(!t.length){ rolling.push(s); return; }

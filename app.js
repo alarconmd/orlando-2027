@@ -228,7 +228,7 @@ function renderItinerario(){
     <div class="strat-filter"><span class="sf-label">🧭 Estrategia de día (${DIAS.filter(d=>d.estrategias).length} días de parque):</span>
       <button class="btn btn-strat ${strat==="garantiza"?"on":""}" data-strat="garantiza">🎯 Atracción mayor garantizada</button>
       <button class="btn btn-strat ${strat==="cantidad"?"on":""}" data-strat="cantidad">📊 Mayor cantidad de atracciones</button>
-      <span class="sf-hint">Cada modo ordena sus ventanas de MENOR a MAYOR ocupación proyectada: la atracción con fila se ataca cuando la ocupación baja y el pico se absorbe con shows/indoor.</span></div>${ccStripHTML()}</div>`;
+      <span class="sf-hint">Cada modo ordena sus ventanas de MENOR a MAYOR ocupación proyectada. En los días con tarjeta 🎄 festiva, sus anclas y reservas se conservan en ambos modos; solo cambian las atracciones flexibles.</span></div>${ccStripHTML()}</div>`;
   const mobDays = !!(window.matchMedia && window.matchMedia("(max-width:767px)").matches);
   DIAS.forEach((d,i)=>{
     const hours = Object.entries(d.hours).map(([k,v])=>`<tr><td>${esc(PARQUES[k]||k)}</td><td>${esc(v)}</td></tr>`).join("");
@@ -277,6 +277,12 @@ function renderItinerario(){
         <p class="tip">${esc(d.ocupacion.porQue)}</p>
         <p class="muted small">Modelo histórico orientativo, no aforo ni espera en vivo. Usar la app oficial para decidir colas y cierres del día.</p>
       </div>` : "";
+    const fest = (typeof RUTAS_FESTIVAS!=="undefined" && RUTAS_FESTIVAS[d.date]) || null;
+    const festBox = fest ? `<section class="fest-route" aria-label="Ruta festiva por sectores">
+      <div class="fest-head"><h5>${esc(fest.titulo)}</h5><span class="fest-badge">${esc(fest.badge)}</span></div>
+      <p class="fest-rule"><strong>Regla del día:</strong> ${esc(fest.regla)}</p>
+      <ol class="fest-stops">${fest.sectores.map(s=>`<li class="fest-stop"><span class="fest-time">${esc(s.hora)}</span><strong class="fest-zone">${esc(s.zona)}</strong><span class="fest-what">${esc(s.que)}</span></li>`).join("")}</ol>
+      <p class="fest-base">🔎 ${esc(fest.base)}</p></section>` : "";
     const stg = d.estrategias ? d.estrategias[strat] : null;
     const sbox = stg ? `
       <div class="strat-box">
@@ -298,6 +304,7 @@ function renderItinerario(){
               ${d.planB?`<h5>🌧️ Plan B · lluvia o frío</h5><p class="tip">${esc(d.planB)}</p>`:""}</div>
       </div>
       ${sbox}
+      ${festBox}
       ${dayFoodHTML(d)}
       <div class="options">${opts}${panel}</div>
     </article>`;
@@ -308,7 +315,7 @@ function renderItinerario(){
 /* ---------- TAB: CLAVES ---------- */
 function renderInfo(){
   const fuentes=(typeof FUENTES!=="undefined"?FUENTES:[]).map(f=>`<article class="card"><div class="chips"><span class="chip ${f.type==="Oficial"?"park":f.type==="Modelo"?"hype":""}">${esc(f.type)}</span><span class="chip">Consulta: ${esc(f.date)}</span></div><h4>${esc(f.name)}</h4><p class="pnote">${esc(f.scope)}</p><div class="chips link-chips"><a class="chip res" href="${esc(f.url)}" target="_blank" rel="noopener">🔗 Abrir fuente</a></div></article>`).join("");
-  $("#tab-info").innerHTML=`<div class="intro-card"><h2>ℹ️ Claves y fuentes del viaje</h2><p>${esc(META.actualizacion)}. Las reglas siguientes aplican al plan vigente, sin historial de alternativas descartadas.</p></div><div class="claves-grid">${CLAVES.map(c=>`<div class="clave-card"><h4>${esc(c.t)}</h4><p>${esc(c.d)}</p></div>`).join("")}</div><h3 class="sect">🔗 Fuentes y fecha de consulta</h3><div class="intro-card"><p><strong>Oficial</strong> = operador del servicio · <strong>Secundaria</strong> = complemento editorial · <strong>Modelo</strong> = pronóstico, no observación en vivo. Los enlaces necesitan conexión; el resto del plan funciona offline.</p></div><div class="cards">${fuentes}</div>`;
+  $("#tab-info").innerHTML=`<div class="intro-card"><h2>ℹ️ Claves y fuentes del viaje</h2><p>${esc(META.actualizacion)}. Las reglas siguientes aplican al plan vigente, sin historial de alternativas descartadas.</p></div><div class="claves-grid">${CLAVES.map(c=>`<div class="clave-card"><h4>${esc(c.t)}</h4><p>${esc(c.d)}</p></div>`).join("")}</div><h3 class="sect">🔗 Fuentes y fecha de consulta</h3><div class="intro-card"><p><strong>Oficial</strong> = operador del servicio · <strong>Secundaria</strong> = complemento editorial · <strong>Experiencia</strong> = relato individual de Reddit, no garantía · <strong>Modelo</strong> = pronóstico, no observación en vivo. Los enlaces necesitan conexión; el resto del plan funciona offline.</p></div><div class="cards">${fuentes}</div>`;
 }
 
 
@@ -915,6 +922,7 @@ function waitEst(a, day, hour){
 }
 const AVG_DAY = {crowd:7, ocupacion:{pct:75}};
 function waitRangePeak(a){ const w = waitEst(a, AVG_DAY, 13); return w.lo+"-"+w.hi; }
+function availableOn(x,date){ return (!x.validFrom || date>=x.validFrom) && (!x.validTo || date<=x.validTo); }
 function showTimes(s){ const out=[], re=/(\d{1,2}):(\d{2})/g; let m; const t=String(s.times||""); while((m=re.exec(t))) out.push(+m[1]+(+m[2])/60); return out; }
 function mealAdvice(h){
   let lunch, dinner;
@@ -964,7 +972,7 @@ function renderNowBody(){
     <ol class="now-steps">${(opt.steps||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
     <a href="#" data-tabgo="itinerario">✏️ Comparar los planes del día</a></div>`;
   const closed = a => /CERRAD/i.test(a.note||"") || a.best==="—";
-  const board = parks.length ? ACTIVIDADES.filter(a=>parks.indexOf(a.park)>=0 && !closed(a)).map(a=>({a,w:waitEst(a,d,h)})).sort((x,y)=>x.w.mid-y.w.mid) : [];
+  const board = parks.length ? ACTIVIDADES.filter(a=>parks.indexOf(a.park)>=0 && availableOn(a,d.date) && !closed(a)).map(a=>({a,w:waitEst(a,d,h)})).sort((x,y)=>x.w.mid-y.w.mid) : [];
   const top = board.slice(0,12);
   const rows = top.map(o=>`<div class="now-row">
       <div class="now-row-t"><strong>${esc(o.a.name)}</strong> <span class="chip park">${esc(PARQUES[o.a.park]||o.a.park)}</span></div>
@@ -973,7 +981,7 @@ function renderNowBody(){
     <p class="muted small">Ordenado de MENOR a MAYOR fila: sube lo barato ahora y deja los headliners para su franja baja. Modelo offline (emoción × afluencia del día × hora) — la espera <strong>real</strong> está en las apps oficiales cuando haya señal.</p>
     ${rows || `<p class="muted">Sin atracciones registradas para los parques de hoy.</p>`}
     ${board.length>top.length?`<a href="#" data-tabgo="actividades">Ver las ${board.length} atracciones del día con filtros →</a>`:""}</div>` : "";
-  const showList = SHOWS.filter(s=>parks.indexOf(s.park)>=0);
+  const showList = SHOWS.filter(s=>parks.indexOf(s.park)>=0 && availableOn(s,d.date));
   const upcoming=[], rolling=[];
   showList.forEach(s=>{ const t=showTimes(s);
     if(!t.length){ rolling.push(s); return; }
