@@ -666,6 +666,12 @@ function renderShows(){
 /* ---------- TAB: NYE ---------- */
 function renderNYE(){
   const fiestas = (NYE.fiestas||[]).map(f=>`<article class="card"><h4>${esc(f.name)}</h4><p class="pnote">📍 ${esc(f.where)}</p><p>${esc(f.what)}</p><div class="chips"><span class="chip">19:00–1:00</span></div></article>`).join("");
+  const fp = NYE.fotos || null;
+  const photoSpots = fp ? (fp.spots||[]).map((s,i)=>`<article class="card"><div class="chips"><span class="chip park">${i+1} · ${esc(s.priority)}</span><span class="chip">${esc(s.when)}</span></div><h4>${esc(s.name)}</h4><p class="pnote">📍 ${esc(s.where)}</p><p>${esc(s.ask)}</p><div class="chips link-chips"><a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.place)}&travelmode=walking" target="_blank" rel="noopener">🚶 Ubicación a pie</a></div></article>`).join("") : "";
+  const photoBlock = fp ? `<h3 class="sect">📸 Memory Maker + PhotoPass · verificado 28-dic-2026</h3>
+    <div class="intro-card"><h3>${esc(fp.estado)}</h3><p><strong>${esc(fp.detalle)}</strong></p><p>${esc(fp.verificado)}</p><div class="chips link-chips"><a class="chip res" href="${esc(fp.galeria)}" target="_blank" rel="noopener">🖼️ Abrir mis fotos</a><a class="chip res" href="${esc(fp.oficial)}" target="_blank" rel="noopener">📸 Fotografía oficial EPCOT</a><a class="chip res" href="${esc(fp.reglas)}" target="_blank" rel="noopener">❓ Regla de vencimiento</a></div></div>
+    <div class="intro-card"><p>${esc(fp.rutaNota)}</p></div><div class="cards">${photoSpots}</div>
+    <div class="day-grid"><div class="intro-card"><h4>🎫 Qué presentar · no es tu cédula</h4><ul class="tight">${fp.acceso.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="intro-card"><h4>⏬ Después de las fotos</h4><ul class="tight">${fp.despues.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>` : "";
   const cenas = NYE.cenas.map(c=>`<article class="card"><h4>${esc(c.name)}</h4>
     <p>${esc(c.v)}</p>
     <div class="chips link-chips">${c.place?`<a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=walking" target="_blank" rel="noopener" title="Abrir la ruta a pie en Google Maps">🚶 Ir caminando</a><a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=driving" target="_blank" rel="noopener" title="Copiar en Uber/Lyft: abre la ruta en coche desde el hotel">🚗 Uber/Lyft</a>`:""}${c.book?`<a class="chip res" href="${esc(c.book)}" target="_blank" rel="noopener" title="Abrir la página oficial del restaurante">📄 Restaurante oficial</a>`:""}</div>
@@ -694,7 +700,8 @@ function renderNYE(){
     <tr class="nye-det" id="nyed${i}" hidden><td colspan="2">${atr?`<h6 class="pro-t">🎢 Mejores atracciones en este tramo</h6><ul class="tight">${atr}</ul>`:""}${dec?`<h6 class="pro-t">🧭 Decisiones en tiempo real</h6><ul class="tight">${dec}</ul>`:""}</td></tr>`;
   }).join("");
   $("#tab-nye").innerHTML = `<div class="intro-card"><h2>🎆 Estrategia Nochevieja · Jue 31 dic en EPCOT (8 personas)</h2><p>${esc(NYE.intro)}</p></div>
-    <h3 class="sect">🎯 Plan NYE · actualizado 27-dic-2026</h3><div class="intro-card"><ul class="tight">${NYE.plan.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
+    <h3 class="sect">🎯 Plan NYE · actualizado 28-dic-2026</h3><div class="intro-card"><ul class="tight">${NYE.plan.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
+    ${photoBlock}
     <h3 class="sect">🍽️ Única cena activa · La Crêperie de Paris</h3><div class="cards">${cenas}</div>
     <h3 class="sect">🪩 Fiestas y música · 19:00–1:00</h3><div class="intro-card"><p>Programación publicada para el 31-dic; confirmar cambios en My Disney Experience.</p></div><div class="cards">${fiestas}</div>
     <h3 class="sect">🕐 Cronograma del día · interactivo (toca cada fila para las recomendaciones)</h3>${lockBanner}<table class="timeline full nye-tl">${tl}</table>

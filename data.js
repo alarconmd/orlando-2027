@@ -1,4 +1,5 @@
-/* ORLANDO 2027 · Datos normalizados v11.3 · actualización 27-dic-2026
+/* ORLANDO 2027 · Datos normalizados v11.7 · actualización 28-dic-2026
+   + Memory Maker confirmado en la cuenta de Ivan + ruta PhotoPass EPCOT para NYE.
    + Mr. & Mrs. Crab (Kirkman) en COMIDA/AHORRO/COMIDA_DIA.
    + COMPRAS_CERCANAS: 7 tiendas/servicios más cercanos al hotel (con distancias ≈ y Apple 1-ene).
    + UBICACIONES: dirección por restaurante/snack para buscar en Uber/Lyft (copia visible en tarjeta).
@@ -12,7 +13,7 @@ const META = {
   "hotel": "Universal's Endless Summer Resort · Dockside Inn & Suites (7125 Universal Blvd) — Early Park Admission + shuttles a Universal y SeaWorld · sin auto",
   "clima": "Pronóstico Open-Meteo consultado 27-dic: NYE 20,9/9,7°C y casi seco. Del 1 al 11 ene el modelo varía; el 5-ene requiere revalidación por lluvia. Revisar radar 24–48 h antes.",
   "reglaOro": "Las niñas de 10 y 15 años pagan tarifa ADULTA en entradas Disney/Universal y en los restaurantes de este plan. Presupuestar 7 adultos; 8 cuando esté el abuelo.",
-  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); + dirección visible y ruta Uber/Lyft en cada restaurante (UBICACIONES); precios no publicados marcados como estimados · v11.6: pestaña 🏨 Hotel con ficha de Dockside (Pier 8 Market, Sunset Lounge, Oasis Beach Bar, Starbucks, pizza a la habitación, tienda, shuttles cada 15 min, Wi-Fi y Coca-Cola Freestyle) · v11.6.1: ficha ampliada con la ficha oficial de Universal y su API de hoteles (lavandería, recepción 24 h/ATM, pool bars 21+, Sunset Lounge con cerveza artesanal, teléfonos); los horarios de outlets no se publican en la web (remiten a la app)"
+  "actualizacion": "28-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); + dirección visible y ruta Uber/Lyft en cada restaurante (UBICACIONES); precios no publicados marcados como estimados · v11.6: pestaña 🏨 Hotel con ficha de Dockside (Pier 8 Market, Sunset Lounge, Oasis Beach Bar, Starbucks, pizza a la habitación, tienda, shuttles cada 15 min, Wi-Fi y Coca-Cola Freestyle) · v11.6.1: ficha ampliada con la ficha oficial de Universal y su API de hoteles (lavandería, recepción 24 h/ATM, pool bars 21+, Sunset Lounge con cerveza artesanal, teléfonos); los horarios de outlets no se publican en la web (remiten a la app) · v11.7: Memory Maker confirmado en la cuenta de Ivan para EPCOT 31-dic, ruta PhotoPass priorizada, medios de vinculación y vencimiento de descargas"
 };
 
 const PARQUES = {
@@ -31,6 +32,41 @@ const PARQUES = {
 };
 
 const FUENTES = [
+  {
+    "name": "Disney · My Plans de Ivan: boletos y Memory Maker",
+    "date": "28-dic-2026",
+    "type": "Oficial",
+    "scope": "Cuenta autenticada: 8 boletos EPCOT válidos 31-dic-2026; Memory Maker asignado a Ivan, confirmación ZDSC26078490",
+    "url": "https://disneyworld.disney.go.com/es-co/plan/tickets"
+  },
+  {
+    "name": "Disney · catálogo oficial de Fotografía en EPCOT",
+    "date": "28-dic-2026",
+    "type": "Oficial",
+    "scope": "Puntos publicados: Spaceship Earth, Inspiration Garden, Dreamers Point, Remy, pabellones y Magic Shots; disponibilidad diaria variable",
+    "url": "https://disneyworld.disney.go.com/es-co/photography/"
+  },
+  {
+    "name": "Disney · PhotoPass: vinculación y Magic Shots",
+    "date": "28-dic-2026",
+    "type": "Oficial",
+    "scope": "MagicBand, Disney MagicMobile, tarjeta de entrada o tarjeta PhotoPass; Tiny World y Super Zoom en Spaceship Earth",
+    "url": "https://disneyworld.disney.go.com/es-co/guest-services/photo-pass-service/"
+  },
+  {
+    "name": "Disney · Memory Maker: vencimiento de fotos",
+    "date": "28-dic-2026",
+    "type": "Oficial",
+    "scope": "Fotos vencen 45 días después de tomarlas; posible extensión única de 15 días desde la galería",
+    "url": "https://disneyworld.disney.go.com/es-co/faq/photopass/photo-availability-period/"
+  },
+  {
+    "name": "Disney · Memory Maker: período de uso y grupo",
+    "date": "28-dic-2026",
+    "type": "Oficial",
+    "scope": "Primera descarga/canje inicia 30 días para capturar más; fotos compartidas de hasta 25 Familiares y Amigos",
+    "url": "https://disneyworld.disney.go.com/es-co/faq/photopass/family-friends-photo-downloading/"
+  },
   {
     "name": "Universal · calendario oficial de parques",
     "date": "27-dic-2026",
@@ -3885,8 +3921,89 @@ const NYE = {
     "Entradas EPCOT para 8 compradas; una reserva de restaurante no garantiza acceso ni reingreso por capacidad.",
     "La Crêperie: Ivan 18:10 #356305081685 y Lina 18:20 #356305087171, 2 mesas de 4. Host 17:55 y solicitud de mesas adyacentes.",
     "Oficial Disney: Luminous 18:30 y Cheers to the New Year 23:54. Son presentaciones distintas; se protege Cheers.",
-    "Fiestas 19:00–1:00 según programación publicada; horarios sujetos a cambio en My Disney Experience."
+    "Fiestas 19:00–1:00 según programación publicada; horarios sujetos a cambio en My Disney Experience.",
+    "Memory Maker confirmado en la cuenta de Ivan el 28-dic: paquete asignado, confirmación ZDSC26078490; preparar el medio de vinculación antes de entrar."
   ],
+  "fotos": {
+    "estado": "✅ Memory Maker confirmado en tu cuenta",
+    "verificado": "Verificado 28-dic-2026 en My Disney Experience → Mis Planes, Reservaciones y Boletos → Tickets, Pases y Memory Maker.",
+    "detalle": "Asignado a Mr. Ivan C Alarcon · confirmación ZDSC26078490. La misma vista muestra 8 boletos de EPCOT válidos para el 31-dic-2026.",
+    "acceso": [
+      "NO necesitas cédula, pasaporte ni otro documento de identidad para las fotos PhotoPass. El fotógrafo necesita escanear un medio Disney vinculado, no tu identificación personal.",
+      "Puedes usar MagicBand, pase digital Disney MagicMobile, tarjeta de entrada o tarjeta Disney PhotoPass. Si no llevas ninguno, pide una tarjeta PhotoPass gratuita al primer fotógrafo y enlázala a tu cuenta.",
+      "Para las fotos de los 8, la opción más simple es que Ivan presente el mismo medio vinculado en cada parada. Si cada persona usa su propio boleto/tarjeta, debe estar en Familiares y Amigos y compartir fotos con Ivan.",
+      "Memory Maker permite descargar fotos y videos de hasta 25 miembros de Familiares y Amigos que compartan fotos durante el período del paquete; los demás no tienen que comprarlo.",
+      "En atracciones selectas, usa smartphone o MagicBand para vinculación automática; mantén el teléfono fuera de modo de bajo consumo. Un Apple Watch no sirve para la vinculación automática. También puedes tocar la pantalla de vista previa con el teléfono, boleto o MagicBand donde esté disponible."
+    ],
+    "rutaNota": "Los nombres y lugares figuran en el catálogo oficial de Fotografía de EPCOT, pero Disney no garantiza fotógrafo, horario ni Magic Shot específico para NYE. El 31, abre My Disney Experience → mapa → PhotoPass/Fotografía y sigue solo los puntos activos. La cena manda: antes de las 17:55, omite cualquier puesto con fila.",
+    "spots": [
+      {
+        "name": "Spaceship Earth + Inspiration Garden",
+        "priority": "IMPRESCINDIBLE",
+        "when": "Al entrar · primera parada",
+        "where": "Entrada principal e Inspiration Garden, World Celebration",
+        "ask": "Foto clásica de los 8 con Spaceship Earth. Pregunta en el puesto activo por Tiny World (360°) y Super Zoom (ráfaga/video); son experiencias distintas y pueden operar por separado.",
+        "place": "Spaceship Earth, EPCOT, Orlando, FL"
+      },
+      {
+        "name": "Dreamers Point · estatua de Walt Disney",
+        "priority": "ALTA, SOLO SIN FILA",
+        "when": "Antes de 17:25 · salir hacia Francia a tiempo",
+        "where": "Dreamers Point, World Celebration",
+        "ask": "Retrato familiar con Walt Disney y Spaceship Earth al fondo. Si hay fila, omitirlo: la cena tiene prioridad.",
+        "place": "Dreamers Point, EPCOT, Orlando, FL"
+      },
+      {
+        "name": "Fuente de Remy + Pabellón de Francia",
+        "priority": "IMPRESCINDIBLE POR CERCANÍA",
+        "when": "Antes de 17:45 solo sin fila, o después de cenar",
+        "where": "Fuente frente a Remy's Ratatouille Adventure y área de Francia",
+        "ask": "Foto junto a la fuente de Remy y otra con la arquitectura/torre Eiffel de Francia. Está junto a La Crêperie; no retrasar el host stand de las 17:55.",
+        "place": "Remy's Ratatouille Adventure Fountain, France Pavilion, EPCOT, Orlando, FL"
+      },
+      {
+        "name": "Pabellón de Marruecos",
+        "priority": "RECOMENDADO DE PASO",
+        "when": "Después de cenar · camino hacia Japón",
+        "where": "Pabellón de Marruecos, World Showcase",
+        "ask": "Arquitectura, arcos y detalles del pabellón. Si el encuentro con Jasmine está activo y ya decidieron hacer la fila, pregunta si hay PhotoPass.",
+        "place": "Morocco Pavilion, EPCOT, Orlando, FL"
+      },
+      {
+        "name": "Pabellón de Japón",
+        "priority": "PRIORIDAD NOCTURNA",
+        "when": "Después de cenar · compatible con la fiesta de Japón",
+        "where": "Pabellón de Japón, World Showcase",
+        "ask": "Foto familiar con la pagoda iluminada. Hacerla antes de buscar posición para Cheers a las 22:15; no asumir que habrá fotógrafo durante los fuegos.",
+        "place": "Japan Pavilion, EPCOT, Orlando, FL"
+      },
+      {
+        "name": "Pabellón de Italia",
+        "priority": "OPCIONAL SEGÚN TIEMPO",
+        "when": "Después de Japón · sin comprometer el puesto de las 22:15",
+        "where": "Pabellón de Italia, World Showcase",
+        "ask": "Foto con la arquitectura veneciana y faroles. Si hay fila o el grupo necesita descansar, saltarla y priorizar la laguna.",
+        "place": "Italy Pavilion, EPCOT, Orlando, FL"
+      },
+      {
+        "name": "International Gateway Bridge + marcos artísticos",
+        "priority": "DESVÍO OPCIONAL",
+        "when": "Solo si el paseo los lleva hacia Reino Unido/Canadá",
+        "where": "International Gateway Bridge y Artful Photo Frames on World Showcase Bridge",
+        "ask": "Foto en el puente y marcos artísticos si el mapa los muestra activos. No cruzar el parque solo por esta parada en NYE.",
+        "place": "International Gateway Bridge, EPCOT, Orlando, FL"
+      }
+    ],
+    "despues": [
+      "Revisa la galería en My Disney Experience o Disney PhotoPass; las fotos pueden tardar hasta 24 horas en aparecer.",
+      "Las fotos vencen 45 días después de tomarlas: las del 31-dic vencen aproximadamente el 14-feb-2027. Descárgalas antes y guarda copia fuera de la app; Disney puede ofrecer una extensión única de 15 días desde la galería.",
+      "Al descargar la primera foto o canjear Memory Maker comienza un período de 30 días para capturar más fotos. El paquete ya está asignado a Ivan; no hace falta reasignarlo.",
+      "Si falta una foto, enlaza todas las pulseras/tarjetas usadas y reporta la foto perdida en Disney PhotoPass o llama al (407) 560-4300."
+    ],
+    "oficial": "https://disneyworld.disney.go.com/es-co/photography/",
+    "galeria": "https://disneyworld.disney.go.com/es-co/photopass/",
+    "reglas": "https://disneyworld.disney.go.com/es-co/faq/photopass/photo-availability-period/"
+  },
   "cenas": [
     {
       "name": "La Crêperie de Paris · Francia · reserva activa",
@@ -3968,7 +4085,7 @@ const NYE = {
     ],
     [
       "17:00",
-      "Objetivo de entrada 17:00–17:15; avance directo hacia Francia."
+      "Objetivo de entrada 17:00–17:15; foto prioritaria en Spaceship Earth solo sin fila y salida hacia Francia a más tardar 17:25."
     ],
     [
       "17:50",
@@ -3980,7 +4097,7 @@ const NYE = {
     ],
     [
       "19:45",
-      "Fiestas 19:00–1:00 y paseo por World Showcase; Luminous ya terminó."
+      "Fiestas 19:00–1:00 y fotos nocturnas de paso en Francia, Marruecos, Japón e Italia según mapa; Luminous ya terminó."
     ],
     [
       "22:15",
@@ -4027,7 +4144,8 @@ const NYE = {
         ]
       ],
       "dec": [
-        "La cena manda: si hay duda de tiempo, ir directo a Francia sin atracciones.",
+        "La cena manda: si hay duda de tiempo, ir directo a Francia sin atracciones ni fotos.",
+        "PhotoPass: Spaceship Earth/Inspiration Garden es la foto prioritaria; Dreamers Point y Remy solo si el mapa los muestra activos y no hay fila.",
         "Punto de encuentro 17:45 junto a La Crêperie; el abuelo no espera solo."
       ]
     },
@@ -4067,6 +4185,7 @@ const NYE = {
       ],
       "dec": [
         "Elegir entre fiestas y una sola atracción, no intentar todo.",
+        "Ruta PhotoPass sugerida: Francia → Marruecos → Japón → Italia; pedir Magic Shots disponibles y terminar antes de buscar posición 22:15.",
         "PaJAMa Jam ofrece countdown cada hora; Silent DJ tiene cinco géneros."
       ]
     },
@@ -4132,6 +4251,10 @@ const CLAVES = [
   {
     "t": "🎟️ Entradas y pase",
     "d": "EPCOT 31-dic comprado para 8 + pase Universal pagado. Confirmar park-to-park. Si es Annual/Seasonal Pass, Epic exige reserva desde 4-ene-2027 (máximo 2 activas y sujeto a disponibilidad/blockouts); un boleto multifecha se rige por sus propias condiciones."
+  },
+  {
+    "t": "📸 Memory Maker confirmado",
+    "d": "Verificado 28-dic en la cuenta de Ivan: Memory Maker asignado, confirmación ZDSC26078490, y 8 boletos EPCOT válidos el 31-dic. No necesitas cédula para PhotoPass; presenta MagicBand, Disney MagicMobile, tarjeta de entrada o tarjeta PhotoPass. Descarga cada foto antes de 45 días."
   },
   {
     "t": "⚡ EPA confirmado",
@@ -4208,6 +4331,10 @@ const VENCIMIENTOS = [
   {
     "f": "2027-01-10",
     "label": "Check-in vuelo de regreso + confirmar Epic si se vota + maletas y transporte MCO para el 11-ene."
+  },
+  {
+    "f": "2027-02-14",
+    "label": "Descargar y respaldar todas las fotos Disney PhotoPass del 31-dic: vencen 45 días después de la captura (fecha aproximada según política oficial)."
   }
 ];
 
@@ -4249,6 +4376,26 @@ const PREVIAJE = [
         "id": "res-despedida",
         "t": "PENDIENTE, no confirmada: decidir y reservar cena de despedida 10-ene para 7",
         "w": "antes del viaje"
+      }
+    ]
+  },
+  {
+    "sec": "📸 Memory Maker y PhotoPass · EPCOT 31-dic",
+    "items": [
+      {
+        "id": "memory-maker",
+        "t": "Memory Maker confirmado y asignado a Ivan el 28-dic · #ZDSC26078490 · 8 boletos EPCOT válidos 31-dic",
+        "w": "confirmada"
+      },
+      {
+        "id": "photo-link",
+        "t": "Preparar MagicMobile/MagicBand o tarjeta de entrada; Ivan puede escanear por el grupo. Revisar que Familiares y Amigos compartan fotos y llevar batería",
+        "w": "30 dic"
+      },
+      {
+        "id": "photo-download",
+        "t": "Descargar y respaldar PhotoPass antes de 45 días por foto; las del 31-dic vencen aproximadamente el 14-feb-2027",
+        "w": "14 feb"
       }
     ]
   },
