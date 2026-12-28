@@ -147,7 +147,7 @@ document.addEventListener("click", e=>{
   if(rr){
     const k = rr.dataset.reset;
     if(k==="act") Object.assign(actF,{park:"",cat:"",age:15,restr:"",thrill:5,sort:"park"});
-    if(k==="food") Object.assign(foodF,{zone:"",service:"",protein:0,sort:"protein",q:""});
+    if(k==="food") Object.assign(foodF,{zone:"",service:"",protein:0,sort:"protein",q:"",family:"",show:"cards"});
     if(k==="shows") Object.assign(showF,{park:"",type:"",seat:""});
     if(k==="snacks") Object.assign(snackF,{park:"",tipo:"",hype:false,max:0,q:""});
     renderActividades(); renderComida(); renderShows(); renderSnacks();
@@ -169,6 +169,10 @@ document.addEventListener("click", e=>{
   if(ap){ actF.park = ap.dataset.apark; renderActividades(); return; }
   const fz = e.target.closest("[data-fzone]");
   if(fz){ foodF.zone = fz.dataset.fzone; renderComida(); return; }
+  const fk = e.target.closest("[data-fkcat]");
+  if(fk){ foodF.zone = fk.dataset.fkcat; renderComida(); return; }
+  const fcat = e.target.closest("[data-fcat]");
+  if(fcat){ foodF.zone = fcat.dataset.fcat; renderComida(); return; }
   const skp = e.target.closest("[data-showpark]");
   if(skp){ showF.park = skp.dataset.showpark; renderShows(); return; }
   const shp = e.target.closest("[data-sfhype]");
@@ -308,6 +312,65 @@ function renderInfo(){
 }
 
 
+/* ---------- TAB: HOTEL (ficha de Dockside Inn & Suites · v11.6) ---------- */
+function renderHotel(){
+  const H = (typeof HOTEL_INFO==="object" && HOTEL_INFO) ? HOTEL_INFO : null;
+  if(!H){ $("#tab-hotel").innerHTML = `<div class="intro-card"><h2>🏨 Hotel</h2><p>Sin datos del hotel.</p></div>`; return; }
+  const venueCard = v=>`<article class="card">
+    <div class="card-top"><h4>${esc(v.name)}</h4></div>
+    <div class="chips"><span class="chip park">${esc(v.tipo||"")}</span>${v.donde?`<span class="chip">📍 ${esc(v.donde)}</span>`:""}</div>
+    <div class="facts"><span>🕐 ${esc(v.horas||"Confirmar en el hotel")}</span></div>
+    ${v.que?`<p>${esc(v.que)}</p>`:""}
+    ${v.precio?`<p class="pnote">💵 ${esc(v.precio)}</p>`:""}
+    ${v.tip?`<p class="tip">💡 ${esc(v.tip)}</p>`:""}
+    <div class="chips link-chips">${v.menu?`<a class="chip res" href="${esc(v.menu)}" target="_blank" rel="noopener">📝 Menú</a>`:""}${v.fuente?`<span class="chip">🔎 ${esc(v.fuente)}</span>`:""}</div>
+  </article>`;
+  const serv = (H.servicios||[]).map(s=>`<div class="clave-card"><h4>${esc((s.icon?s.icon+" ":"")+(s.t||""))}</h4><p>${esc(s.d||"")}</p></div>`).join("");
+  const sh = H.shuttle||{};
+  const dest = (sh.destinos||[]).map(d=>`<tr><td><strong>${esc(d.k)}</strong></td><td>${esc(d.v)}</td></tr>`).join("");
+  const wf = H.wifi||{};
+  const fs = H.freestyle||{};
+  const rs = H.roomservice||{};
+  const ti = H.tienda||{};
+  const list = arr => (arr||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  $("#tab-hotel").innerHTML = `<div class="intro-card"><h2>🏨 ${esc(H.nombre)}</h2>
+    <p><strong>📍 ${esc(H.dir)}</strong> · ☎️ ${esc(H.tel)} · reservas ${esc(H.reservas)}</p>
+    <p>Check-in <strong>${esc(H.checkin)}</strong> · check-out <strong>${esc(H.checkout)}</strong> · ${esc(H.habitaciones)} · ${esc(H.piscinas)}.</p>
+    <div class="chips link-chips"><a class="chip walk" href="${esc(H.mapa)}" target="_blank" rel="noopener">🧭 Ver en Google Maps</a><a class="chip res" href="${esc(H.web)}" target="_blank" rel="noopener">🔗 Web oficial (Loews)</a></div>
+    <p class="muted small">Ficha verificada 27-dic-2026 con Loews Hotels y Universal Orlando (oficiales) + Orlando Informer (secundario). Loews advierte que los horarios de los outlets pueden cambiar: revalidar en recepción al llegar. ${esc(H.hermano)}.</p></div>
+    <h3 class="sect">🍽️ Dónde comer y tomar algo</h3><div class="cards">${(H.venues||[]).map(venueCard).join("")}</div>
+    <h3 class="sect">🛎️ Servicios del hotel</h3><div class="claves-grid">${serv}</div>
+    <h3 class="sect">🚌 Shuttle a los parques</h3><div class="intro-card">
+      <p>${esc(sh.resumen||"")}</p>
+      <div class="facts"><span>⏱️ ${esc(sh.frecuencia||"")}</span><span>🕐 ${esc(sh.horario||"")}</span></div>
+      <table class="mini-table full"><tr><th>Destino</th><th>Cómo funciona</th></tr>${dest}</table>
+      ${sh.tip?`<p class="tip">💡 ${esc(sh.tip)}</p>`:""}
+      <p class="muted small">🔎 ${esc(sh.fuente||"")}</p></div>
+    <h3 class="sect">📶 Wi-Fi</h3><div class="intro-card">
+      <p><strong>Gratis:</strong> ${esc(wf.gratis||"")}</p>
+      <p><strong>Premium:</strong> ${esc(wf.premium||"")}</p>
+      ${wf.tip?`<p class="tip">💡 ${esc(wf.tip)}</p>`:""}
+      <p class="muted small">🔎 ${esc(wf.fuente||"")}</p></div>
+    <h3 class="sect">🥤 Coca-Cola Freestyle y refrescos</h3><div class="intro-card">
+      <h4>En los parques</h4><ul class="tight">${list(fs.parque)}</ul>
+      <h4>En el hotel</h4><ul class="tight">${list(fs.hotel)}</ul>
+      ${fs.promos?`<p class="pnote">🏷️ ${esc(fs.promos)}</p>`:""}
+      ${fs.tip?`<p class="tip">💡 ${esc(fs.tip)}</p>`:""}
+      <p class="muted small">🔎 ${esc(fs.fuente||"")}</p></div>
+    <h3 class="sect">🍕 Comida a la habitación y tienda</h3><div class="cards">
+      <article class="card"><div class="card-top"><h4>🍕 Pizza/pollo a la habitación</h4></div>
+        <div class="chips"><span class="chip park">🛏️ ${esc(rs.tipo||"")}</span></div>
+        <div class="facts"><span>🕐 ${esc(rs.horas||"")}</span></div>
+        <p>${esc(rs.detalle||"")}</p>${rs.tip?`<p class="tip">💡 ${esc(rs.tip)}</p>`:""}</article>
+      <article class="card"><div class="card-top"><h4>🛍️ ${esc(ti.name||"Tienda del hotel")}</h4></div>
+        <div class="chips"><span class="chip park">📍 ${esc(ti.donde||"")}</span></div>
+        <div class="facts"><span>🕐 ${esc(ti.horas||"")}</span></div>
+        <p>${esc(ti.que||"")}</p>${ti.tip?`<p class="tip">💡 ${esc(ti.tip)}</p>`:""}</article></div>
+    <h3 class="sect">📝 Reglas del hotel y qué confirmar al llegar</h3><div class="intro-card">
+      <h4>Datos útiles de la reserva</h4><ul class="tight">${list(H.notas)}</ul>
+      <h4>⚠️ A confirmar en recepción</h4><ul class="tight">${list(H.pendientes)}</ul></div>`;
+}
+
 /* ---------- TAB: ACTIVIDADES (filtros multidimensionales) ---------- */
 const actF = {park:"", cat:"", age:15, restr:"", thrill:5, sort:"park"};
 function actFiltersHTML(){
@@ -378,12 +441,14 @@ function renderActividades(){
 
 
 /* ---------- TAB: COMIDA & PROTEÍNA ---------- */
-const foodF = {zone:"", service:"", protein:0, sort:"protein", q:""};
+const foodF = {zone:"", service:"", protein:0, sort:"protein", q:"", family:"", show:"cards"};
 function proteinStars(n){ return "🥩".repeat(n) + `<em class="pnum">${n}/5</em>`; }
 /* v5: iconos de servicio + ubicación explícita del parque + Google Maps a pie + link oficial de reserva */
 const SERVICE_ICON = {"Rápido":"🥡","Mesa":"🍽️","Buffet":"🥘","Familiar":"👨‍👩‍👧","Café/Snack":"☕"};
 const PARKS_CERRADOS = ["USF","IoA","Epic","Volcano","MK","EPCOT","HS","AK","SeaWorld"];
 function parkChip(r){ const p = PARQUES[r.park]||r.park; return PARKS_CERRADOS.includes(r.park) ? "📍 Dentro de "+p : "📍 "+p; }
+/* v11.5: menú infantil (solo locales CityWalk con menú oficial verificado) */
+function kidsLink(r){ const u = KIDS_URLS[r.id]; if(!u) return ""; return `<a class="chip link" href="${u}" target="_blank" rel="noopener" aria-label="Menú infantil de ${esc(r.name)} en pestaña nueva">👶 Menú niños</a>`; }
 /* v11.3: destino para ruta (Uber/Lyft o a pie) desde el hotel. Prioriza UBI(id) → dest del item → parque. */
 function gmapsDest(r){ if(r.dest) return r.dest; if(r.place) return r.place; const u = UBI(r); return u ? u.dest : (r.name+", "+(PARQUES[r.park]||"Orlando")+", Orlando, FL"); }
 function gmapsWalk(r){ return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(gmapsDest(r))+"&travelmode=walking"; }
@@ -402,17 +467,24 @@ function menuLink(r){ const u = (typeof MENU_URLS==="object" && MENU_URLS[r.id])
 const SNACK_LBL = {cafe:"☕ Café",helado:"🍦 Helado",postre:"🍰 Postre/Dulce",snack:"🍿 Snack salado",bebida:"🥤 Bebida dulce"};
 const HOY_ISO = (()=>{ const n=new Date(); return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"); })();
 
+/* v11.5: categoría por zona independiente (IoA · Universal Studios · CityWalk) + detalle
+   CityWalk: plato más especial y menú infantil verificado */
+const ZONA_ORDER = ["IoA","USF","CityWalk"];
+const ZONA_LBL = { IoA:"🏝️ Islands of Adventure (IoA)", USF:"🎬 Universal Studios Florida (USF)", CityWalk:"🌴 CityWalk (sin entrada de parque)" };
+function zoneCat(r){ const z = ZONA_ORDER.find(k=>r.park===k); return z||r.zone||r.park; }
+function zoneChip(r){ const z = zoneCat(r); const p = PARQUES[r.park]||r.park; return ZONA_ORDER.includes(r.park) ? "📍 "+(ZONA_LBL[r.park]||p) : "📍 "+p; }
 function foodFiltersHTML(){
-  const zones = [...new Set(COMIDA.map(r=>r.zone))];
+  const zones = [...new Set(COMIDA.map(r=>r.zone))].sort();
+  const cats  = [...new Set(COMIDA.map(r=>zoneCat(r)))];
   const services = [...new Set(COMIDA.map(r=>r.service))];
-  const chips = [{k:"",l:"Todas",n:COMIDA.length}].concat(zones.map(z=>({k:z,l:z,n:COMIDA.filter(r=>r.zone===z).length})));
+  const catChips = [{k:"",l:"Todas",n:COMIDA.length}].concat(cats.map(z=>({k:z,l:(ZONA_LBL[z]||z),n:COMIDA.filter(r=>zoneCat(r)===z).length})));
   return `<div class="filter-bar${fOpen.food?" open":""}" id="fb-food">
     <div class="f-tools">
       <input type="search" data-f="q" value="${esc(foodF.q)}" placeholder="🔎 nombre o plato…">
       <button class="btn btn-ghost btn-xs" data-ftoggle aria-expanded="${fOpen.food}">⚙️ Filtros</button>
       <button class="btn btn-ghost btn-xs" data-reset="food">↺ Limpiar</button>
     </div>
-    <div class="qparks"><span class="qp-label">📍 Zona:</span>${chips.map(c=>`<button class="qchip ${foodF.zone===c.k?"on":""}" data-fzone="${esc(c.k)}">${esc(c.l)} <b>${c.n}</b></button>`).join("")}</div>
+    <div class="qparks"><span class="qp-label">📍 Categoría:</span>${catChips.map(c=>`<button class="qchip ${foodF.zone===c.k?"on":""}" data-fzone="${esc(c.k)}">${esc(c.l)} <b>${c.n}</b></button>`).join("")}</div>
     <div class="f-adv">
       <label>Servicio <select data-f="service"><option value="">Todos</option>${services.map(s=>`<option ${foodF.service===s?"selected":""} value="${esc(s)}">${esc(s)}</option>`).join("")}</select></label>
       <label>Proteína mín <select data-f="protein">${[0,3,4,5].map(p=>`<option ${foodF.protein===p?"selected":""} value="${p}">${p===0?"cualquiera":p+"/5"}</option>`).join("")}</select></label>
@@ -422,6 +494,12 @@ function foodFiltersHTML(){
         <option value="costDesc" ${foodF.sort==="costDesc"?"selected":""}>Costo grupo ↓</option>
         <option value="zone" ${foodF.sort==="zone"?"selected":""}>Por zona</option>
       </select></label>
+      <label>Familia <select data-f="family"><option value="">Cualquiera</option><option value="kids" ${foodF.family==="kids"?"selected":""}>Con menú infantil</option></select></label>
+      <label>Vista <select data-f="show">
+        <option value="cards" ${foodF.show==="cards"?"selected":""}>Tarjetas</option>
+        <option value="group" ${foodF.show==="group"?"selected":""}>Lista por zonas</option>
+        <option value="cats"  ${foodF.show==="cats"?"selected":""}>Lista por categorías</option>
+      </select></label>
     </div>
   </div>`;
 }
@@ -429,9 +507,10 @@ function foodCard(r){
   const gc = groupCost(r);
   return `<article class="card ${r.protein>=5?"top-protein":""}">
     <div class="card-top"><h4>${r.protein>=5?"🏆 ":""}${esc(r.name)}</h4>${planBtn(r.id)}</div>
-    <div class="chips"><span class="chip park">${esc(parkChip(r))}</span><span class="chip">${SERVICE_ICON[r.service]||"🍴"} ${esc(r.service)}</span>${r.sub?`<span class="chip sub">${SNACK_LBL[r.sub]||esc(r.sub)}</span>`:""}<span class="chip protein">${proteinStars(r.protein)}</span><span class="chip">${esc(r.zone)}</span>${r.priceVerified===true?`<span class="chip">✓ Menú 27-dic</span>`:`<span class="chip">≈ Precio estimado</span>`}${r.hype?`<span class="chip hype">⭐ Viral</span>`:""}</div>
-    <div class="chips link-chips">${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}</div>
+    <div class="chips"><span class="chip park">${esc(zoneChip(r))}</span><span class="chip">${SERVICE_ICON[r.service]||"🍴"} ${esc(r.service)}</span>${r.sub?`<span class="chip sub">${SNACK_LBL[r.sub]||esc(r.sub)}</span>`:""}<span class="chip protein">${proteinStars(r.protein)}</span><span class="chip">${esc(r.zone)}</span>${r.priceVerified===true?`<span class="chip">✓ Menú 27-dic</span>`:`<span class="chip">≈ Precio estimado</span>`}${r.hype?`<span class="chip hype">⭐ Viral</span>`:""}</div>
+    <div class="chips link-chips">${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}${kidsLink(r)}</div>
     ${r.famoso?`<p class="pnote famoso">⭐ <strong>El más famoso:</strong> ${esc(r.famoso)}</p>`:""}
+    ${r.kids?`<p class="pnote kids">👶 <strong>Para niños:</strong> ${esc(r.kids)}</p>`:""}
     <p class="pnote">${esc(r.proteinNote)}</p>
     <div class="facts">
       ${dirLine(r)}
@@ -443,20 +522,41 @@ function foodCard(r){
     ${r.tips?`<p class="tip">💡 ${esc(r.tips)}</p>`:""}
   </article>`;
 }
+/* v11.5: lista agrupada por zona/categoría (IoA · USF · CityWalk) */
+function foodListHTML(list, byCat){
+  if(!list.length) return '<div class="intro-card"><p>Sin resultados con estos filtros: quita alguno o toca ↺ Limpiar.</p></div>';
+  const order = ["IoA","USF","CityWalk"];
+  const groups = [];
+  list.forEach(r=>{
+    const k = byCat ? zoneCat(r) : (r.park===r.zone ? r.zone : (PARQUES[r.park]||r.park)+" · "+r.zone);
+    let g = groups.find(x=>x.k===k); if(!g){ g = {k, items:[]}; groups.push(g); }
+    g.items.push(r);
+  });
+  const rank = k => { const i = order.indexOf(k); return i>=0 ? i : order.length; };
+  groups.sort((a,b)=> rank(a.k)-rank(b.k) || a.k.localeCompare(b.k));
+  return groups.map(g=>{
+    const label = ZONA_LBL[g.k] || ("📍 "+g.k);
+    return `<h3 class="sect">${esc(label)} <span class="muted small">(${g.items.length})</span></h3>`
+      + `<ul class="tight zone-list">${g.items.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(zoneChip(r))} · 🥩 ${r.protein}/5 · ${money(groupCost(r))} grupo${r.famoso?` · ⭐ ${esc(r.famoso)}`:""}${r.kids?` · 👶 niños`:""}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}${kidsLink(r)}</li>`).join("")}</ul>`;
+  }).join("");
+}
 function renderComida(){
   let list = COMIDA.filter(r=>
-    (!foodF.zone || r.zone===foodF.zone) &&
+    (!foodF.zone || zoneCat(r)===foodF.zone) &&
     (!foodF.service || r.service===foodF.service) &&
+    (!foodF.family || r.kids) &&
     r.protein>=foodF.protein &&
     (!foodF.q || (r.name+" "+r.dishes).toLowerCase().includes(foodF.q.toLowerCase())));
   if(foodF.sort==="costAsc") list.sort((x,y)=>groupCost(x)-groupCost(y));
   else if(foodF.sort==="costDesc") list.sort((x,y)=>groupCost(y)-groupCost(x));
-  else if(foodF.sort==="zone") list.sort((x,y)=>x.zone.localeCompare(y.zone));
+  else if(foodF.sort==="zone") list.sort((x,y)=>(PARQUES[x.park]||x.park).localeCompare(PARQUES[y.park]||y.park) || x.zone.localeCompare(y.zone));
   else list.sort((x,y)=>y.protein-x.protein || groupCost(x)-groupCost(y));
+  const body = foodF.show==="group" ? foodListHTML(list,false) : (foodF.show==="cats" ? foodListHTML(list,true) : `<div class="cards">${list.map(foodCard).join("")}</div>`);
   $("#tab-comida").innerHTML = `<div class="intro-card"><h2>🍗 Comida & análisis proteína/$</h2>
-    <p>${COMIDA.length} restaurantes del plan y alternativas vigentes, incluidos los de FUERA de hotel y parques (filtro de zona). ✓ Menú 27-dic = precio oficial consultado; ≈ = referencia estimada sin precio publicado. Costos para tu grupo de ${groupSize()}, antes de impuestos/propina salvo indicación.</p></div>`
+    <p>${COMIDA.length} restaurantes del plan y alternativas vigentes. <strong>Categorías por zona:</strong> Islands of Adventure (IoA), Universal Studios Florida (USF) y CityWalk — cada una con su propia categoría en 📍 Categoría. ✓ Menú 27-dic = precio oficial consultado; ≈ = referencia estimada sin precio publicado. Costos para tu grupo de ${groupSize()}, antes de impuestos/propina salvo indicación. En CityWalk: el plato más especial de cada local y los menús infantiles oficiales (👶).</p></div>`
     + foodFiltersHTML()
-    + `<p class="count">${list.length} resultados · 🥡 rápido · 🍽️ mesa · 🥘 buffet · 👨‍👩‍👧 familiar · ☕ café/snack — ⭐ el más famoso de cada local · 🚶 a pie · 🚗 Uber/Lyft desde el hotel · 📅 reserva oficial · 🏠 dirección para buscar en el mapa</p><div class="cards">${list.map(foodCard).join("")}</div>`;
+    + `<p class="count">${list.length} resultados · 🥡 rápido · 🍽️ mesa · 🥘 buffet · 👨‍👩‍👧 familiar · ☕ café/snack — 📍 categoría por zona · ⭐ el más famoso · 👶 con menú infantil · 🚶 a pie · 🚗 Uber/Lyft desde el hotel · 📅 reserva oficial · 🏠 dirección</p>`
+    + body;
   $("#tab-comida").querySelectorAll("[data-f]").forEach(el=>{
     const ev = el.type==="search" ? "input" : "change";
     el.addEventListener(ev, e=>{
@@ -508,7 +608,7 @@ function renderSnacks(){
   const secs = SNACK_ORDER.map(k=>{
     const items = list.filter(r=>r.park===k); if(!items.length) return "";
     const label = k==="Otros" ? "🌆 Orlando fuera de parques · joyas locales con hype" : "📍 "+(PARQUES[k]||k);
-    return `<h3 class="sect">${esc(label)} <span class="muted small">(${items.length})</span></h3><div class="cards">${items.map(foodCard).join("")}</div>`;
+  return `<h3 class="sect">${esc(label)} <span class="muted small">(${items.length})</span></h3><div class="cards">${items.map(foodCard).join("")}</div>`;
   }).join("");
   const nHype = all.filter(r=>r.hype).length;
   $("#tab-snacks").innerHTML = `<div class="intro-card"><h2>☕ Café · helado · postres · snacks</h2>
@@ -920,7 +1020,7 @@ function renderAhora(){
 }
 function renderAll(){
   $("#group-total").textContent = `= ${groupSize()} personas (${group.adults+group.kids10} pagan tarifa adulta)`;
-  renderAhora(); renderItinerario(); renderActividades(); renderComida(); renderSnacks(); renderShows();
+  renderAhora(); renderHotel(); renderItinerario(); renderActividades(); renderComida(); renderSnacks(); renderShows();
   renderNYE(); renderCompras(); renderInfo(); renderMiPlan(); renderPrep(); renderPresupuesto(); renderCountdown(); updateBadge();
 }
 $("#btn-print").addEventListener("click", ()=>window.print());

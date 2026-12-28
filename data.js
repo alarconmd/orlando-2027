@@ -9,10 +9,10 @@
 const META = {
   "titulo": "Orlando 2027 · Familia 7 (+ abuelo: 8 personas del 31-dic al 3-ene)",
   "rango": "31 dic 2026 → 10 ene 2027 · llegada MCO 31-dic 13:15 · 11 ene vuelo de regreso sin actividad",
-  "hotel": "Universal's Endless Summer Resort · Dockside Inn & Suites (7000 Universal Blvd) — Early Park Admission + shuttles a Universal y SeaWorld · sin auto",
+  "hotel": "Universal's Endless Summer Resort · Dockside Inn & Suites (7125 Universal Blvd) — Early Park Admission + shuttles a Universal y SeaWorld · sin auto",
   "clima": "Pronóstico Open-Meteo consultado 27-dic: NYE 20,9/9,7°C y casi seco. Del 1 al 11 ene el modelo varía; el 5-ene requiere revalidación por lluvia. Revisar radar 24–48 h antes.",
   "reglaOro": "Las niñas de 10 y 15 años pagan tarifa ADULTA en entradas Disney/Universal y en los restaurantes de este plan. Presupuestar 7 adultos; 8 cuando esté el abuelo.",
-  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); + dirección visible y ruta Uber/Lyft en cada restaurante (UBICACIONES); precios no publicados marcados como estimados"
+  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); + dirección visible y ruta Uber/Lyft en cada restaurante (UBICACIONES); precios no publicados marcados como estimados · v11.6: pestaña 🏨 Hotel con ficha de Dockside (Pier 8 Market, Sunset Lounge, Oasis Beach Bar, Starbucks, pizza a la habitación, tienda, shuttles cada 15 min, Wi-Fi y Coca-Cola Freestyle)"
 };
 
 const PARQUES = {
@@ -156,6 +156,27 @@ const FUENTES = [
     "type": "Oficial",
     "scope": "4200 Conroy Rd · 1 ene 10:00–19:00 (horario especial oficial)",
     "url": "https://www.apple.com/retail/millenia/"
+  },
+  {
+    "name": "Loews Hotels · Dockside Inn and Suites (hotel oficial)",
+    "date": "27-dic-2026",
+    "type": "Oficial",
+    "scope": "7125 Universal Blvd · check-in 4 PM / check-out 11 AM · Wi-Fi gratis 4 dispositivos · Premium $14.95 · Sunset Lounge y Oasis Beach Bar · tienda en lobby · pizza a la habitación · shuttles a USF/IoA/Volcano Bay/CityWalk",
+    "url": "https://www.loewshotels.com/dockside-inn-and-suites"
+  },
+  {
+    "name": "Universal · Pier 8 Market y Starbucks de Dockside",
+    "date": "27-dic-2026",
+    "type": "Oficial",
+    "scope": "Food court de 5 estaciones con barra de ensaladas + Grab & Go · Starbucks en el lobby · menú oficial enlazado",
+    "url": "https://www.universalorlando.com/web/en/us/things-to-do/dining/pier-8-market"
+  },
+  {
+    "name": "Orlando Informer · Dockside: horarios, shuttle y Coca-Cola Freestyle",
+    "date": "27-dic-2026",
+    "type": "Secundaria",
+    "scope": "Pier 8: desayuno 7:00–11:30 · comida/cena 11:30–23:00 · grab-n-go 7:00–23:00 · shuttle cada 15 min (1 h antes de EPA → 2:00 AM) · Freestyle $19.99 (2 a $17.99 c/u) · días extra $12.99 · vasos de hotel solo válidos en el hotel",
+    "url": "https://orlandoinformer.com/universal/endless-summer-resort-dockside-inn-and-suites-dining-lounges/"
   }
 ];
 
@@ -2512,7 +2533,8 @@ const COMIDA = [
   {
     "id": "r9",
     "name": "Bigfire",
-    "famoso": "Chuleta BBQ",
+    "famoso": "Chuleta BBQ de la casa",
+    "kids": "Menú infantil: chicken fingers, sliders de queso, mac & cheese, skewers y sirloin 4 oz, con manzana o uvas. $12–14.",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -2530,7 +2552,8 @@ const COMIDA = [
   {
     "id": "r10",
     "name": "NBC Sports Grill & Brew",
-    "famoso": "Alitas",
+    "famoso": "Alitas y ribs",
+    "kids": "Kids Menu (hasta 9 años): sliders de carne, chicken fingers, pollo a la parrilla, mac & cheese y flatbread de queso. $11,95 c/u.",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -2547,7 +2570,8 @@ const COMIDA = [
   {
     "id": "r12",
     "name": "The Cowfish",
-    "famoso": "Burgushi",
+    "famoso": "Burgushi (sushi + burger fusionado)",
+    "kids": "Kids' Bento Boxes (9 años o menos): nuggets, sushi PB&J, California roll, mac & cheese y mini burgers, con dos guarniciones. $13–14.",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -2564,7 +2588,7 @@ const COMIDA = [
   {
     "id": "r13",
     "name": "Voodoo Doughnut",
-    "famoso": "Donas gigantes",
+    "famoso": "Donas gigantes coloridas (Voodoo Doll, Grape Ape)",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Rápido",
@@ -2598,7 +2622,8 @@ const COMIDA = [
   {
     "id": "r11",
     "name": "Antojitos",
-    "famoso": "Fajitas",
+    "famoso": "Fajitas para compartir",
+    "kids": "Menú infantil (9 años o menos): pollo a la parrilla, tacos de pollo o carne molida y quesadillas, con uvas, manzana o arroz. $11,95.",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -2856,6 +2881,7 @@ const COMIDA = [
     "id": "r47",
     "name": "Toothsome Chocolate Emporium",
     "famoso": "Milkshakes gigantes",
+    "kids": "Kids' Menu (9 años o menos): chicken fingers, mini burger, pollo con arroz, waffle con panceta y mac & cheese. $11,95.",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -2872,7 +2898,8 @@ const COMIDA = [
   {
     "id": "r48",
     "name": "Vivo Italian Kitchen",
-    "famoso": "Pizza / pollo parm",
+    "famoso": "Pizza al horno de leña y pollo parmigiana",
+    "kids": "Menú infantil (9 años o menos): espagueti con albóndiga, chicken fingers, pizza de queso o pepperoni, pollo a la parrilla y pasta con mantequilla. $13.",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Mesa",
@@ -3187,7 +3214,7 @@ const COMIDA = [
   {
     "id": "r85",
     "name": "Cinnabon",
-    "famoso": "Cinnamon roll",
+    "famoso": "Cinnamon roll clásico (y Minibon)",
     "park": "CityWalk",
     "zone": "Universal",
     "service": "Café/Snack",
@@ -4562,6 +4589,16 @@ const MENU_URLS = {
   "r9":   "https://www.universalorlando.com/web/en/us/things-to-do/dining/bigfire/menu.html",
   "r42":  "https://mmcseafood.com/menu/"
 };
+/* KIDS_URLS: menú infantil de los locales CityWalk que lo publican (verificado 27-dic-2026
+   en los menús oficiales de Universal). Solo en CityWalk; el resto del plan no lo tiene. */
+const KIDS_URLS = {
+  "r9":   "https://www.universalorlando.com/web/en/us/things-to-do/dining/bigfire/kids-menu.html",
+  "r11":  "https://www.universalorlando.com/web/en/us/things-to-do/dining/antojitos-authentic-mexican-food/kids-menu.html",
+  "r10":  "https://www.universalorlando.com/web/en/us/things-to-do/dining/nbc-sports-grill-brew/kids-menu.html",
+  "r12":  "https://www.universalorlando.com/web/en/us/things-to-do/dining/the-cowfish/kids-menu.html",
+  "r47":  "https://www.universalorlando.com/web/en/us/things-to-do/dining/toothsome-chocolate-emporium-and-savory-feast-kitchen/kids-menu.html",
+  "r48":  "https://www.universalorlando.com/web/en/us/things-to-do/dining/vivo-italian-kitchen/kids-menu.html"
+};
 const RES_URLS = {
   "r122": "https://disneyworld.disney.go.com/dining/epcot/creperie-de-paris/",
   "r3": "https://www.universalorlando.com/web/en/us/things-to-do/dining/mythos-restaurant/menu.html",
@@ -4723,5 +4760,159 @@ const COMIDA_DIA = {
   ],
   "2027-01-11": [
     "r45"
+  ]
+};
+
+/* HOTEL_INFO (v11.6): ficha del hotel para la pestaña 🏨 Hotel.
+   Verificado 27-dic-2026 en Loews Hotels (operador oficial del hotel) y Universal Orlando
+   (páginas de Pier 8 Market y Starbucks) + Orlando Informer (fuente secundaria) para horas,
+   shuttle y Coca-Cola Freestyle. Loews advierte que los horarios de los outlets pueden cambiar
+   sin aviso: revalidar en recepción al llegar. */
+const HOTEL_INFO = {
+  "nombre": "Universal's Endless Summer Resort – Dockside Inn & Suites",
+  "dir": "7125 Universal Blvd, Orlando, FL 32819",
+  "tel": "407-503-8000",
+  "reservas": "1-888-430-4999",
+  "web": "https://www.loewshotels.com/dockside-inn-and-suites",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Universal%20Endless%20Summer%20Resort%20Dockside%20Inn%20and%20Suites%207125%20Universal%20Blvd%20Orlando%20FL%2032819",
+  "checkin": "4:00 PM",
+  "checkout": "11:00 AM",
+  "lateCheckout": "Late check-out disponible con cargo adicional (pedir en recepción)",
+  "habitaciones": "2,050 habitaciones · incl. 1,059 suites de 2 dormitorios (hasta 6 personas)",
+  "hermano": "Surfside Inn and Suites (7000 Universal Blvd), justo al lado y de la misma categoría Value",
+  "piscinas": "2 piscinas resort-style con pool bars, splash pad infantil y camastros",
+  "notas": [
+    "Categoría Value Inn & Suites: los huéspedes de Dockside/Surfside NO pueden usar las piscinas de los hoteles Prime Value ni Signature (Loews).",
+    "No se admiten mascotas · todas las habitaciones son libres de humo.",
+    "3.er adulto en la habitación: $15 por adulto extra por noche.",
+    "Self-parking $28 + impuesto por vehículo/noche (no aplica: el viaje es sin auto).",
+    "Correo y paquetes en Luggage Storage: $5 por paquete; no aceptan comestibles ni perecederos.",
+    "Early Park Admission: hasta 1 hora antes de la apertura con llave del hotel + boleto válido (atracciones selectas; parque y horario según Universal)."
+  ],
+  "venues": [
+    {
+      "name": "Pier 8 Market",
+      "tipo": "Food court · 5 estaciones",
+      "donde": "Junto al lobby, planta principal",
+      "horas": "Desayuno 7:00–11:30 AM · Comida y cena 11:30 AM–11:00 PM · Grab & Go 7:00 AM–11:00 PM (horas publicadas por Orlando Informer: confirmar en el hotel)",
+      "que": "Harbor Grille (desayunos, sándwiches), Pier Point Pizza (pizza y flatbreads), Chicken & Waffles, bowls y ensaladas con barra de ensaladas self-service, y postres. Zona Grab & Go con sándwiches, snacks y bebidas.",
+      "precio": "≈$8 menús infantiles · $11–15.50 platos · bucket Chicken & Waffles 8 piezas $27.50 · pizza pepperoni $14.50 (precios IO)",
+      "tip": "La opción más barata del resort: 5 estaciones para elegir con el grupo. No acepta reservas.",
+      "menu": "https://pier-8-market.constantcontactsites.com/",
+      "fuente": "Universal (oficial) + Orlando Informer"
+    },
+    {
+      "name": "Starbucks®",
+      "tipo": "Café",
+      "donde": "Lobby del hotel",
+      "horas": "No publicadas — confirmar en el hotel",
+      "que": "Cafés y bebidas de Starbucks, teas, smoothies, repostería, sándwiches y snacks.",
+      "precio": "Precios de Starbucks (no del hotel)",
+      "tip": "Si el día arranca con Early Park Admission, el café del lobby puede abrir más tarde: el de los parques abre con el parque.",
+      "fuente": "Loews + Universal (oficial)"
+    },
+    {
+      "name": "Sunset Lounge",
+      "tipo": "Lobby bar",
+      "donde": "Nivel del lobby",
+      "horas": "Abierto a diario (horario no publicado — confirmar en el hotel)",
+      "que": "Cócteles y bebidas; solo bebidas, sin platos (Orlando Informer).",
+      "tip": "Un trago tranquilo al volver: queda de paso a los elevadores de las habitaciones.",
+      "fuente": "Loews (oficial) + Orlando Informer"
+    },
+    {
+      "name": "Oasis Beach Bar",
+      "tipo": "Pool bar",
+      "donde": "Junto a la piscina",
+      "horas": "Horario no publicado — confirmar en el hotel",
+      "que": "Cócteles, bebidas congeladas, vino, cerveza y smoothies (Loews).",
+      "tip": "Solo bebidas: para el rato de piscina de las niñas, llevar agua/snack del cuarto.",
+      "fuente": "Loews (oficial)"
+    },
+    {
+      "name": "The Wave Maker's Pool Bar",
+      "tipo": "Pool bar (2.ª piscina)",
+      "donde": "Área de piscinas",
+      "horas": "Horario no publicado — confirmar en el hotel",
+      "que": "Cerveza, vino, cócteles y daiquirís congelados (Orlando Informer).",
+      "tip": "Orlando Informer lo lista además de Oasis Beach Bar porque Dockside tiene 2 piscinas: confirmar cuál está operativa al llegar.",
+      "fuente": "Orlando Informer (secundaria)"
+    },
+    {
+      "name": "Pizza delivery a la habitación",
+      "tipo": "Entrega a la habitación",
+      "donde": "Se pide desde la habitación y lo llevan a la puerta",
+      "horas": "Horario no publicado — confirmar en el hotel",
+      "que": "Pizza recién hecha (10\" con los toppings que quieras), pollo frito y bebidas. Especial familiar: pizza + entrada + postre + dos bebidas de 20 oz por menos de $12 por persona (Orlando Informer).",
+      "tip": "La mejor opción para la noche de llegada (31-dic) o después de un día largo: nadie sale del cuarto.",
+      "fuente": "Loews (oficial) + Orlando Informer"
+    }
+  ],
+  "servicios": [
+    {"icon": "🏊", "t": "Piscinas (2) + splash pad", "d": "Dos piscinas resort-style con pool bars, splash pad infantil y camastros. Horario de piscina no publicado: confirmar en recepción."},
+    {"icon": "🏋️", "t": "Fitness center", "d": "Gratuito, con equipos de cardio y vestuarios separados de hombres y mujeres (Loews)."},
+    {"icon": "🎮", "t": "Game room", "d": "Sala de juegos dentro del hotel (Loews): buena carta para las niñas de 10."},
+    {"icon": "🛎️", "t": "Recepción y seguridad 24 h", "d": "Seguridad de oficiales las 24 horas. Check-in 4:00 PM · check-out 11:00 AM · late check-out con cargo."},
+    {"icon": "📦", "t": "Correo y paquetes", "d": "Reciben correo durante la estadía; $5 por paquete en Luggage Storage. No aceptan comestibles ni perecederos."},
+    {"icon": "🚗", "t": "Auto y movilidad", "d": "Self-parking $28 + impuesto por noche (no aplica sin auto). Avis en el Vacation Planning Center, 8 AM–5 PM, 407-503-8156. Scooters solo con los 4 proveedores preferidos."},
+    {"icon": "🛍️", "t": "Universal Studios Store", "d": "Tienda en el lobby: toallas, camisetas, juguetes, artículos de baño y souvenirs (Loews)."},
+    {"icon": "🎟️", "t": "Early Park Admission", "d": "Hasta 1 hora antes de la apertura con llave del hotel + boleto válido; atracciones selectas y parque según el calendario de Universal."}
+  ],
+  "shuttle": {
+    "resumen": "Shuttles gratuitos entre el hotel y el complejo de Universal (CityWalk, USF, IoA, Volcano Bay y Epic Universe). Endless Summer no tiene camino peatonal ni barco a los parques.",
+    "frecuencia": "≈cada 15 minutos (Orlando Informer). A la hora de cierre de los parques la fila puede ser larga: calcular 20–30 min de espera.",
+    "horario": "Desde 1 hora antes de Early Park Admission hasta las 2:00 AM, todos los días (Orlando Informer).",
+    "destinos": [
+      {"k": "CityWalk · USF · IoA", "v": "Bus continuo hasta el área de llegada junto a los estacionamientos (≈10–15 min de trayecto)."},
+      {"k": "Epic Universe", "v": "Bus dedicado desde Dockside, ≈15–25 min."},
+      {"k": "Volcano Bay", "v": "Shuttle directo, sale ≈cada 15 minutos."},
+      {"k": "SeaWorld · Aquatica", "v": "Connector Shuttle programado (1 salida por la mañana y 1 por la tarde): reservar hora en el Vacation Planning Center."}
+    ],
+    "tip": "Sin auto, el shuttle es la vía principal. La noche de Nochevieja, confirmar en recepción la hora de la última salida.",
+    "fuente": "Loews (oficial: shuttles a USF, IoA, Volcano Bay y CityWalk) + Orlando Informer (frecuencia y horario)"
+  },
+  "wifi": {
+    "gratis": "Wi-Fi gratis en habitaciones, áreas públicas, lobby y piscina: hasta 4 dispositivos por habitación cada 24 h (Loews).",
+    "premium": "Wi-Fi Premium: $14.95 por hasta 8 dispositivos por habitación cada 24 h (Loews).",
+    "tip": "Con 7 personas y varios celulares, los 4 dispositivos gratis quedan cortos: el Premium cubre 8. Descargar boletos, mapas y series antes de salir; el resto del plan es offline.",
+    "fuente": "Loews (oficial)"
+  },
+  "freestyle": {
+    "parque": [
+      "Coca-Cola Freestyle de parques: $19.99 + impuesto el primer vaso · $17.99 c/u si compras 2 (baja algo más comprando 3+) — Orlando Informer.",
+      "El vaso activa su chip RFID en el primer uso y da recargas ilimitadas GRATIS ese día en cualquier estación Freestyle de los 4 parques.",
+      "Días extra: $12.99 + impuesto por día; no tienen que ser consecutivos.",
+      "Las máquinas aplican 10 minutos de espera entre recargas del mismo vaso.",
+      "Agua gratis en las estaciones Freestyle con cualquier vaso (es agua de grifo).",
+      "No hay estaciones Freestyle dentro de Hogsmeade/Diagon Alley, Fast Food Blvd (Simpsons) ni en restaurantes de servicio completo."
+    ],
+    "hotel": [
+      "El vaso de parques NO se recarga en el hotel: Universal no tiene máquinas Freestyle asociadas al programa de parques en sus hoteles (Orlando Informer).",
+      "Los hoteles con programa propio de refrescos venden vasos que sirven SOLO en ese hotel. En Dockside se compra en Pier 8 Market: preguntar precio y condiciones al llegar (no publicado).",
+      "El vaso clásico de souvenir de los parques ($1.69 por recarga en mostradores participantes) sí sirve en varios días."
+    ],
+    "promos": "No hay promo multi-día publicada de Freestyle: lo que existe es el descuento por volumen (2 vasos a $17.99 c/u) y los días extra a $12.99.",
+    "tip": "Para el grupo: 2 vasos ($35.98 + impuesto) permiten llenar de a dos y evitan pagar $4–5 por refresco. Si el día es corto o fresco, no conviene.",
+    "fuente": "Orlando Informer (consulta 27-dic-2026); los precios pueden cambiar: confirmar en la app de Universal"
+  },
+  "roomservice": {
+    "tipo": "No hay room service de restaurante completo: la opción es pizza/pollo a la habitación.",
+    "detalle": "Loews confirma que se puede pedir pizza a la habitación; Orlando Informer detalla pizza recién hecha + pollo frito, con especial familiar (pizza 10\" + entrada + postre + 2 bebidas de 20 oz por menos de $12 por persona).",
+    "horas": "Horario de entrega no publicado: confirmar en el hotel.",
+    "tip": "Perfecto para el 31-dic (llegada) o una noche de lluvia; se pide desde la habitación."
+  },
+  "tienda": {
+    "name": "Universal Studios Store",
+    "donde": "Lobby del hotel",
+    "que": "Toallas, camisetas, juguetes, artículos de baño y souvenirs (Loews).",
+    "horas": "Horario no publicado: confirmar en el hotel.",
+    "tip": "Resolver olvidos (cepillo, protector solar, cargador) sin salir del resort."
+  },
+  "pendientes": [
+    "Horas exactas de Starbucks, Sunset Lounge, Oasis Beach Bar, Wave Maker's Pool Bar, piscinas, gimnasio y game room (Loews publica que pueden cambiar: preguntar en recepción).",
+    "Precio y condiciones del vaso de refrescos del hotel en Pier 8 Market (no publicado).",
+    "Qué piscina/bar de las 2 está operativa (Orlando Informer lista 2 pool bars).",
+    "Hora de la última salida del shuttle la noche de Nochevieja.",
+    "Lavandería: no figura en la lista oficial de servicios de Loews: preguntar en recepción."
   ]
 };
