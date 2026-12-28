@@ -318,7 +318,7 @@ function renderHotel(){
   if(!H){ $("#tab-hotel").innerHTML = `<div class="intro-card"><h2>🏨 Hotel</h2><p>Sin datos del hotel.</p></div>`; return; }
   const venueCard = v=>`<article class="card">
     <div class="card-top"><h4>${esc(v.name)}</h4></div>
-    <div class="chips"><span class="chip park">${esc(v.tipo||"")}</span>${v.donde?`<span class="chip">📍 ${esc(v.donde)}</span>`:""}</div>
+    <div class="chips"><span class="chip park">${esc(v.tipo||"")}</span>${v.donde?`<span class="chip">📍 ${esc(v.donde)}</span>`:""}${v.tel?`<span class="chip">📞 ${esc(v.tel)}</span>`:""}</div>
     <div class="facts"><span>🕐 ${esc(v.horas||"Confirmar en el hotel")}</span></div>
     ${v.que?`<p>${esc(v.que)}</p>`:""}
     ${v.precio?`<p class="pnote">💵 ${esc(v.precio)}</p>`:""}
@@ -337,6 +337,7 @@ function renderHotel(){
     <p><strong>📍 ${esc(H.dir)}</strong> · ☎️ ${esc(H.tel)} · reservas ${esc(H.reservas)}</p>
     <p>Check-in <strong>${esc(H.checkin)}</strong> · check-out <strong>${esc(H.checkout)}</strong> · ${esc(H.habitaciones)} · ${esc(H.piscinas)}.</p>
     <div class="chips link-chips"><a class="chip walk" href="${esc(H.mapa)}" target="_blank" rel="noopener">🧭 Ver en Google Maps</a><a class="chip res" href="${esc(H.web)}" target="_blank" rel="noopener">🔗 Web oficial (Loews)</a></div>
+    ${H.horasNota?`<p class="pnote">🕐 ${esc(H.horasNota)}</p>`:""}
     <p class="muted small">Ficha verificada 27-dic-2026 con Loews Hotels y Universal Orlando (oficiales) + Orlando Informer (secundario). Loews advierte que los horarios de los outlets pueden cambiar: revalidar en recepción al llegar. ${esc(H.hermano)}.</p></div>
     <h3 class="sect">🍽️ Dónde comer y tomar algo</h3><div class="cards">${(H.venues||[]).map(venueCard).join("")}</div>
     <h3 class="sect">🛎️ Servicios del hotel</h3><div class="claves-grid">${serv}</div>

@@ -544,7 +544,7 @@ const META = {
   "hotel": "Universal's Endless Summer Resort · Dockside Inn & Suites (7125 Universal Blvd) — Early Park Admission + shuttles a Universal y SeaWorld · sin auto",
   "clima": "Pronóstico Open-Meteo consultado 27-dic: NYE 20,9/9,7°C y casi seco. Del 1 al 11 ene el modelo varía; el 5-ene requiere revalidación por lluvia. Revisar radar 24–48 h antes.",
   "reglaOro": "Las niñas de 10 y 15 años pagan tarifa ADULTA en entradas Disney/Universal y en los restaurantes de este plan. Presupuestar 7 adultos; 8 cuando esté el abuelo.",
-  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); + dirección visible y ruta Uber/Lyft en cada restaurante (UBICACIONES); precios no publicados marcados como estimados · v11.6: pestaña 🏨 Hotel con ficha de Dockside (Pier 8 Market, Sunset Lounge, Oasis Beach Bar, Starbucks, pizza a la habitación, tienda, shuttles cada 15 min, Wi-Fi y Coca-Cola Freestyle)"
+  "actualizacion": "27-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); + dirección visible y ruta Uber/Lyft en cada restaurante (UBICACIONES); precios no publicados marcados como estimados · v11.6: pestaña 🏨 Hotel con ficha de Dockside (Pier 8 Market, Sunset Lounge, Oasis Beach Bar, Starbucks, pizza a la habitación, tienda, shuttles cada 15 min, Wi-Fi y Coca-Cola Freestyle) · v11.6.1: ficha ampliada con la ficha oficial de Universal y su API de hoteles (lavandería, recepción 24 h/ATM, pool bars 21+, Sunset Lounge con cerveza artesanal, teléfonos); los horarios de outlets no se publican en la web (remiten a la app)"
 };
 
 const PARQUES = {
@@ -702,6 +702,20 @@ const FUENTES = [
     "type": "Oficial",
     "scope": "Food court de 5 estaciones con barra de ensaladas + Grab & Go · Starbucks en el lobby · menú oficial enlazado",
     "url": "https://www.universalorlando.com/web/en/us/things-to-do/dining/pier-8-market"
+  },
+  {
+    "name": "Universal · Dockside Inn and Suites (ficha oficial del hotel)",
+    "date": "27-dic-2026",
+    "type": "Oficial",
+    "scope": "2 piscinas grandes + zona infantil + playas de arena · fitness gratis · game room (arcade) · Universal Studios Store en lobby · lavandería a monedas y con tarjeta · check-in 4 pm / check-out 11 am · teléfono (407) 503-8000 · reservas (888) 273-1311 · horarios de outlets: solo en la app (\"Download Mobile App\")",
+    "url": "https://www.universalorlando.com/web/en/us/places-to-stay/universals-endless-summer-resort-dockside-inn-and-suites"
+  },
+  {
+    "name": "Universal · API pública de hoteles UOR (Dockside)",
+    "date": "27-dic-2026",
+    "type": "Oficial",
+    "scope": "Amenities: recepción 24 h, ATM, guarda de equipaje, lavandería onsite, cunas · Sunset Lounge: cócteles y cerveza artesanal · pool bars Oasis + Wave Maker's (21+) · Wave Maker's ☎ (407) 503-3463 · pizza delivery en horario limitado",
+    "url": "https://api.universalparks.com/resort-areas/UOR/hotels"
   },
   {
     "name": "Orlando Informer · Dockside: horarios, shuttle y Coca-Cola Freestyle",
@@ -5313,13 +5327,16 @@ const HOTEL_INFO = {
   "habitaciones": "2,050 habitaciones · incl. 1,059 suites de 2 dormitorios (hasta 6 personas)",
   "hermano": "Surfside Inn and Suites (7000 Universal Blvd), justo al lado y de la misma categoría Value",
   "piscinas": "2 piscinas resort-style con pool bars, splash pad infantil y camastros",
+  "horasNota": "La web oficial de Universal muestra en cada outlet \"Hours → Download Mobile App\": los horarios del día solo están en la app de Universal Orlando, y Loews pide consultarlos en recepción. Confirmar al llegar.",
   "notas": [
     "Categoría Value Inn & Suites: los huéspedes de Dockside/Surfside NO pueden usar las piscinas de los hoteles Prime Value ni Signature (Loews).",
     "No se admiten mascotas · todas las habitaciones son libres de humo.",
     "3.er adulto en la habitación: $15 por adulto extra por noche.",
     "Self-parking $28 + impuesto por vehículo/noche (no aplica: el viaje es sin auto).",
     "Correo y paquetes en Luggage Storage: $5 por paquete; no aceptan comestibles ni perecederos.",
-    "Early Park Admission: hasta 1 hora antes de la apertura con llave del hotel + boleto válido (atracciones selectas; parque y horario según Universal)."
+    "Early Park Admission: hasta 1 hora antes de la apertura con llave del hotel + boleto válido (atracciones selectas; parque y horario según Universal).",
+    "Cunas/Pack 'n Play gratis a pedido (Loews + Universal).",
+    "Reservas de habitación: (888) 273-1311 · teléfono del hotel: (407) 503-8000."
   ],
   "venues": [
     {
@@ -5338,7 +5355,7 @@ const HOTEL_INFO = {
       "tipo": "Café",
       "donde": "Lobby del hotel",
       "horas": "No publicadas — confirmar en el hotel",
-      "que": "Cafés y bebidas de Starbucks, teas, smoothies, repostería, sándwiches y snacks.",
+      "que": "Cafés, tés y snacks (Universal oficial); repostería, sándwiches y smoothies (Loews).",
       "precio": "Precios de Starbucks (no del hotel)",
       "tip": "Si el día arranca con Early Park Admission, el café del lobby puede abrir más tarde: el de los parques abre con el parque.",
       "fuente": "Loews + Universal (oficial)"
@@ -5348,7 +5365,7 @@ const HOTEL_INFO = {
       "tipo": "Lobby bar",
       "donde": "Nivel del lobby",
       "horas": "Abierto a diario (horario no publicado — confirmar en el hotel)",
-      "que": "Cócteles y bebidas; solo bebidas, sin platos (Orlando Informer).",
+      "que": "Cócteles y cerveza artesanal (Universal oficial); solo bebidas, sin platos (Orlando Informer).",
       "tip": "Un trago tranquilo al volver: queda de paso a los elevadores de las habitaciones.",
       "fuente": "Loews (oficial) + Orlando Informer"
     },
@@ -5357,8 +5374,8 @@ const HOTEL_INFO = {
       "tipo": "Pool bar",
       "donde": "Junto a la piscina",
       "horas": "Horario no publicado — confirmar en el hotel",
-      "que": "Cócteles, bebidas congeladas, vino, cerveza y smoothies (Loews).",
-      "tip": "Solo bebidas: para el rato de piscina de las niñas, llevar agua/snack del cuarto.",
+      "que": "Bebidas congeladas, cócteles, vino y cerveza (Universal oficial); smoothies según Loews.",
+      "tip": "Solo bebidas (21+ con ID): para el rato de piscina de las niñas, llevar agua/snack del cuarto.",
       "fuente": "Loews (oficial)"
     },
     {
@@ -5366,16 +5383,17 @@ const HOTEL_INFO = {
       "tipo": "Pool bar (2.ª piscina)",
       "donde": "Área de piscinas",
       "horas": "Horario no publicado — confirmar en el hotel",
-      "que": "Cerveza, vino, cócteles y daiquirís congelados (Orlando Informer).",
-      "tip": "Orlando Informer lo lista además de Oasis Beach Bar porque Dockside tiene 2 piscinas: confirmar cuál está operativa al llegar.",
-      "fuente": "Orlando Informer (secundaria)"
+      "que": "Cócteles de autor, bebidas congeladas, vino, cerveza y smoothies (Universal oficial).",
+      "tel": "(407) 503-3463",
+      "tip": "Universal lo publica junto a Oasis Beach Bar: son los dos pool bars del hotel (21+ con ID). Confirmar cuál está abierto al llegar.",
+      "fuente": "Universal (oficial) + Orlando Informer"
     },
     {
       "name": "Pizza delivery a la habitación",
       "tipo": "Entrega a la habitación",
       "donde": "Se pide desde la habitación y lo llevan a la puerta",
       "horas": "Horario no publicado — confirmar en el hotel",
-      "que": "Pizza recién hecha (10\" con los toppings que quieras), pollo frito y bebidas. Especial familiar: pizza + entrada + postre + dos bebidas de 20 oz por menos de $12 por persona (Orlando Informer).",
+      "que": "Pizza recién hecha (10\" con los toppings que quieras), pollo frito y bebidas; disponible solo en horario limitado (Universal oficial). Especial familiar: pizza + entrada + postre + dos bebidas de 20 oz por menos de $12 por persona (Orlando Informer).",
       "tip": "La mejor opción para la noche de llegada (31-dic) o después de un día largo: nadie sale del cuarto.",
       "fuente": "Loews (oficial) + Orlando Informer"
     }
@@ -5384,7 +5402,8 @@ const HOTEL_INFO = {
     {"icon": "🏊", "t": "Piscinas (2) + splash pad", "d": "Dos piscinas resort-style con pool bars, splash pad infantil y camastros. Horario de piscina no publicado: confirmar en recepción."},
     {"icon": "🏋️", "t": "Fitness center", "d": "Gratuito, con equipos de cardio y vestuarios separados de hombres y mujeres (Loews)."},
     {"icon": "🎮", "t": "Game room", "d": "Sala de juegos dentro del hotel (Loews): buena carta para las niñas de 10."},
-    {"icon": "🛎️", "t": "Recepción y seguridad 24 h", "d": "Seguridad de oficiales las 24 horas. Check-in 4:00 PM · check-out 11:00 AM · late check-out con cargo."},
+    {"icon": "🛎️", "t": "Recepción y seguridad 24 h", "d": "Recepción 24 h, oficiales de seguridad 24 h, ATM/cajero, guarda de equipaje y servicio de despertador (Universal + Loews). Check-in 4:00 PM · check-out 11:00 AM · late check-out con cargo."},
+    {"icon": "🧺", "t": "Lavandería en el hotel", "d": "Lavadoras y secadoras a monedas y con tarjeta de crédito (Universal oficial: 'credit and coin-operated washer and dryers')."},
     {"icon": "📦", "t": "Correo y paquetes", "d": "Reciben correo durante la estadía; $5 por paquete en Luggage Storage. No aceptan comestibles ni perecederos."},
     {"icon": "🚗", "t": "Auto y movilidad", "d": "Self-parking $28 + impuesto por noche (no aplica sin auto). Avis en el Vacation Planning Center, 8 AM–5 PM, 407-503-8156. Scooters solo con los 4 proveedores preferidos."},
     {"icon": "🛍️", "t": "Universal Studios Store", "d": "Tienda en el lobby: toallas, camisetas, juguetes, artículos de baño y souvenirs (Loews)."},
@@ -5441,11 +5460,10 @@ const HOTEL_INFO = {
     "tip": "Resolver olvidos (cepillo, protector solar, cargador) sin salir del resort."
   },
   "pendientes": [
-    "Horas exactas de Starbucks, Sunset Lounge, Oasis Beach Bar, Wave Maker's Pool Bar, piscinas, gimnasio y game room (Loews publica que pueden cambiar: preguntar en recepción).",
+    "Horarios de los outlets y de piscina/gimnasio/game room: la web oficial solo dice \"Download Mobile App\" y Loews remite a recepción → ver la app de Universal Orlando o preguntar al llegar.",
     "Precio y condiciones del vaso de refrescos del hotel en Pier 8 Market (no publicado).",
-    "Qué piscina/bar de las 2 está operativa (Orlando Informer lista 2 pool bars).",
-    "Hora de la última salida del shuttle la noche de Nochevieja.",
-    "Lavandería: no figura en la lista oficial de servicios de Loews: preguntar en recepción."
+    "Confirmar cuál de los 2 pool bars (Oasis / Wave Maker's) está operativo esos días.",
+    "Hora de la última salida del shuttle la noche de Nochevieja (¿se mantiene 2:00 AM el 31-dic?)."
   ]
 };
 
@@ -5771,7 +5789,7 @@ function renderHotel(){
   if(!H){ $("#tab-hotel").innerHTML = `<div class="intro-card"><h2>🏨 Hotel</h2><p>Sin datos del hotel.</p></div>`; return; }
   const venueCard = v=>`<article class="card">
     <div class="card-top"><h4>${esc(v.name)}</h4></div>
-    <div class="chips"><span class="chip park">${esc(v.tipo||"")}</span>${v.donde?`<span class="chip">📍 ${esc(v.donde)}</span>`:""}</div>
+    <div class="chips"><span class="chip park">${esc(v.tipo||"")}</span>${v.donde?`<span class="chip">📍 ${esc(v.donde)}</span>`:""}${v.tel?`<span class="chip">📞 ${esc(v.tel)}</span>`:""}</div>
     <div class="facts"><span>🕐 ${esc(v.horas||"Confirmar en el hotel")}</span></div>
     ${v.que?`<p>${esc(v.que)}</p>`:""}
     ${v.precio?`<p class="pnote">💵 ${esc(v.precio)}</p>`:""}
@@ -5790,6 +5808,7 @@ function renderHotel(){
     <p><strong>📍 ${esc(H.dir)}</strong> · ☎️ ${esc(H.tel)} · reservas ${esc(H.reservas)}</p>
     <p>Check-in <strong>${esc(H.checkin)}</strong> · check-out <strong>${esc(H.checkout)}</strong> · ${esc(H.habitaciones)} · ${esc(H.piscinas)}.</p>
     <div class="chips link-chips"><a class="chip walk" href="${esc(H.mapa)}" target="_blank" rel="noopener">🧭 Ver en Google Maps</a><a class="chip res" href="${esc(H.web)}" target="_blank" rel="noopener">🔗 Web oficial (Loews)</a></div>
+    ${H.horasNota?`<p class="pnote">🕐 ${esc(H.horasNota)}</p>`:""}
     <p class="muted small">Ficha verificada 27-dic-2026 con Loews Hotels y Universal Orlando (oficiales) + Orlando Informer (secundario). Loews advierte que los horarios de los outlets pueden cambiar: revalidar en recepción al llegar. ${esc(H.hermano)}.</p></div>
     <h3 class="sect">🍽️ Dónde comer y tomar algo</h3><div class="cards">${(H.venues||[]).map(venueCard).join("")}</div>
     <h3 class="sect">🛎️ Servicios del hotel</h3><div class="claves-grid">${serv}</div>
