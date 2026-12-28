@@ -208,12 +208,24 @@ function renderCountdown(){
 
 /* ---------- TAB: DÍA A DÍA ---------- */
 /* v5: recomendaciones de comida del parque que toca ese día */
+function actionIcon(text){
+  const s=String(text||"").toLowerCase();
+  if(/reserva|host stand|cena|almuerzo|comida|restaurante|menú|mythos|bigfire|palm|dragon|crêperie|crab/.test(s)) return "🍽️";
+  if(/shuttle|bus universal|fil[a]? de bus/.test(s)) return "🚌";
+  if(/uber|mco|vuelo|aeropuerto|traslado|regreso|salida hacia/.test(s)) return "🚗";
+  if(/show|grinch|desfile|macy|concierto|castillo|fiesta|teatro|coro|celestina|snoggletog/.test(s)) return "🎭";
+  if(/foto|photopass|árbol|árboles|luces|iluminado/.test(s)) return "📸";
+  if(/compra|outlet|tienda|primark|target|walmart/.test(s)) return "🛍️";
+  if(/descans|siesta|hotel|dormir|desayuno/.test(s)) return "🏨";
+  if(/lluvia|clima|frío|radar/.test(s)) return "🌦️";
+  return "🎢";
+}
 function dayFoodHTML(d){
   const ids = (typeof COMIDA_DIA==="object" && COMIDA_DIA[d.date]) || [];
   const items = ids.map(id=>COMIDA.find(r=>r.id===id)).filter(Boolean);
   if(!items.length) return "";
-  return `<div class="day-food"><h4>🍴 Dónde comer hoy <small>· 🚶 a pie · 🚗 Uber/Lyft desde el hotel (con dirección)</small></h4><ul class="tight">`
-    + items.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · ${esc(r.note)}${r.famoso?` · ⭐ ${esc(r.famoso)}`:""}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}${dirLine(r)?` <span class="mut">${dirLine(r)}</span>`:""}</li>`).join("")
+  return `<div class="day-food"><h4>🍴 Dónde comer hoy <small>· estado de reserva + rutas Uber/bus Universal</small></h4><ul class="tight">`
+    + items.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> ${reservationStatusHTML(r,true)} <span class="mut">${esc(parkChip(r))} · ${esc(r.note)}${r.famoso?` · ⭐ ${esc(r.famoso)}`:""}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}${dirLine(r)?` <span class="mut">${dirLine(r)}</span>`:""}</li>`).join("")
     + `</ul></div>`;
 }
 
@@ -242,7 +254,7 @@ function renderItinerario(){
     + (altDays.length?`<span class="chip chip-alt">🔀 Plan alternativo elegido: ${altDays.map(d=>esc(d.label)).join(" · ")}</span><button class="btn btn-chip" id="reset-alts">↺ Volver a los recomendados</button>`:"");
   let h = `<div class="intro-card"><h2>🗓️ Itinerario día a día</h2>
     <p>${esc(META.rango)}</p><p>🏨 ${esc(META.hotel)}</p><p>🌡️ ${esc(META.clima)}</p>
-    <p class="gold-rule">💵 ${esc(META.reglaOro)}</p>
+    <p class="gold-rule">💵 ${esc(META.reglaOro)}</p>${visualLegendHTML()}
     <div class="plan-chips">${chips}</div>
     <div class="strat-filter"><span class="sf-label">🧭 Estrategia de día (${DIAS.filter(d=>d.estrategias).length} días de parque):</span>
       <button class="btn btn-strat ${strat==="garantiza"?"on":""}" data-strat="garantiza">🎯 Atracción mayor garantizada</button>
@@ -262,7 +274,7 @@ function renderItinerario(){
       <div class="option ${o.reco?"reco":""} ${chosen?"chosen":""}">
         <h4>${o.reco?"⭐ RECOMENDADO":""}${chosen?`<span class="chosen-tag">${o.reco?"ACTIVO":"PLAN ELEGIDO"}</span>`:""} · ${esc(o.title)}</h4>
         <p>${esc(o.summary)}</p>
-        <ol class="option-steps" aria-label="Pasos del plan">${(o.steps||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+        <ol class="option-steps" aria-label="Pasos del plan">${(o.steps||[]).map(s=>`<li><span class="step-type-icon" aria-hidden="true">${actionIcon(s)}</span><span>${esc(s)}</span></li>`).join("")}</ol>
         ${multi?`<div class="opt-actions">
           ${!chosen?`<button class="btn btn-pick" data-pick="${d.date}:${i}">✅ Usar este plan</button>`
                    :(o.reco?"":`<button class="btn btn-pick" data-pick="${d.date}:${recoIdx}">↩ Volver al recomendado</button>`)}
@@ -294,7 +306,7 @@ function renderItinerario(){
           <span class="occ-rango">rango ${esc(d.ocupacion.rango)} · crowd ${d.crowd}/10</span>
           <span class="occ-meter"><i style="width:${d.ocupacion.pct}%"></i></span></div>
         <p class="tip">${esc(d.ocupacion.porQue)}</p>
-        <p class="muted small">Modelo histórico orientativo, no aforo ni espera en vivo. Usar la app oficial para decidir colas y cierres del día.</p>
+        <p class="muted small">Modelo histórico orientativo, no aforo ni espera en vivo. Las decisiones del recorrido conservan primero las reservas confirmadas.</p>
       </div>` : "";
     const theme = parkRouteTheme(d);
     const fest = (typeof RUTAS_FESTIVAS!=="undefined" && RUTAS_FESTIVAS[d.date]) || null;
@@ -314,7 +326,7 @@ function renderItinerario(){
         <p class="tip strat-brief">${esc(stg.desc)}</p>
         <ol class="strat-win" aria-label="Etapas de la estrategia">${stgSteps.map((w,i)=>`
           <li class="strat-step"><span class="strat-number"><span class="sr-only">Paso </span>${stepNo(i)}</span><div class="strat-step-main"><div class="win-top"><span class="win-h">⏱️ ${esc(w.h)}</span><span class="win-occ ${w.occ>=80?"occ-hi":w.occ>=65?"occ-mid":"occ-lo"}">📊 ${w.occ}% ocupación</span></div>
-            <ul class="strat-actions">${w.items.map(it=>`<li><span class="strat-action-arrow" aria-hidden="true">›</span><span>${esc(it)}</span></li>`).join("")}</ul></div></li>`).join("")}
+            <ul class="strat-actions">${w.items.map(it=>`<li><span class="strat-action-arrow" aria-hidden="true">${actionIcon(it)}</span><span>${esc(it)}</span></li>`).join("")}</ul></div></li>`).join("")}
         </ol>
       </div>` : "";
     h += `<article class="day-card route-${theme}${d.date===HOY_ISO?" hoy":""}${mobDays&&i>0?" collapsed":""}" data-park-theme="${theme}">
@@ -323,8 +335,8 @@ function renderItinerario(){
         <div>${hours?`<h5>🕐 Horarios publicados · consulta 27-dic</h5><table class="mini-table">${hours}</table>`:`<h5>🕐 Sin parque programado</h5><p class="muted small">No aplica horario de parque en el plan vigente.</p>`}</div>
         <div>${events?`<h5>📌 Eventos</h5><ul class="tight">${events}</ul>`:""}
              ${warns?`<h5 class="warn-t">⚠️ Alertas</h5><ul class="tight warn">${warns}</ul>`:""}
-             ${d.weather?`<h5>🌡️☀️🌧️ Pronóstico Open-Meteo · consulta 27-dic</h5><p class="tip">Máx ${d.weather.hi}°C (${d.weather.hiF}°F) · Mín ${d.weather.lo}°C (${d.weather.loF}°F) · 🌅 ${d.weather.sr} → 🌇 ${d.weather.ss} · 🌧️ ${d.weather.mm} mm previstos · probabilidad máx. ${d.weather.prob}% · revalidar 24–48 h antes</p>`:""}
-             ${d.transport?`<h5>🚌 Transporte desde el hotel</h5><p class="tip">${esc(d.transport)}</p>`:""}
+             ${d.weather?`<h5>🌡️☀️🌧️ Pronóstico Open-Meteo · consulta 28-dic</h5><p class="tip">Máx ${d.weather.hi}°C (${d.weather.hiF}°F) · Mín ${d.weather.lo}°C (${d.weather.loF}°F) · 🌅 ${d.weather.sr} → 🌇 ${d.weather.ss} · 🌧️ ${d.weather.mm} mm previstos · probabilidad máx. ${d.weather.prob}% · pronóstico, no observación en vivo</p>`:""}
+             ${d.transport?`<h5>🚗🚌 Cómo nos movemos</h5><p class="tip">${esc(d.transport)}</p>`:""}
               ${d.planB?`<h5>🌧️ Plan B · lluvia o frío</h5><p class="tip">${esc(d.planB)}</p>`:""}</div>
       </div>
       ${sbox}
@@ -350,7 +362,7 @@ function renderHotel(){
   const venueCard = v=>`<article class="card">
     <div class="card-top"><h4>${esc(v.name)}</h4></div>
     <div class="chips"><span class="chip park">${esc(v.tipo||"")}</span>${v.donde?`<span class="chip">📍 ${esc(v.donde)}</span>`:""}${v.tel?`<span class="chip">📞 ${esc(v.tel)}</span>`:""}</div>
-    <div class="facts"><span>🕐 ${esc(v.horas||"Confirmar en el hotel")}</span></div>
+    <div class="facts"><span>🕐 ${esc(v.horas||"Horario no publicado por el operador")}</span></div>
     ${v.que?`<p>${esc(v.que)}</p>`:""}
     ${v.precio?`<p class="pnote">💵 ${esc(v.precio)}</p>`:""}
     ${v.tip?`<p class="tip">💡 ${esc(v.tip)}</p>`:""}
@@ -369,10 +381,10 @@ function renderHotel(){
     <p>Check-in <strong>${esc(H.checkin)}</strong> · check-out <strong>${esc(H.checkout)}</strong> · ${esc(H.habitaciones)} · ${esc(H.piscinas)}.</p>
     <div class="chips link-chips"><a class="chip walk" href="${esc(H.mapa)}" target="_blank" rel="noopener">🧭 Ver en Google Maps</a><a class="chip res" href="${esc(H.web)}" target="_blank" rel="noopener">🔗 Web oficial (Loews)</a></div>
     ${H.horasNota?`<p class="pnote">🕐 ${esc(H.horasNota)}</p>`:""}
-    <p class="muted small">Ficha verificada 27-dic-2026 con Loews Hotels y Universal Orlando (oficiales) + Orlando Informer (secundario). Loews advierte que los horarios de los outlets pueden cambiar: revalidar en recepción al llegar. ${esc(H.hermano)}.</p></div>
+    <p class="muted small">Ficha verificada 27/28-dic-2026 con Loews Hotels y Universal Orlando (oficiales) + Orlando Informer (secundario). Las referencias tienen fecha; lo que el operador no publica se identifica como no disponible, sin convertirlo en una tarea. ${esc(H.hermano)}.</p></div>
     <h3 class="sect">🍽️ Dónde comer y tomar algo</h3><div class="cards">${(H.venues||[]).map(venueCard).join("")}</div>
     <h3 class="sect">🛎️ Servicios del hotel</h3><div class="claves-grid">${serv}</div>
-    <h3 class="sect">🚌 Shuttle a los parques</h3><div class="intro-card">
+    <h3 class="sect">🚌 Bus incluido de Universal a sus parques</h3><div class="intro-card">
       <p>${esc(sh.resumen||"")}</p>
       <div class="facts"><span>⏱️ ${esc(sh.frecuencia||"")}</span><span>🕐 ${esc(sh.horario||"")}</span></div>
       <table class="mini-table full"><tr><th>Destino</th><th>Cómo funciona</th></tr>${dest}</table>
@@ -398,9 +410,9 @@ function renderHotel(){
         <div class="chips"><span class="chip park">📍 ${esc(ti.donde||"")}</span></div>
         <div class="facts"><span>🕐 ${esc(ti.horas||"")}</span></div>
         <p>${esc(ti.que||"")}</p>${ti.tip?`<p class="tip">💡 ${esc(ti.tip)}</p>`:""}</article></div>
-    <h3 class="sect">📝 Reglas del hotel y qué confirmar al llegar</h3><div class="intro-card">
+    <h3 class="sect">📝 Reglas del hotel y datos no publicados</h3><div class="intro-card">
       <h4>Datos útiles de la reserva</h4><ul class="tight">${list(H.notas)}</ul>
-      <h4>⚠️ A confirmar en recepción</h4><ul class="tight">${list(H.pendientes)}</ul></div>`;
+      <h4>ℹ️ No publicado por el operador · no son tareas</h4><ul class="tight">${list(H.pendientes)}</ul></div>`;
 }
 
 /* ---------- TAB: ACTIVIDADES (filtros multidimensionales) ---------- */
@@ -481,20 +493,50 @@ const PARKS_CERRADOS = ["USF","IoA","Epic","Volcano","MK","EPCOT","HS","AK","Sea
 function parkChip(r){ const p = PARQUES[r.park]||r.park; return PARKS_CERRADOS.includes(r.park) ? "📍 Dentro de "+p : "📍 "+p; }
 /* v11.5: menú infantil (solo locales CityWalk con menú oficial verificado) */
 function kidsLink(r){ const u = KIDS_URLS[r.id]; if(!u) return ""; return `<a class="chip link" href="${u}" target="_blank" rel="noopener" aria-label="Menú infantil de ${esc(r.name)} en pestaña nueva">👶 Menú niños</a>`; }
-/* v11.3: destino para ruta (Uber/Lyft o a pie) desde el hotel. Prioriza UBI(id) → dest del item → parque. */
+/* v12.0: rutas externas solo para Uber; dentro de Universal, bus incluido. */
+const HOTEL_DESTINO = "Universal's Endless Summer Resort - Dockside Inn & Suites, 7125 Universal Blvd, Orlando, FL 32819";
+const UNIVERSAL_BUS_PARKS = ["USF","IoA","Epic","Volcano","CityWalk"];
 function gmapsDest(r){ if(r.dest) return r.dest; if(r.place) return r.place; const u = UBI(r); return u ? u.dest : (r.name+", "+(PARQUES[r.park]||"Orlando")+", Orlando, FL"); }
 function gmapsWalk(r){ return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(gmapsDest(r))+"&travelmode=walking"; }
-function gmapsDrive(r){ return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(gmapsDest(r))+"&travelmode=driving"; }
-function walkLink(r){ return `<a class="chip walk" href="${gmapsWalk(r)}" target="_blank" rel="noopener" title="Abrir la ruta a pie en Google Maps">🚶 Ir caminando</a>`; }
-/* v11.3: abre la ruta en coche (Uber/Lyft usa la misma dirección) desde el hotel. */
-function uberLink(r){ return `<a class="chip walk" href="${gmapsDrive(r)}" target="_blank" rel="noopener" title="Copiar en Uber/Lyft: abre la ruta en coche desde el hotel">🚗 Uber/Lyft</a>`; }
-/* v11.3: dirección visible (para buscar en Uber/Lyft o el mapa) por restaurante o show. */
+function gmapsDrive(r){ return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(HOTEL_DESTINO)+"&destination="+encodeURIComponent(gmapsDest(r))+"&travelmode=driving"; }
+function walkLink(r){ return `<a class="chip walk" href="${gmapsWalk(r)}" target="_blank" rel="noopener" title="Abrir ubicación y recorrido peatonal interno en Google Maps">🚶 Ubicación</a>`; }
+function uberLink(r){
+  if(UNIVERSAL_BUS_PARKS.includes(r.park)) return `<span class="chip bus-chip" title="Traslado incluido entre Dockside y los parques de Universal">🚌 Bus Universal</span>`;
+  return `<a class="chip uber-chip" href="${gmapsDrive(r)}" target="_blank" rel="noopener" title="Ruta en coche desde Dockside; usa la dirección visible para pedir Uber">🚗 Ruta Uber</a>`;
+}
+/* Dirección visible para copiar en Uber o abrir en el mapa. */
 function dirLine(r){
   const u = UBI(r) || (r.place ? { dir: r.place } : null);
   return u ? `<span>🏠 ${esc(u.dir)}</span>` : "";
 }
-function resLink(r){ const u = (typeof RES_URLS==="object" && RES_URLS[r.id]); return u ? `<a class="chip res" href="${u}" target="_blank" rel="noopener" title="Reservar en la página oficial (si tienes la app instalada, se abre directo en ella)">📅 Reservar</a>` : ""; }
-function menuLink(r){ const u = (typeof MENU_URLS==="object" && MENU_URLS[r.id]); return u ? `<a class="chip res" href="${u}" target="_blank" rel="noopener" title="Ver el menú oficial de este restaurante en una pestaña nueva">📝 Menú</a>` : ""; }
+function needsNoReservation(r){ return /no requiere|walk[ -]?in|sin reserva|no acepta reservas/i.test(String(r.res||"")); }
+function reservationStatusHTML(r,compact=false){
+  const b = typeof RESERVAS_CONFIRMADAS==="object" && RESERVAS_CONFIRMADAS[r.id];
+  if(b){
+    if(compact) return `<span class="reservation-inline is-confirmed" title="Reserva confirmada: no reservar de nuevo. ${esc(b.confirmations)}">✅ Ya reservado · ${esc(b.date)} · ${esc(b.time)}</span>`;
+    return `<div class="reservation-status is-confirmed" role="status" aria-label="Reserva confirmada; no es necesario reservar de nuevo">
+      <span class="reservation-check" aria-hidden="true">✓</span><div><strong>RESERVA CONFIRMADA · NO RESERVAR DE NUEVO</strong>
+      <span>📅 ${esc(b.date)} · 🕐 ${esc(b.time)} · 👥 ${esc(b.people)}</span>
+      <small>⏰ ${esc(b.arrival)}<br>🔖 ${esc(b.confirmations)}</small></div></div>`;
+  }
+  if(needsNoReservation(r)) return compact ? `<span class="reservation-inline no-res">🥡 Sin reserva</span>` : "";
+  return "";
+}
+function resLink(r){
+  if(typeof RESERVAS_CONFIRMADAS==="object" && RESERVAS_CONFIRMADAS[r.id]) return "";
+  const u = (typeof RES_URLS==="object" && RES_URLS[r.id]);
+  if(needsNoReservation(r)) return u ? `<a class="chip info-link" href="${u}" target="_blank" rel="noopener" title="Sitio oficial; este local es walk-in y no necesita reserva">🔗 Sitio oficial</a>` : "";
+  return u ? `<a class="chip book" href="${u}" target="_blank" rel="noopener" title="Este restaurante no tiene una reserva cargada en la guía">📅 Reserva opcional</a>` : "";
+}
+function menuLink(r){ const u = (typeof MENU_URLS==="object" && MENU_URLS[r.id]); return u ? `<a class="chip info-link" href="${u}" target="_blank" rel="noopener" title="Ver el menú oficial de este restaurante en una pestaña nueva">📝 Menú</a>` : ""; }
+function visualLegendHTML(){
+  return `<div class="visual-legend" aria-label="Significado de los colores"><span class="legend-done">✅ Confirmado / listo</span><span class="legend-info">ℹ️ Información / sin reserva</span><span class="legend-reco">⭐ Recomendado</span><span class="legend-warn">⚠️ Importante</span></div>`;
+}
+function reservationSummaryHTML(){
+  const all = typeof RESERVAS_CONFIRMADAS==="object" ? Object.values(RESERVAS_CONFIRMADAS) : [];
+  const count = all.reduce((n,b)=>n+b.count,0);
+  return `<div class="booking-overview"><span class="booking-overview-icon" aria-hidden="true">✓</span><div><strong>${count} confirmaciones activas · ${all.length} comidas</strong><span>Están identificadas en verde y <b>no muestran botón de reservar</b>. Disney Springs 4-ene y despedida 10-ene siguen sin reserva asignada.</span></div></div>`;
+}
 
 const SNACK_LBL = {cafe:"☕ Café",helado:"🍦 Helado",postre:"🍰 Postre/Dulce",snack:"🍿 Snack salado",bebida:"🥤 Bebida dulce"};
 const HOY_ISO = (()=>{ const n=new Date(); return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"); })();
@@ -537,9 +579,10 @@ function foodFiltersHTML(){
 }
 function foodCard(r){
   const gc = groupCost(r);
-  return `<article class="card ${r.protein>=5?"top-protein":""}">
+  return `<article class="card ${r.protein>=5?"top-protein":""} ${RESERVAS_CONFIRMADAS[r.id]?"has-confirmed-reservation":""}">
     <div class="card-top"><h4>${r.protein>=5?"🏆 ":""}${esc(r.name)}</h4>${planBtn(r.id)}</div>
-    <div class="chips"><span class="chip park">${esc(zoneChip(r))}</span><span class="chip">${SERVICE_ICON[r.service]||"🍴"} ${esc(r.service)}</span>${r.sub?`<span class="chip sub">${SNACK_LBL[r.sub]||esc(r.sub)}</span>`:""}<span class="chip protein">${proteinStars(r.protein)}</span><span class="chip">${esc(r.zone)}</span>${r.priceVerified===true?`<span class="chip">✓ Menú 27-dic</span>`:`<span class="chip">≈ Precio estimado</span>`}${r.hype?`<span class="chip hype">⭐ Viral</span>`:""}</div>
+    ${reservationStatusHTML(r)}
+    <div class="chips"><span class="chip park">${esc(zoneChip(r))}</span><span class="chip">${SERVICE_ICON[r.service]||"🍴"} ${esc(r.service)}</span>${r.sub?`<span class="chip sub">${SNACK_LBL[r.sub]||esc(r.sub)}</span>`:""}<span class="chip protein">${proteinStars(r.protein)}</span><span class="chip">${esc(r.zone)}</span>${r.priceVerified===true?`<span class="chip">✓ Menú 27-dic</span>`:`<span class="chip">≈ Precio estimado</span>`}${r.hype?`<span class="chip hype">⭐ Viral</span>`:""}${!RESERVAS_CONFIRMADAS[r.id]?reservationStatusHTML(r,true):""}</div>
     <div class="chips link-chips">${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}${kidsLink(r)}</div>
     ${r.famoso?`<p class="pnote famoso">⭐ <strong>El más famoso:</strong> ${esc(r.famoso)}</p>`:""}
     ${r.kids?`<p class="pnote kids">👶 <strong>Para niños:</strong> ${esc(r.kids)}</p>`:""}
@@ -548,7 +591,7 @@ function foodCard(r){
       ${dirLine(r)}
       <span>🍽️ ${esc(r.dishes)}</span>
       <span>💺 ${esc(r.seating)}</span>
-      <span>📅 ${esc(r.res)}</span>
+      <span>📅 ${RESERVAS_CONFIRMADAS[r.id]?"Ya gestionada · no requiere otra reserva":esc(r.res)}</span>
     </div>
     <div class="cost"><strong>👥 Grupo: ~${money(gc)}</strong> · ${esc(r.note)} <span class="pp">(${perPerson(r)})</span></div>
     ${r.tips?`<p class="tip">💡 ${esc(r.tips)}</p>`:""}
@@ -569,7 +612,7 @@ function foodListHTML(list, byCat){
   return groups.map(g=>{
     const label = ZONA_LBL[g.k] || ("📍 "+g.k);
     return `<h3 class="sect">${esc(label)} <span class="muted small">(${g.items.length})</span></h3>`
-      + `<ul class="tight zone-list">${g.items.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(zoneChip(r))} · 🥩 ${r.protein}/5 · ${money(groupCost(r))} grupo${r.famoso?` · ⭐ ${esc(r.famoso)}`:""}${r.kids?` · 👶 niños`:""}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}${kidsLink(r)}</li>`).join("")}</ul>`;
+      + `<ul class="tight zone-list">${g.items.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> ${reservationStatusHTML(r,true)} <span class="mut">${esc(zoneChip(r))} · 🥩 ${r.protein}/5 · ${money(groupCost(r))} grupo${r.famoso?` · ⭐ ${esc(r.famoso)}`:""}${r.kids?` · 👶 niños`:""}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}${kidsLink(r)}</li>`).join("")}</ul>`;
   }).join("");
 }
 function renderComida(){
@@ -585,9 +628,10 @@ function renderComida(){
   else list.sort((x,y)=>y.protein-x.protein || groupCost(x)-groupCost(y));
   const body = foodF.show==="group" ? foodListHTML(list,false) : (foodF.show==="cats" ? foodListHTML(list,true) : `<div class="cards">${list.map(foodCard).join("")}</div>`);
   $("#tab-comida").innerHTML = `<div class="intro-card"><h2>🍗 Comida & análisis proteína/$</h2>
-    <p>${COMIDA.length} restaurantes del plan y alternativas vigentes. <strong>Categorías por zona:</strong> Islands of Adventure (IoA), Universal Studios Florida (USF) y CityWalk — cada una con su propia categoría en 📍 Categoría. ✓ Menú 27-dic = precio oficial consultado; ≈ = referencia estimada sin precio publicado. Costos para tu grupo de ${groupSize()}, antes de impuestos/propina salvo indicación. En CityWalk: el plato más especial de cada local y los menús infantiles oficiales (👶).</p></div>`
+    <p>${COMIDA.length} restaurantes del plan y alternativas vigentes. <strong>Categorías por zona:</strong> Islands of Adventure (IoA), Universal Studios Florida (USF) y CityWalk — cada una con su propia categoría en 📍 Categoría. ✓ Menú 27-dic = precio oficial consultado; ≈ = referencia estimada sin precio publicado. Costos para tu grupo de ${groupSize()}, antes de impuestos/propina salvo indicación.</p>
+    ${reservationSummaryHTML()}${visualLegendHTML()}</div>`
     + foodFiltersHTML()
-    + `<p class="count">${list.length} resultados · 🥡 rápido · 🍽️ mesa · 🥘 buffet · 👨‍👩‍👧 familiar · ☕ café/snack — 📍 categoría por zona · ⭐ el más famoso · 👶 con menú infantil · 🚶 a pie · 🚗 Uber/Lyft desde el hotel · 📅 reserva oficial · 🏠 dirección</p>`
+    + `<p class="count">${list.length} resultados · ✅ ya reservado · 🥡 sin reserva · 🚗 ruta para Uber · 🚌 bus incluido Universal · 📝 menú oficial · 🏠 dirección</p>`
     + body;
   $("#tab-comida").querySelectorAll("[data-f]").forEach(el=>{
     const ev = el.type==="search" ? "input" : "change";
@@ -663,6 +707,17 @@ function renderSnacks(){
 
 /* ---------- TAB: SHOWS ---------- */
 const showF = {park:"", type:"", seat:""};
+function cityEventCard(e){
+  const routeItem={name:e.name,park:"Otros",place:e.address};
+  return `<article class="card event-card ${e.recommended?"event-recommended":""}">
+    <div class="event-date"><span aria-hidden="true">${esc(e.icon)}</span><div><strong>${esc(e.dateLabel)}</strong><span>🕐 ${esc(e.time)}</span></div></div>
+    <h4>${esc(e.name)}</h4>
+    <div class="chips"><span class="chip ${e.recommended?"confirmed-chip":"optional-chip"}">${e.recommended?"⭐ ":"🔀 "}${esc(e.fit)}</span><span class="chip park">${esc(e.type)}</span></div>
+    <div class="facts"><span>📍 ${esc(e.place)}</span><span>🏠 ${esc(e.address)}</span><span>💵 ${esc(e.price)}</span><span>👨‍👩‍👧 ${esc(e.family)}</span></div>
+    <p class="tip">${e.recommended?"✅":"💡"} ${esc(e.note)}</p>
+    <div class="chips link-chips"><a class="chip info-link" href="${esc(e.url)}" target="_blank" rel="noopener">🔗 Fuente y entradas oficiales</a><a class="chip uber-chip" href="${gmapsDrive(routeItem)}" target="_blank" rel="noopener">🚗 Ruta Uber desde Dockside</a></div>
+    <p class="muted small">Fuente oficial consultada 28-dic-2026.</p></article>`;
+}
 function renderShows(){
   const parks = [...new Set(SHOWS.map(s=>s.park))];
   const types = [...new Set(SHOWS.map(s=>s.type))];
@@ -678,7 +733,10 @@ function renderShows(){
     <div class="facts">${dirLine(s)}<span>🕐 ${esc(s.times)}</span>${s.dur?`<span>⏱️ ${s.dur} min</span>`:""}<span>⏰ Llegar: ${esc(s.arrive)}</span><span>🪑 ${esc(s.seat)}</span></div>
     <p class="tip">💡 ${esc(s.note)}</p></article>`).join("");
   $("#tab-shows").innerHTML = `<div class="intro-card"><h2>🎭 Shows, teatro y música en vivo</h2>
-    <p>Horarios TÍPICOS (confirmar el mismo día en la app). Los de teatro = descanso sentado gratis: oro puro en días de 14 horas. Conciertos gratis incluidos en EPCOT, Springs y CityWalk.</p></div>
+    <p><strong>Fecha y hora publicada</strong> = dato oficial · <strong>~</strong> = horario típico o estimado. Las funciones variables no reciben una hora inventada. Los teatros con asiento son pausas de descanso fáciles de identificar con 💺.</p>
+    ${visualLegendHTML()}</div>
+    <h3 class="sect">🌟 Eventos de Orlando verificados para este viaje</h3><div class="cards">${EVENTOS_ORLANDO.map(cityEventCard).join("")}</div>
+    <h3 class="sect">🎢 Shows dentro de los parques y zonas del plan</h3>
     <div class="filter-bar${fOpen.shows?" open":""}" id="fb-shows">
       <div class="f-tools">
         <button class="btn btn-ghost btn-xs" data-ftoggle aria-expanded="${fOpen.shows}">⚙️ Filtros</button>
@@ -705,7 +763,7 @@ function renderNYE(){
     <div class="day-grid"><div class="intro-card"><h4>🎫 Qué presentar · no es tu cédula</h4><ul class="tight">${fp.acceso.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="intro-card"><h4>⏬ Después de las fotos</h4><ul class="tight">${fp.despues.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>` : "";
   const cenas = NYE.cenas.map(c=>`<article class="card"><h4>${esc(c.name)}</h4>
     <p>${esc(c.v)}</p>
-    <div class="chips link-chips">${c.place?`<a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=walking" target="_blank" rel="noopener" title="Abrir la ruta a pie en Google Maps">🚶 Ir caminando</a><a class="chip walk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.place)}&travelmode=driving" target="_blank" rel="noopener" title="Copiar en Uber/Lyft: abre la ruta en coche desde el hotel">🚗 Uber/Lyft</a>`:""}${c.book?`<a class="chip res" href="${esc(c.book)}" target="_blank" rel="noopener" title="Abrir la página oficial del restaurante">📄 Restaurante oficial</a>`:""}</div>
+    <div class="chips link-chips">${c.place?`${walkLink(c)}${uberLink(c)}`:""}${c.book?`<a class="chip info-link" href="${esc(c.book)}" target="_blank" rel="noopener" title="Abrir la página oficial del restaurante">📄 Restaurante oficial</a>`:""}</div>
     ${c.place?`<div class="facts"><span>🏠 ${esc(c.place)}</span></div>`:""}
     <div class="facts"><span>💵 ${esc(c.pp)} pp</span><span>👥 ${esc(c.grupo)}</span><span>📅 ${esc(c.res)}</span></div>
     <p class="tip">💡 ${esc(c.note)}</p></article>`).join("");
@@ -718,7 +776,7 @@ function renderNYE(){
   let curIdx = -1;
   if(nowM!=null) NYE.timeline.forEach((t,i)=>{ if(t2m(t[0])<=nowM) curIdx=i; });
   const din = nowM!=null && nowM < t2m("18:10");
-  const lockBanner = `<div class="nye-lock">🔒 <strong>Reserva protegida: 18:10 en La Crêperie</strong> (Ivan #356305081685 · Lina 18:20 #356305087171) — alarma del grupo <strong>17:40</strong> · host stand 17:55${din?` · ⏱ <strong>${Math.floor((t2m("18:10")-nowM)/60)} h ${String((t2m("18:10")-nowM)%60).padStart(2,"0")} min</strong> para tu cena`:``}</div>`;
+  const lockBanner = `<div class="nye-lock is-confirmed">✅ <strong>2 RESERVAS CONFIRMADAS · NO RESERVAR DE NUEVO</strong><br>La Crêperie 18:10/18:20 · dos mesas de 4 (Ivan #356305081685 · Lina #356305087171) · host stand <strong>17:55</strong>${din?` · ⏱ <strong>${Math.floor((t2m("18:10")-nowM)/60)} h ${String((t2m("18:10")-nowM)%60).padStart(2,"0")} min</strong> para tu cena`:""}</div>`;
   const tl = NYE.timeline.map((t,i)=>{
     const d = det[t[0]]; const tag = i===curIdx ? ` <span class="now-tag">AHORA</span>` : "";
     if(!d) return `<tr class="${i===curIdx?"tl-now":""}"><td class="tl-time">${esc(t[0])}${tag}</td><td>${esc(t[1])}</td></tr>`;
@@ -734,7 +792,7 @@ function renderNYE(){
     <h3 class="sect">🎯 Plan NYE · actualizado 28-dic-2026</h3><div class="intro-card"><ul class="tight">${NYE.plan.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
     ${photoBlock}
     <h3 class="sect">🍽️ Única cena activa · La Crêperie de Paris</h3><div class="cards">${cenas}</div>
-    <h3 class="sect">🪩 Fiestas y música · 19:00–1:00</h3><div class="intro-card"><p>Programación publicada para el 31-dic; confirmar cambios en My Disney Experience.</p></div><div class="cards">${fiestas}</div>
+    <h3 class="sect">🪩 Fiestas y música · 19:00–1:00</h3><div class="intro-card"><p>Programación publicada para el 31-dic y archivada en esta guía offline; no se presentan cambios en vivo como si estuvieran confirmados.</p></div><div class="cards">${fiestas}</div>
     <h3 class="sect">🕐 Cronograma del día · interactivo (toca cada fila para las recomendaciones)</h3>${lockBanner}<table class="timeline full nye-tl">${tl}</table>
     <div class="day-grid">
       <div class="intro-card"><h4>🔥 Dónde calentarse (EPCOT)</h4><ul class="tight">${NYE.calor.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>
@@ -760,12 +818,12 @@ function renderCompras(){
     <div class="chips link-chips"><a class="chip walk" href="${dirLink(s)}" target="_blank" rel="noopener" title="Abrir la ruta desde el hotel en Google Maps">🚗 Cómo llegar</a>${s.url?`<a class="chip res" href="${esc(s.url)}" target="_blank" rel="noopener" title="Abrir la página oficial de la cadena">🔗 Oficial</a>`:""}</div>
   </article>`).join("");
   $("#tab-compras").innerHTML = `<div class="intro-card"><h2>🛍️ Compras, outlets y hard discounts</h2>
-    <p>El <strong>martes 5 ene</strong> sigue siendo el día elegido para Vineland + International. Las rebajas y el stock varían por tienda: consultar ofertas actuales y revalidar la lluvia antes de salir.</p></div>
+    <p>El <strong>martes 5 ene</strong> sigue siendo el día elegido para Vineland + International. Las rebajas y el stock son variables; no se muestran como garantizados. Pronóstico 28-dic: 7,8 mm y 21% de probabilidad; los destinos de compras son bajo techo.</p></div>
     <h3 class="sect">📅 Calendario de descuentos duros</h3>
     <table class="mini-table full"><tr><th>Fecha</th><th>Nivel</th><th>Nota</th></tr>${cal}</table>
     <h3 class="sect">🏬 Los 4 destinos</h3><div class="cards">${outlets}</div>
     <h3 class="sect">🛒 Tiendas y servicios más cercanos al hotel</h3>
-    <div class="intro-card"><p>Ordenadas por cercanía a <strong>Dockside (7125 Universal Blvd)</strong>. Las distancias son ≈ en coche desde el hotel; los horarios de festivos pueden cambiar: revalidar en el enlace oficial antes de salir. <strong>Apple Florida Mall está confirmado ABIERTO el 1-ene 10:00–18:00</strong> (Apple Millenia abre 10:00–19:00).</p></div>
+    <div class="intro-card"><p>Ordenadas por cercanía a <strong>Dockside (7125 Universal Blvd)</strong>. Las distancias son ≈ en coche desde el hotel. Los horarios regulares y festivos se muestran solo cuando hay fuente; lo demás figura como no publicado. <strong>Apple Florida Mall está confirmado ABIERTO el 1-ene 10:00–18:00</strong> (Apple Millenia abre 10:00–19:00). Traslados externos en 2 Uber.</p></div>
     <div class="cards">${cercanas}</div>
     <div class="intro-card"><h4>🎯 Estrategia recomendada (5 ene)</h4><ul class="tight">
       <li>9:30 llegada a Vineland → Disney Character Warehouse PRIMERO (se agota lo mejor).</li>
@@ -773,7 +831,7 @@ function renderCompras(){
       <li>13:00 almuerzo proteico barato (Bolay/Chipotle) → 15:00 International Premium Outlets.</li>
       <li>19:00 cena Cafe Mineiro: rodizio ilimitado, premio del día.</li>
       <li>Comparar precio final con historial/otras tiendas; un letrero de “clearance” no prueba que sea una buena oferta.</li>
-      <li>Sin auto: 2 Uber/Lyft al primer outlet (~$12-18 por vehículo) y de ahí a I-Drive (~$10); I-Drive queda a ~2 mi del hotel, ideal para una segunda vuelta rápida.</li>
+      <li>Sin auto: 2 Uber al primer outlet y de ahí a I-Drive; I-Drive queda cerca del hotel para una segunda vuelta. NBA en Kia Center es una sustitución opcional de la noche, no una parada adicional.</li>
     </ul></div>`;
 }
 
@@ -823,7 +881,7 @@ function renderPrep(){
   const mapas = MAPAS.map(m=>`<article class="card"><h4>🗺️ ${esc(m.name)}</h4><p class="muted">${esc(m.note)}</p>
     <p><a href="${esc(m.url)}" target="_blank" rel="noopener">Abrir mapas oficiales ↗</a></p></article>`).join("");
   $("#tab-prep").innerHTML = `<div class="intro-card"><h2>📋 Preparación del viaje</h2>
-    <p>Todo lo que hay que reservar, comprar, verificar y empacar — con fechas exactas. Progreso: <strong>${done}/${total}</strong> tareas completadas. Los checkboxes se guardan en este navegador.</p></div>
+    <p>Las reservas distinguen <strong>✅ hecho</strong> de <strong>⚠️ pendiente familiar</strong>. El resto son documentos y equipaje; las comprobaciones editoriales ya realizadas no aparecen como tareas. Progreso: <strong>${done}/${total}</strong>. Los checkboxes se guardan en este navegador.</p></div>
     <h3 class="sect">⏳ Vencimientos en orden cronológico</h3><table class="timeline full">${venc}</table>
     ${secs}
     <h3 class="sect">🗺️ Mapas oficiales (descargar el PDF y guardarlo offline en el teléfono)</h3><div class="cards">${mapas}</div>
@@ -982,6 +1040,26 @@ function chosenOption(d){
   return d.options[i] || d.options[0];
 }
 function dayParks(d){ const o = chosenOption(d); return (o && o.parks) || d.parks || []; }
+/* v12.0 · La hora seleccionada se convierte en una etapa clara, sin presentar esperas como datos en vivo. */
+function strategyMomentHTML(d,h){
+  if(!d.estrategias) return "";
+  const stg=d.estrategias[strat]||d.estrategias.garantiza;
+  if(!stg||!stg.pasos||!stg.pasos.length) return "";
+  const startOf=w=>{const m=/^(\d{1,2}):(\d{2})/.exec(w.h||"");return m?(+m[1])*60+(+m[2]):0;};
+  const endOf=w=>{const m=/-\s*(\d{1,2}):(\d{2})/.exec(w.h||"");return m?(+m[1])*60+(+m[2]):1440;};
+  const steps=stg.pasos.slice().sort((a,b)=>startOf(a)-startOf(b));
+  const mins=h*60;
+  let idx=steps.findIndex(w=>mins>=startOf(w)&&mins<endOf(w));
+  let state="🧭 AHORA · ETAPA";
+  if(idx<0){
+    idx=steps.findIndex(w=>startOf(w)>mins);
+    state="⏭️ SIGUIENTE · ETAPA";
+    if(idx<0){idx=steps.length-1;state="🌙 ÚLTIMA ETAPA DEL PLAN";}
+  }
+  const w=steps[idx];
+  return `<section class="now-next" aria-live="polite"><div class="now-next-head"><span class="now-next-icon" aria-hidden="true">${state.startsWith("🌙")?"🌙":"🧭"}</span><div><span class="now-next-kicker">${state} ${idx+1} DE ${steps.length}</span><h3>⏱️ ${esc(w.h)}</h3></div><span class="win-occ ${w.occ>=80?"occ-hi":w.occ>=65?"occ-mid":"occ-lo"}">📊 ${w.occ}% estimado</span></div>
+    <ol class="now-next-actions">${w.items.map(it=>`<li><span aria-hidden="true">${actionIcon(it)}</span><span>${esc(it)}</span></li>`).join("")}</ol></section>`;
+}
 function renderNowBody(){
   const el = $("#now-body"); if(!el) return;
   const d = DIAS.find(x=>x.date===nowDay) || DIAS[0];
@@ -993,7 +1071,7 @@ function renderNowBody(){
     ${hoursRows?`<table class="mini-table">${hoursRows}</table>`:`<p class="muted small">Día sin parque${parks.length?": "+esc(parks.map(p=>PARQUES[p]||p).join(" · ")):" — logística / día libre"}</p>`}
     ${d.transport?`<p class="muted small">🚌 ${esc(d.transport)}</p>`:""}</div>`;
   const planCard = `<div class="now-card"><h4>🧾 Plan elegido · ${esc(opt.title)}</h4>
-    <ol class="now-steps">${(opt.steps||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+    <ol class="now-steps">${(opt.steps||[]).map(s=>`<li><span class="step-type-icon" aria-hidden="true">${actionIcon(s)}</span> ${esc(s)}</li>`).join("")}</ol>
     <a href="#" data-tabgo="itinerario">✏️ Comparar los planes del día</a></div>`;
   const closed = a => /CERRAD/i.test(a.note||"") || a.best==="—";
   const board = parks.length ? ACTIVIDADES.filter(a=>parks.indexOf(a.park)>=0 && availableOn(a,d.date) && !closed(a)).map(a=>({a,w:waitEst(a,d,h)})).sort((x,y)=>x.w.mid-y.w.mid) : [];
@@ -1002,7 +1080,7 @@ function renderNowBody(){
       <div class="now-row-t"><strong>${esc(o.a.name)}</strong> <span class="chip park">${esc(PARQUES[o.a.park]||o.a.park)}</span></div>
       <span class="now-wait ${o.w.mid>=50?"w-hi":o.w.mid>=30?"w-md":"w-lo"}">⏱️ ${o.w.lo}-${o.w.hi} min</span>${eligChip(o.a)}${planBtn(o.a.id)}</div>`).join("");
   const ridesBox = parks.length ? `<div class="now-card now-wide"><h4>🎢 Ahora mismo · esperas estimadas a las ${String(h).padStart(2,"0")}:00</h4>
-    <p class="muted small">Ordenado de MENOR a MAYOR fila: sube lo barato ahora y deja los headliners para su franja baja. Modelo offline (emoción × afluencia del día × hora) — la espera <strong>real</strong> está en las apps oficiales cuando haya señal.</p>
+    <p class="muted small">Ordenado de MENOR a MAYOR fila estimada: sube lo barato ahora y deja los headliners para su franja baja. Modelo offline (emoción × afluencia del día × hora); <strong>no son esperas en vivo</strong> y no se presentan como tales.</p>
     ${rows || `<p class="muted">Sin atracciones registradas para los parques de hoy.</p>`}
     ${board.length>top.length?`<a href="#" data-tabgo="actividades">Ver las ${board.length} atracciones del día con filtros →</a>`:""}</div>` : "";
   const showList = SHOWS.filter(s=>parks.indexOf(s.park)>=0 && availableOn(s,d.date));
@@ -1018,12 +1096,12 @@ function renderNowBody(){
     return `<li>🕐 <strong>${hh}:${String(mm).padStart(2,"0")}</strong> · ${esc(o.s.name)} <span class="mut">en ~${en} min · llegar ${esc(o.s.arrive)} · ${esc(o.s.seat)}</span>${walkLink(o.s)}</li>`;
   }).join("");
   const showsBox = showList.length ? `<div class="now-card"><h4>🎭 Próximos shows</h4>
-    ${showRows?`<ul class="tight">${showRows}</ul>`:`<p class="muted small">Ninguna función con hora conocida después de las ${String(h).padStart(2,"0")}:00 — confirma el horario del día en la app del parque.</p>`}
+    ${showRows?`<ul class="tight">${showRows}</ul>`:`<p class="muted small">No hay más funciones con hora publicada en esta guía después de las ${String(h).padStart(2,"0")}:00. Las funciones variables aparecen abajo como continuas.</p>`}
     ${rolling.length?`<p class="muted small">🔁 Continuo/día completo: ${esc(rolling.slice(0,5).map(s=>s.name).join(" · "))}${rolling.length>5?"…":""}</p>`:""}</div>` : "";
   const ids = (typeof COMIDA_DIA==="object" && COMIDA_DIA[d.date]) || [];
   const food = ids.map(id=>COMIDA.find(r=>r.id===id)).filter(Boolean).slice(0,5);
   const adv = mealAdvice(h);
-  const foodRows = food.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> <span class="mut">${esc(parkChip(r))} · 👥 ${money(groupCost(r))} grupo · 🥩 ${r.protein}/5${r.famoso?` · ⭐ ${esc(r.famoso)}`:""}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}</li>`).join("");
+  const foodRows = food.map(r=>`<li>${SERVICE_ICON[r.service]||"🍴"} <strong>${esc(r.name)}</strong> ${reservationStatusHTML(r,true)} <span class="mut">${esc(parkChip(r))} · 👥 ${money(groupCost(r))} grupo · 🥩 ${r.protein}/5${r.famoso?` · ⭐ ${esc(r.famoso)}`:""}</span> ${walkLink(r)}${uberLink(r)}${resLink(r)}${menuLink(r)}</li>`).join("");
   const foodBox = `<div class="now-card"><h4>🍽️ Comida · cuándo llegar</h4>
     <p class="now-meal"><strong>Almuerzo:</strong> ${esc(adv.lunch)}<br><strong>Cena:</strong> ${esc(adv.dinner)}</p>
     ${foodRows?`<ul class="tight">${foodRows}</ul>`:`<p class="muted small">Sin recomendación de comida para hoy — mira la pestaña 🍗 Comida.</p>`}</div>`;
@@ -1035,8 +1113,10 @@ function renderNowBody(){
     ${((d.warnings||[]).slice(0,4).map(w=>`<p class="tip">⚠️ ${esc(w)}</p>`).join("")) || `<p class="muted small">Sin alertas especiales.</p>`}
     ${(d.events||[]).slice(0,3).map(e=>`<p class="muted small">📌 ${esc(e)}</p>`).join("")}
     <h5>📋 Preparación</h5><ul class="tight">${venc || `<li class="mut">Sin vencimientos próximos</li>`}<li><a href="#" data-tabgo="prep">Ver checklist completo 📋</a></li></ul></div>`;
-  el.innerHTML = `<div class="now-grid">${dayCard}${planCard}</div>${ridesBox}<div class="now-grid">${showsBox}${foodBox}${alertsBox}</div>
-    <p class="now-foot">🧭 Esperas y horarios = estimaciones históricas (datos oct-2026). En el parque, confirma tiempos en vivo en <a href="https://disneyworld.disney.go.com/" target="_blank" rel="noopener">My Disney Experience ↗</a> o <a href="https://www.universalorlando.com/" target="_blank" rel="noopener">Universal Orlando ↗</a> — esta pantalla funciona aunque no haya señal.</p>`;
+  const cityToday=EVENTOS_ORLANDO.filter(e=>e.date===d.date);
+  const cityBox=cityToday.length?`<section class="now-city-events"><h3 class="sect">🌟 Evento de Orlando para hoy</h3><div class="cards">${cityToday.map(cityEventCard).join("")}</div></section>`:"";
+  el.innerHTML = `<div class="now-grid">${dayCard}${planCard}</div>${strategyMomentHTML(d,h)}${cityBox}${ridesBox}<div class="now-grid">${showsBox}${foodBox}${alertsBox}</div>
+    <p class="now-foot">🧭 Esperas y ocupación = estimaciones históricas offline; no son datos en vivo. Los horarios marcados como oficiales tienen fecha de consulta. Fuentes: <a href="https://disneyworld.disney.go.com/" target="_blank" rel="noopener">Disney ↗</a> y <a href="https://www.universalorlando.com/" target="_blank" rel="noopener">Universal ↗</a>.</p>`;
 }
 /* ---------- arranque ---------- */
 function renderAhora(){
@@ -1045,7 +1125,7 @@ function renderAhora(){
   const chips = DIAS.map(d=>`<button class="now-daychip ${d.date===nowDay?"on":""} now-c${d.crowd>=9?"hi":d.crowd>=7?"md":"lo"}" data-nowday="${d.date}">${esc(d.label)}<i>${d.crowd}/10</i></button>`).join("");
   const inTrip = HOY_ISO>=VIAJE.inicio && HOY_ISO<=VIAJE.fin;
   $("#tab-ahora").innerHTML = `<div class="intro-card"><h2>📍 Ahora — el día, hora por hora</h2>
-    <p>Tu tablero estilo app de parque: <strong>esperas estimadas, próximos shows, cuándo llegar a comer y alertas</strong> — 100% offline${inTrip?"":" · en modo previsualización (el viaje aún no empieza)"}. Elige día y hora para planear, o úsalo así en el parque.</p></div>
+    <p>Tu tablero familiar: <strong>siguiente etapa, esperas estimadas, próximos shows, reservas y cuándo comer</strong> — 100% offline${inTrip?"":" · en modo previsualización (el viaje aún no empieza)"}. Elige día y hora; los símbolos y colores tienen siempre el mismo significado.</p>${visualLegendHTML()}</div>
     <div class="now-controls"><div class="now-days">${chips}</div>
       <div class="now-hour"><label for="now-hour">🕐 Hora: <output id="now-hour-out">${String(nowHour).padStart(2,"0")}:00</output></label>
         <input type="range" id="now-hour" min="7" max="23" step="1" value="${nowHour}" aria-label="Hora del día"></div></div>

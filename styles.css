@@ -477,3 +477,79 @@ tr.nye-det h6{margin:6px 0 4px}
 .perfil-card ul{margin-top:6px}
 @media(max-width:700px){.nye-lock{font-size:.8rem;padding:9px 11px}.nye-actions{gap:6px}}
 
+/* ====== v12.0: guía familiar clara · estados, contraste e iconos ====== */
+:root{--muted:#bdc7e3;--border:#3d486b;--green:#8aecb0;--red:#ff9d9d;--accent:#ffc15c;--accent2:#8ebcff}
+body{font-size:16px}
+.card p,.intro-card p,.option p{font-size:.92rem;color:#c3cbe2}
+.muted,.small,.pp,.now-foot,.fest-base{color:#b7c2dd}
+.tab{min-height:42px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.visual-legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.visual-legend span{display:inline-flex;align-items:center;min-height:32px;padding:5px 10px;border-radius:8px;font-size:.78rem;font-weight:800;border:1px solid}
+.legend-done{color:#c9ffdc;background:#173d29;border-color:#4b9b68!important}
+.legend-info{color:#d5e9ff;background:#19334b;border-color:#5487b3!important}
+.legend-reco{color:#ffe5ae;background:#413018;border-color:#a17b3d!important}
+.legend-warn{color:#ffd2d2;background:#452128;border-color:#9a535d!important}
+.booking-overview{display:flex;align-items:center;gap:12px;background:#153b28;border:2px solid #5cc681;border-radius:13px;padding:12px 14px;margin:13px 0 9px;color:#e3ffeb}
+.booking-overview-icon{display:grid;place-items:center;flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#8aecb0;color:#10291a;font-size:1.5rem;font-weight:950}
+.booking-overview strong{display:block;font-size:1.02rem;color:#fff}
+.booking-overview span{display:block;font-size:.87rem;line-height:1.5;margin-top:2px}
+.reservation-status{display:flex;align-items:flex-start;gap:11px;margin:10px 0 12px;padding:12px 13px;border-radius:12px;border:2px solid}
+.reservation-status.is-confirmed{background:#153e29;border-color:#68d692;color:#e5ffed;box-shadow:inset 4px 0 #a0f4bc}
+.reservation-check{display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#91efb3;color:#10291a;font-size:1.45rem;font-weight:950;line-height:1}
+.reservation-status strong{display:block;color:#fff;font-size:.88rem;letter-spacing:.025em;line-height:1.4}
+.reservation-status div>span{display:block;color:#e2ffea;font-size:.87rem;font-weight:650;margin-top:5px}
+.reservation-status small{display:block;color:#d3f8df;font-size:.82rem;line-height:1.55;margin-top:5px}
+.has-confirmed-reservation{border-color:#58bb7b!important;box-shadow:inset 0 3px #75d998}
+.reservation-inline{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:3px 8px;margin:3px 4px 3px 0;border:1px solid;border-radius:7px;font-size:.75rem;font-weight:850;line-height:1.45;vertical-align:middle}
+.reservation-inline.is-confirmed{color:#caffdc;background:#173e29;border-color:#62bd80}
+.reservation-inline.no-res{color:#d4eaff;background:#19364e;border-color:#5386ae}
+.chip.book{background:#493417;color:#ffe3a5;border:1px solid #b1863f;font-weight:800}
+.chip.book:hover{background:#61451e}
+.chip.uber-chip{background:#2d3349;color:#f4f6ff;border:1px solid #8e9abb;font-weight:800}
+.chip.uber-chip:hover{background:#3b4462}
+.chip.bus-chip{background:#173c50;color:#d2efff;border:1px solid #5693b5;font-weight:800}
+.chip.info-link{background:#1d3850;color:#d4eaff;border:1px solid #547fa2}
+.chip.confirmed-chip{background:#173e29;color:#caffdc;border-color:#62bd80;font-weight:800}
+.chip.optional-chip{background:#493417;color:#ffe3a5;border-color:#b1863f;font-weight:800}
+.option ol.option-steps li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:8px;align-items:start;font-size:.91rem}
+.step-type-icon{font-size:1.08rem;line-height:1.45;text-align:center}
+.strat-actions li{grid-template-columns:25px minmax(0,1fr);font-size:.91rem}
+.strat-action-arrow{font-size:1rem;line-height:1.5;text-align:center}
+.now-next{background:linear-gradient(135deg,#183952,#242646);border:2px solid #78b5ef;border-left:6px solid #9bd0ff;border-radius:16px;padding:15px 17px;margin:0 0 14px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.now-next-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.now-next-head>div{flex:1 1 220px}
+.now-next-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#9bd0ff;color:#10263a;font-size:1.35rem}
+.now-next-kicker{display:block;color:#d8edff;font-size:.76rem;font-weight:900;letter-spacing:.06em}
+.now-next h3{margin:3px 0 0;color:#fff;font-size:1.25rem}
+.now-next-actions{list-style:none;display:grid;gap:7px;margin:13px 0 0;padding:0}
+.now-next-actions li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;background:rgba(6,15,28,.48);border:1px solid #4c6d8d;border-radius:10px;padding:9px 11px;color:#f3f7ff;font-size:.93rem;line-height:1.5}
+.now-next-actions li>span:first-child{text-align:center;font-size:1.08rem}
+.event-card{border-top:4px solid #b58a46}
+.event-card.event-recommended{border-color:#5dc383;box-shadow:inset 0 3px #75d998}
+.event-date{display:flex;align-items:center;gap:10px;background:#202a43;border:1px solid #536586;border-radius:11px;padding:9px 11px;margin-bottom:10px}
+.event-date>span{font-size:1.65rem}
+.event-date strong,.event-date div>span{display:block}
+.event-date strong{color:#fff;font-size:.95rem}
+.event-date div>span{color:#d8e4f9;font-size:.85rem;margin-top:2px}
+.now-city-events{margin:0 0 14px}
+.nye-lock.is-confirmed{background:#173d29;border:2px solid #62bd80;color:#dcffe7;font-size:.94rem}
+@media(max-width:560px){
+  .visual-legend span{font-size:.76rem;min-height:35px}
+  .booking-overview{align-items:flex-start;padding:11px;gap:9px}
+  .booking-overview strong{font-size:.94rem}.booking-overview span{font-size:.83rem}
+  .reservation-status{padding:11px 10px;gap:9px}.reservation-status strong{font-size:.84rem}.reservation-status div>span{font-size:.84rem}.reservation-status small{font-size:.8rem}
+  .reservation-inline{font-size:.76rem;padding:4px 7px}
+  .option ol.option-steps li,.strat-actions li,.now-next-actions li{font-size:.89rem}
+  .now-next{padding:13px 11px}.now-next-head{gap:9px}.now-next h3{font-size:1.1rem}.now-next-kicker{font-size:.69rem}
+  .event-card .facts span{flex:1 1 100%}
+}
+@media print{
+  .visual-legend span,.reservation-inline,.reservation-status,.booking-overview,.now-next,.event-date{color:#111!important;background:#fff!important;border-color:#333!important;box-shadow:none!important}
+  .reservation-status strong,.reservation-status div>span,.reservation-status small,.booking-overview strong,.booking-overview span,.now-next h3,.now-next-kicker,.now-next-actions li,.event-date strong,.event-date div>span{color:#111!important}
+  .reservation-check,.booking-overview-icon,.now-next-icon{background:#fff!important;color:#000!important;border:2px solid #111}
+  .now-next-actions li{background:#fff!important;color:#111!important;border-color:#777!important}
+  .chip.book,.chip.uber-chip{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.fab-top,.day-chev{transition:none!important}}
+

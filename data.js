@@ -1,10 +1,11 @@
-/* ORLANDO 2027 · Datos normalizados v11.9 · actualización 28-dic-2026
+/* ORLANDO 2027 · Datos normalizados v12.0 · actualización 28-dic-2026
+   + Reservas confirmadas sin CTA duplicado, guía visual familiar y transporte solo Uber/bus Universal.
    + Orden por sectores y anclas festivas: EPCOT NYE, Epic 1/3-ene y USF/IoA 2-ene.
    + Grinchmas adelantado a 10:15; EPA Epic corregido con pruebas TouringPlans oct-2026.
    + Memory Maker confirmado en la cuenta de Ivan + ruta PhotoPass EPCOT para NYE.
    + Mr. & Mrs. Crab (Kirkman) en COMIDA/AHORRO/COMIDA_DIA.
    + COMPRAS_CERCANAS: 7 tiendas/servicios más cercanos al hotel (con distancias ≈ y Apple 1-ene).
-   + UBICACIONES: dirección por restaurante/snack para buscar en Uber/Lyft (copia visible en tarjeta).
+   + UBICACIONES: dirección por restaurante/snack para buscar en Uber (copia visible en tarjeta).
    + 1-ene: almuerzo Mr. & Mrs. Crab (Kirkman) en lugar de Golden Corral.
    + FAMOSO: plato más famoso de cada local (63/63), visible en Comida, Café/Snacks y bloques de comida.
    Sin migraciones push/splice ni decisiones/reservas descartadas. */
@@ -12,10 +13,10 @@
 const META = {
   "titulo": "Orlando 2027 · Familia 7 (+ abuelo: 8 personas del 31-dic al 3-ene)",
   "rango": "31 dic 2026 → 10 ene 2027 · llegada MCO 31-dic 13:15 · 11 ene vuelo de regreso sin actividad",
-  "hotel": "Universal's Endless Summer Resort · Dockside Inn & Suites (7125 Universal Blvd) — Early Park Admission + shuttles a Universal y SeaWorld · sin auto",
-  "clima": "Pronóstico Open-Meteo consultado 27-dic: NYE 20,9/9,7°C y casi seco. Del 1 al 11 ene el modelo varía; el 5-ene requiere revalidación por lluvia. Revisar radar 24–48 h antes.",
+  "hotel": "Universal's Endless Summer Resort · Dockside Inn & Suites (7125 Universal Blvd) — Early Park Admission + buses incluidos a parques Universal; Uber para todos los demás traslados · sin auto",
+  "clima": "Pronóstico Open-Meteo consultado 28-dic: NYE 18,5/7,8°C, 0 mm y 1% de probabilidad. 5-ene 7,8 mm/21%; 8-ene 7,8 mm/48%. Son previsiones, no observaciones en vivo.",
   "reglaOro": "Las niñas de 10 y 15 años pagan tarifa ADULTA en entradas Disney/Universal y en los restaurantes de este plan. Presupuestar 7 adultos; 8 cuando esté el abuelo.",
-  "actualizacion": "28-dic-2026 · horarios, eventos, cierres, menús y promociones revisados (incluye Mr. & Mrs. Crab Kirkman: horarios, lunch y happy hour); + tiendas más cercanas al hotel (Trader Joe's, Walmart, Target, Primark, Walgreens, Skechers, Apple 1-ene); + dirección visible y ruta Uber/Lyft en cada restaurante (UBICACIONES); precios no publicados marcados como estimados · v11.6: pestaña 🏨 Hotel con ficha de Dockside (Pier 8 Market, Sunset Lounge, Oasis Beach Bar, Starbucks, pizza a la habitación, tienda, shuttles cada 15 min, Wi-Fi y Coca-Cola Freestyle) · v11.6.1: ficha ampliada con la ficha oficial de Universal y su API de hoteles (lavandería, recepción 24 h/ATM, pool bars 21+, Sunset Lounge con cerveza artesanal, teléfonos); los horarios de outlets no se publican en la web (remiten a la app) · v11.7: Memory Maker confirmado en la cuenta de Ivan para EPCOT 31-dic, ruta PhotoPass priorizada, medios de vinculación y vencimiento de descargas · v11.8: rutas festivas por sectores para 31-dic y 1/2/3-ene, Grinchmas 10:15, anclas preservadas en ambos modos, EPA Epic actualizada con TouringPlans oct-2026 y fuentes de Reddit · v11.9: recorridos numerados, colores por parque, conectores y anclas de alto contraste"
+  "actualizacion": "28-dic-2026 · v12.0: 6 confirmaciones en 5 comidas identificadas en verde y sin botón de reservar · estados sin reserva/opcional · mayor contraste, iconos y etapa según hora · solo Uber + buses incluidos de Universal · Old Town 9-ene y NBA 5-ene verificados · pronóstico Open-Meteo actualizado · v11.9: rutas numeradas y colores por parque · v11.7: Memory Maker verificado"
 };
 
 const PARQUES = {
@@ -190,17 +191,31 @@ const FUENTES = [
   },
   {
     "name": "Open-Meteo · pronóstico diario",
-    "date": "27-dic-2026",
+    "date": "28-dic-2026",
     "type": "Modelo",
-    "scope": "Temperatura y precipitación; revalidar 24–48 h antes",
+    "scope": "Temperatura y precipitación del 31-dic al 11-ene; pronóstico consultado 28-dic, no observación en vivo",
     "url": "https://api.open-meteo.com/v1/forecast?latitude=28.3772&longitude=-81.5707&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset&timezone=America%2FNew_York&start_date=2026-12-31&end_date=2027-01-11"
   },
   {
-    "name": "Mears Connect · hoteles servidos",
-    "date": "27-dic-2026",
+    "name": "Old Town Kissimmee · Classic Car Show & Cruise",
+    "date": "28-dic-2026",
     "type": "Oficial",
-    "scope": "Dockside no figura; servicio compartido no usable",
-    "url": "https://www.mearsconnect.com/hotels-serviced"
+    "scope": "Sábados: exposición desde 13:00 y desfile 20:30 · gratis para espectadores · vehículos anteriores a 1985",
+    "url": "https://www.myoldtownusa.com/car-shows-events"
+  },
+  {
+    "name": "Kia Center · Orlando Magic vs. Los Angeles Clippers",
+    "date": "28-dic-2026",
+    "type": "Oficial",
+    "scope": "5-ene-2027 19:00 · puertas 18:00 · entradas a la venta · opción no comprada",
+    "url": "https://www.kiacenter.com/events/detail/orlando-magic-vs-los-angeles-clippers-010527"
+  },
+  {
+    "name": "My Disney Experience · App Store oficial",
+    "date": "28-dic-2026",
+    "type": "Oficial",
+    "scope": "Patrones aplicados: My Day/Plans, qué sigue, mapas y filtros, reservas organizadas, esperas en vivo diferenciadas de estimaciones offline",
+    "url": "https://apps.apple.com/us/app/my-disney-experience/id547436543"
   },
   {
     "name": "Mr. & Mrs. Crab · sede Kirkman y menú oficial",
@@ -248,7 +263,7 @@ const FUENTES = [
     "name": "Loews Hotels · Dockside Inn and Suites (hotel oficial)",
     "date": "27-dic-2026",
     "type": "Oficial",
-    "scope": "7125 Universal Blvd · check-in 4 PM / check-out 11 AM · Wi-Fi gratis 4 dispositivos · Premium $14.95 · Sunset Lounge y Oasis Beach Bar · tienda en lobby · pizza a la habitación · shuttles a USF/IoA/Volcano Bay/CityWalk",
+    "scope": "7125 Universal Blvd · check-in 4 PM / check-out 11 AM · Wi-Fi gratis 4 dispositivos · Premium $14.95 · Sunset Lounge y Oasis Beach Bar · tienda en lobby · pizza a la habitación · buses incluidos de Universal a USF/IoA/Volcano Bay/CityWalk",
     "url": "https://www.loewshotels.com/dockside-inn-and-suites"
   },
   {
@@ -273,10 +288,10 @@ const FUENTES = [
     "url": "https://api.universalparks.com/resort-areas/UOR/hotels"
   },
   {
-    "name": "Orlando Informer · Dockside: horarios, shuttle y Coca-Cola Freestyle",
+    "name": "Orlando Informer · Dockside: horarios, bus incluido de Universal y Coca-Cola Freestyle",
     "date": "27-dic-2026",
     "type": "Secundaria",
-    "scope": "Pier 8: desayuno 7:00–11:30 · comida/cena 11:30–23:00 · grab-n-go 7:00–23:00 · shuttle cada 15 min (1 h antes de EPA → 2:00 AM) · Freestyle $19.99 (2 a $17.99 c/u) · días extra $12.99 · vasos de hotel solo válidos en el hotel",
+    "scope": "Pier 8: desayuno 7:00–11:30 · comida/cena 11:30–23:00 · grab-n-go 7:00–23:00 · bus incluido de Universal cada 15 min (1 h antes de EPA → 2:00 AM) · Freestyle $19.99 (2 a $17.99 c/u) · días extra $12.99 · vasos de hotel solo válidos en el hotel",
     "url": "https://orlandoinformer.com/universal/endless-summer-resort-dockside-inn-and-suites-dining-lounges/"
   }
 ];
@@ -304,19 +319,19 @@ const DIAS = [
       "🔒 CENA: La Crêperie de Paris, 2 mesas de 4 · Ivan 18:10 #356305081685 · Lina 18:20 #356305087171. Host 17:55 y pedir mesas adyacentes.",
       "Luminous 18:30 coincide con la cena y queda fuera del plan; el espectáculo protegido es Cheers 23:54.",
       "Una reserva de restaurante NO garantiza entrada ni reingreso por capacidad: entrar con margen y no salir del parque.",
-      "Pronóstico 27-dic: 20,9/9,7°C y 11% de probabilidad de lluvia; capas ligeras para la espera nocturna."
+      "Pronóstico 28-dic: 18,5/7,8°C y 1% de probabilidad de lluvia; capas ligeras y cortaviento para la espera nocturna."
     ],
-    "transport": "MCO→Dockside: 2 Uber XL/Lyft XL o taxi, ~35 min sin tráfico excepcional. Dockside→EPCOT: pedir 2 vehículos 16:15 para salir 16:30. Regreso: comparar Uber/Lyft/taxi; Mears Connect compartido NO sirve Dockside.",
+    "transport": "MCO→Dockside y Dockside↔EPCOT: 2 Uber XL. Salida del aeropuerto 14:00–14:15; pedir los vehículos a EPCOT 16:15 para salir 16:30. Regreso también en 2 Uber XL.",
     "weather": {
-      "hi": 20.9,
-      "lo": 9.7,
-      "hiF": 70,
-      "loF": 49,
+      "hi": 18.5,
+      "lo": 7.8,
+      "hiF": 65,
+      "loF": 46,
       "sr": "07:18",
       "ss": "17:40",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
+      "rain": "pronóstico diario Open-Meteo 28-dic",
       "mm": 0,
-      "prob": 11
+      "prob": 1
     },
     "options": [
       {
@@ -325,7 +340,7 @@ const DIAS = [
         "summary": "Un solo parque, dos reservas adyacentes y Cheers to the New Year a las 23:54.",
         "steps": [
           "09:00 vuelo; 13:15 MCO; migración/equipaje con margen de 45–75 min.",
-          "14:00–14:15 salida hacia Dockside en 2 Uber XL/taxi; check-in y Bell Services si las habitaciones no están listas.",
+          "14:00–14:15 salida hacia Dockside en 2 Uber XL; check-in y Bell Services si las habitaciones no están listas.",
           "16:00 entrar a las habitaciones; aseo, cambio de ropa y baterías.",
           "16:30 salida a EPCOT; objetivo dentro 17:00–17:15.",
           "17:15–17:45 paseo corto hacia Francia; ninguna atracción que comprometa la cena.",
@@ -352,25 +367,25 @@ const DIAS = [
     "events": [
       "Recuperación + almuerzo Mr. & Mrs. Crab + Epic por la noche para 8.",
       "Epic oficial 9:00–22:00 · EPA 8:00; Holidays hasta 3-ene: árboles de Celestial Park, figuras Mario/Luigi, Snoggletog en Berk, luces de Ministry y decoración de Pizza Moon.",
-      "Almuerzo walk-in Mr. & Mrs. Crab (Kirkman), 3875 S Kirkman Rd; horario y precios deben confirmarse directamente.",
+      "Almuerzo walk-in Mr. & Mrs. Crab (Kirkman), 3875 S Kirkman Rd; horario regular publicado 12:00–22:00. El horario especial de Año Nuevo no está publicado.",
       "Golden Corral (5535 S Kirkman Rd) queda como opción alterna del día."
     ],
     "warnings": [
       "No convertir el día de recuperación en una jornada completa de colas.",
-      "Mr. & Mrs. Crab: horario y promos de New Year's Day no publicados de forma verificable; llamar antes de salir.",
+      "Mr. & Mrs. Crab: horario regular publicado 12:00–22:00; el horario especial y las promos de New Year's Day no están publicados. Golden Corral queda como alternativa, sin afirmar su horario festivo.",
       "Presupuesto Mr. & Mrs. Crab orientativo, no confirmado; bebidas y propina aparte."
     ],
-    "transport": "Dockside→Mr. & Mrs. Crab (3875 S Kirkman Rd): 2 Uber/Lyft. Dockside↔Epic: shuttle Universal; confirmar último bus en concierge.",
+    "transport": "Dockside↔Mr. & Mrs. Crab: 2 Uber. Dockside↔Epic: bus incluido de Universal; horario de referencia publicado hasta 2:00.",
     "weather": {
-      "hi": 22.2,
-      "lo": 12.6,
-      "hiF": 72,
-      "loF": 55,
+      "hi": 20.3,
+      "lo": 9.9,
+      "hiF": 69,
+      "loF": 50,
       "sr": "07:18",
       "ss": "17:41",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
+      "rain": "pronóstico diario Open-Meteo 28-dic",
       "mm": 0,
-      "prob": 3
+      "prob": 1
     },
     "ocupacion": {
       "pct": 80,
@@ -384,9 +399,9 @@ const DIAS = [
         "summary": "Día suave con siesta y Celestial Park iluminado.",
         "steps": [
           "Dormir y desayuno ligero en el hotel.",
-          "12:30 almuerzo walk-in Mr. & Mrs. Crab Kirkman (3875 S Kirkman Rd) tras confirmar horario; alternativa: Golden Corral (5535 S Kirkman Rd).",
+          "12:30 almuerzo walk-in Mr. & Mrs. Crab Kirkman (3875 S Kirkman Rd), dentro de su horario regular 12:00–22:00; el horario especial del 1-ene no está publicado. Alternativa: Golden Corral.",
           "14:00 regreso y siesta real.",
-          "16:30 shuttle a Epic; ≈17:00 árboles de Celestial Park y fotos junto a Chronos/Luna/Cosmos.",
+          "16:30 bus incluido de Universal a Epic; ≈17:00 árboles de Celestial Park y fotos junto a Chronos/Luna/Cosmos.",
           "17:20 Nintendo: figuras Mario/Luigi y guirnaldas; 18:20 Snoggletog en Berk; 19:00 cena rápida en Spit Fyre Grill si está sirviendo (precios Epic estimados/no publicados); alternativa en Celestial Park.",
           "19:45 luces navideñas de Ministry; 20:25 Celestial Park iluminado y decoración de Pizza Moon; una atracción opcional solo con espera real ≤30 min.",
           "21:00 regreso temprano; el 2-ene comienza con EPA a las 8:00."
@@ -410,7 +425,7 @@ const DIAS = [
     "events": [
       "USF e IoA 9:00–21:00 · EPA confirmado en IoA 8:00–9:00.",
       "Holidays oficial hasta 3-ene. Grinchmas 2-ene: 10:15, 11:15, 12:15, 13:15, 15:30, 16:30, 17:30, 18:30; se elige la primera función 10:15.",
-      "Desfile Macy's 2-ene 17:30 (oficial) + Celestina en Diagon, Frog Choir navideño y The Magic of Christmas at Hogwarts Castle al anochecer; funciones variables en app.",
+      "Desfile Macy's 2-ene 17:30 (oficial) + Celestina en Diagon, Frog Choir navideño y The Magic of Christmas at Hogwarts Castle al anochecer; funciones variables sin hora inventada.",
       "USF: Tribute Store 2026 dedicada al centenario de Macy's, Earl the Squirrel y Blues Brothers navideños al pasar; no añadir todos como filas separadas.",
       "MYTHOS 13:00 para 8 · ID 639283096121236992.",
       "THE PALM 20:00 para 8 · OpenTable #2110135415."
@@ -418,21 +433,21 @@ const DIAS = [
     "warnings": [
       "Desayuno rápido en Dockside: la EPA de IoA empieza 8:00; Starbucks CityWalk solo sirve si se entra a las 9:00.",
       "Grinchmas elegido 10:15: fila 9:30 por crowd 9/10; show ≈30 min. Si se pierde, usar 11:15/12:15 solo si Mythos 13:00 sigue protegido; no asumir asiento.",
-      "Hogwarts nocturno: confirmar en app y salir de Hogsmeade a más tardar 19:10. Si el grupo no puede cumplirlo, omitir el castillo antes que The Palm.",
+      "Hogwarts nocturno: funciones variables desde el anochecer hasta cierre; salir de Hogsmeade a más tardar 19:10. Si no encaja, omitir el castillo antes que The Palm.",
       "The Palm: llegar 19:45, dress code resort/business-casual; no-show $50/pp según confirmación.",
-      "Mythos aplica 18% automático a grupos de 6+; revisar cada política en la reserva."
+      "Mythos aplica 18% automático a grupos de 6+; política registrada en la confirmación activa."
     ],
-    "transport": "Shuttle Dockside→CityWalk/IoA: salir 7:15 para EPA 8:00. The Palm está en Hard Rock Hotel, 5–10 min a pie de USF; shuttle de regreso tras la cena.",
+    "transport": "Bus incluido Dockside→CityWalk/IoA: salir 7:15 para EPA 8:00. The Palm está en Hard Rock Hotel, 5–10 min a pie por el complejo Universal; regreso Hard Rock→Dockside en 2 Uber.",
     "weather": {
-      "hi": 22.7,
-      "lo": 13.3,
-      "hiF": 73,
-      "loF": 56,
+      "hi": 19.4,
+      "lo": 10.1,
+      "hiF": 67,
+      "loF": 50,
       "sr": "07:18",
       "ss": "17:41",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
+      "rain": "pronóstico diario Open-Meteo 28-dic",
       "mm": 0,
-      "prob": 0
+      "prob": 2
     },
     "planB": "Si llueve: Grinchmas es techado y sigue siendo el ancla; Tribute Store, Forbidden Journey y restaurantes sirven de pausa. Macy's y el castillo pueden cancelarse por clima: no prometerlos ni retrasar The Palm esperando una reposición. Si el abuelo se cansa, dividir el grupo y descansar en Mythos/Hard Rock sin separarlo sin un adulto.",
     "ocupacion": {
@@ -448,7 +463,7 @@ const DIAS = [
             "h": "07:15-09:30",
             "occ": 50,
             "items": [
-              "Desayuno Dockside, shuttle 7:15 y EPA IoA 8:00",
+              "Desayuno Dockside, bus incluido de Universal 7:15 y EPA IoA 8:00",
               "Hagrid's primero y VelociCoaster después; salir hacia Seuss a las 9:30"
             ]
           },
@@ -472,7 +487,7 @@ const DIAS = [
             "h": "16:30-20:00",
             "occ": 93,
             "items": [
-              "Macy's 17:30; después reingreso a pie a IoA para Hogwarts navideño si la app lo confirma",
+              "Macy's 17:30; después reingreso a pie a IoA para Hogwarts navideño si una función está en curso al llegar",
               "Salir de Hogsmeade a más tardar 19:10; The Palm host 19:45 y cena 20:00 para 8"
             ]
           }
@@ -509,7 +524,7 @@ const DIAS = [
             "h": "16:30-20:00",
             "occ": 93,
             "items": [
-              "Macy's 17:30 completo; Hogwarts navideño solo si aparece en app y permite salir 19:10",
+              "Macy's 17:30 completo; Hogwarts navideño solo si una función en curso permite salir 19:10",
               "Sin re-rides que comprometan The Palm 20:00; las cantidades se recuperan el 6 y 9"
             ]
           }
@@ -522,13 +537,13 @@ const DIAS = [
         "title": "EPA IoA + Grinchmas 10:15 + Harry Potter navideño + Macy's + The Palm",
         "summary": "Festividades por sectores, dos headliners temprano y ambas reservas intactas; atracciones secundarias solo en huecos.",
         "steps": [
-          "06:45 desayuno rápido Dockside o alimentos comprados; 07:15 shuttle; 08:00 EPA IoA: Hagrid's y VelociCoaster según elegibilidad.",
+          "06:45 desayuno rápido Dockside o alimentos comprados; 07:15 bus incluido de Universal; 08:00 EPA IoA: Hagrid's y VelociCoaster según elegibilidad.",
           "09:30 fila Seuss; 10:15 Grinchmas; decoración/Whos al salir y una atracción compatible antes de Mythos.",
-          "12:50 host Mythos; 13:00 almuerzo para 8; 14:15 Frog Choir navideño en la primera función compatible de la app.",
+          "12:50 host Mythos; 13:00 almuerzo para 8; 14:15 Frog Choir navideño si una función está en curso al pasar; Mythos sigue protegido.",
           "15:10 Hogwarts Express a USF si el pase es park-to-park; Celestina, Diagon y Tribute Store sin añadir Bourne/Gringotts si retrasan la tarde.",
           "16:30 posición New York/Mummy para Macy's 17:30; alternativa tardía junto a Transformers.",
-          "18:00 salida a pie por CityWalk y reingreso a IoA; Hogwarts navideño solo si la app lo confirma; salida obligatoria de Hogsmeade 19:10.",
-          "19:45 host The Palm; 20:00 cena para 8; shuttle al hotel al terminar."
+          "18:00 salida a pie por CityWalk y reingreso a IoA; Hogwarts navideño solo si una función está en curso al llegar; salida obligatoria de Hogsmeade 19:10.",
+          "19:45 host The Palm; 20:00 cena para 8; bus incluido de Universal al hotel al terminar."
         ]
       }
     ]
@@ -550,22 +565,22 @@ const DIAS = [
       "THE BLUE DRAGON 19:00 para 8 · ID 639291479245311104."
     ],
     "warnings": [
-      "Comprobar esa mañana la lista EPA y elegibilidad individual. La guía TouringPlans oct-2026 incluía Ministry, Nintendo, Berk y Stardust; la lista ha cambiado varias veces.",
-      "Día cargado: fila de shuttle ≈7:15 y turnstiles ≈7:30 para EPA 9:00; no llegar a las 8:15 esperando estar al frente.",
+      "EPA Epic 9:00 publicada. La elegibilidad individual y la lista de atracciones son variables; Ministry, Nintendo, Berk y Stardust figuraban en la prueba TouringPlans oct-2026, sin garantía de operación.",
+      "Día cargado: fila de bus incluido de Universal ≈7:15 y turnstiles ≈7:30 para EPA 9:00; no llegar a las 8:15 esperando estar al frente.",
       "Blue Dragon exige entrada válida al parque y aplica 18% automático para grupos de 6+.",
       "El menú de Blue Dragon no publica precios: el presupuesto por persona es estimado."
     ],
-    "transport": "Shuttle Dockside↔Epic: estar en la fila ≈7:15 para llegar a turnstiles ≈7:30 (45–90 min antes de EPA 9:00 según prueba TouringPlans). Confirmar operación y último bus en concierge.",
+    "transport": "Bus incluido Dockside↔Epic: fila ≈7:15 para llegar a turnstiles ≈7:30 (45–90 min antes de EPA 9:00 según prueba TouringPlans). Regreso en el mismo bus incluido.",
     "weather": {
-      "hi": 23.5,
-      "lo": 14.3,
-      "hiF": 74,
-      "loF": 58,
+      "hi": 20.7,
+      "lo": 11.4,
+      "hiF": 69,
+      "loF": 53,
       "sr": "07:18",
       "ss": "17:42",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
+      "rain": "pronóstico diario Open-Meteo 28-dic",
       "mm": 0,
-      "prob": 4
+      "prob": 2
     },
     "planB": "Ajustar el día a clima, cierres y horarios oficiales; proteger siempre las reservas activas y el regreso al hotel.",
     "ocupacion": {
@@ -581,8 +596,8 @@ const DIAS = [
             "h": "07:15-10:00",
             "occ": 50,
             "items": [
-              "Fila shuttle ≈7:15, turnstiles ≈7:30 y EPA 9:00; mostrar elegibilidad",
-              "Si están al frente: Mine-Cart Madness→Battle at the Ministry; si no, invertir. Verificar lista/operación del día"
+              "Fila bus incluido de Universal ≈7:15, turnstiles ≈7:30 y EPA 9:00; mostrar elegibilidad",
+              "Si están al frente: Mine-Cart Madness→Battle at the Ministry; si no, invertir. Si una atracción no opera, sustituirla por otra del mismo sector sin mover reservas"
             ]
           },
           {
@@ -655,12 +670,12 @@ const DIAS = [
         "title": "Epic completo + último día Holidays + Blue Dragon",
         "summary": "EPA 9:00, mundos principales y cena confirmada para 8.",
         "steps": [
-          "07:15 fila de shuttle; ≈07:30 turnstiles; 09:00 EPA con lista y elegibilidad confirmadas.",
+          "07:15 fila de bus incluido de Universal; ≈07:30 turnstiles; 09:00 EPA con lista y elegibilidad confirmadas.",
           "Al frente: Donkey Kong Mine-Cart Madness→Battle at the Ministry; si no, invertir. Sustituir según operación, sin asumir Monsters Unchained en EPA.",
           "10:00 detalles Nintendo de paso; 11:00 último Snoggletog en Berk + The Untrainable Dragon en función compatible + almuerzo Spit Fyre.",
           "Tarde: Le Cirque Arcanus y Dark Universe/Nintendo por zonas; Stardust Racers solo si opera y la espera encaja.",
           "17:20 árboles de Celestial Park; luces Ministry pendientes con salida 18:25 hacia la cena.",
-          "18:45 llegada a The Blue Dragon; 19:00 cena para 8; cierre con árboles iluminados y decoración de Pizza Moon; shuttle al hotel."
+          "18:45 llegada a The Blue Dragon; 19:00 cena para 8; cierre con árboles iluminados y decoración de Pizza Moon; bus incluido de Universal al hotel."
         ]
       }
     ]
@@ -681,19 +696,19 @@ const DIAS = [
     "warnings": [
       "Reservar la cena solo cuando se confirme restaurante/hora; no hay confirmación cargada.",
       "runDisney comienza el 6-ene: hoy no hay cierres de carrera atribuibles al evento.",
-      "Descanso real y traslado en 2 Uber/Lyft; estacionamiento gratis solo si se usa auto."
+      "Descanso real y traslado en 2 Uber; estacionamiento gratis solo si se usa auto."
     ],
-    "transport": "🏨→Disney Springs: 2 Uber/Lyft ≈ $15-20 por vehículo por trayecto (zona rideshare The Crossing) o estacionamiento GRATIS si alquilan coche. 🚌→Universal: shuttle GRATIS cada ~10-15 min si piden parque al final del día.",
+    "transport": "🏨→Disney Springs: 2 Uber ≈ $15-20 por vehículo por trayecto (zona rideshare The Crossing). 🚌→Universal: bus incluido cada ~10-15 min si se elige parque al final del día.",
     "weather": {
-      "hi": 21.9,
-      "lo": 15.9,
-      "hiF": 71,
-      "loF": 61,
+      "hi": 23.5,
+      "lo": 14.2,
+      "hiF": 74,
+      "loF": 58,
       "sr": "07:19",
       "ss": "17:43",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
-      "mm": 0.9,
-      "prob": 18
+      "rain": "pronóstico diario Open-Meteo 28-dic",
+      "mm": 0,
+      "prob": 10
     },
     "planB": "La lluvia cae de madrugada y suele terminar antes del mediodía. Springs es mayormente al aire libre: si hay tormenta al anochecer, refugio en AMC / The World of Disney / Coca-Cola Store y cena larga. Si piden Universal: Bourne Stuntacular y Horror Make-Up son 100% techados.",
     "ocupacion": {
@@ -740,7 +755,7 @@ const DIAS = [
         },
         "steps": [
           "Dormir y piscina del Dockside hasta el almuerzo",
-          "15:00 shuttle a USF/IoA: re-rides de tus favoritas sin presión de cola",
+          "15:00 bus incluido de Universal a USF/IoA: re-rides de tus favoritas sin presión de cola",
           "17:30 Bourne Stuntacular + Diagon Alley de noche",
           "20:00 cena CityWalk (Bigfire o Cowfish) y regreso al hotel"
         ]
@@ -759,21 +774,21 @@ const DIAS = [
       "Martes = el día más vacío de los outlets"
     ],
     "warnings": [
-      "El modelo del 27-dic proyecta 36,3 mm pero solo 18% de probabilidad máxima: baja confianza; revalidar 48 h antes.",
+      "El modelo del 28-dic proyecta 7,8 mm y 21% de probabilidad máxima. Es un pronóstico, no una observación en vivo; las compras son bajo techo.",
       "Si se confirma lluvia fuerte, intercambiar con el 6-ene: compras el 6 hasta las 19:00 y Bigfire a las 20:00; parques el 5.",
       "Los descuentos varían por tienda; SIMON+ no garantiza porcentaje ni acumulación con clearance."
     ],
-    "transport": "Vineland (mañana): 2 Uber/Lyft ≈ $12-18 por vehículo por trayecto. International Premium Outlets (tarde): a ~2 mi del hotel ≈ $7-10 por vehículo. Cafe Mineiro (I-Drive): corto ≈ $8.",
+    "transport": "Vineland, International Premium Outlets y Cafe Mineiro: 2 Uber en todos los traslados externos. Opción NBA en Kia Center: también 2 Uber; no se suma a IoA.",
     "weather": {
-      "hi": 19.2,
-      "lo": 17.3,
-      "hiF": 67,
+      "hi": 22.7,
+      "lo": 17,
+      "hiF": 73,
       "loF": 63,
       "sr": "07:19",
       "ss": "17:44",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
-      "mm": 36.3,
-      "prob": 18
+      "rain": "pronóstico diario Open-Meteo 28-dic",
+      "mm": 7.8,
+      "prob": 21
     },
     "ocupacion": {
       "pct": 65,
@@ -816,7 +831,7 @@ const DIAS = [
         },
         "steps": [
           "Mañana de outlets como en el plan A",
-          "16:00 shuttle a IoA: Hagrid's o tu favorita con la cola de cierre",
+          "16:00 bus incluido de Universal a IoA: Hagrid's o tu favorita con la cola de cierre",
           "Cena en CityWalk y regreso al hotel"
         ]
       }
@@ -837,26 +852,26 @@ const DIAS = [
     },
     "events": [
       "USF 10:00–19:00 · IoA 9:00–19:00 con EPA 8:00.",
-      "runDisney Marathon Weekend comienza hoy; la logística de carreras afecta Disney, no el shuttle Universal.",
+      "runDisney Marathon Weekend comienza hoy; la logística de carreras afecta Disney, no el bus incluido de Universal.",
       "BIGFIRE 20:00 para 7 · ID 639283093226406400.",
       "Holidays terminó el 3-ene: no hay Grinchmas ni desfile Macy's hoy."
     ],
     "warnings": [
       "Salir hacia CityWalk 19:35 para Bigfire 20:00; el parque cierra 19:00.",
       "Bigfire aplica 18% automático a grupos de 6+.",
-      "Si el pase es Annual/Seasonal, revisar regla de reserva Epic antes de cambiar el día a ese parque."
+      "Si el pase es Annual/Seasonal, Epic solo se usa con una reserva válida; en otro caso se mantiene USF/IoA."
     ],
-    "transport": "🚌 Shuttle GRATIS del hotel a USF/IoA/CityWalk cada ~10-15 min: cero costo y cero surge con 7 personas. Para EPA: primera salida del bus en concierge (~45-60 min antes de abrir); si no alcanza, Uber corto ~$8-12.",
+    "transport": "🚌 Bus incluido del hotel a USF/IoA/CityWalk cada ~10-15 min: cero costo y cero surge con 7 personas. Para EPA: salida de referencia 45-60 min antes de abrir; alternativa Uber corto ≈$8-12.",
     "weather": {
-      "hi": 25,
-      "lo": 18.3,
-      "hiF": 77,
-      "loF": 65,
+      "hi": 25.8,
+      "lo": 16.5,
+      "hiF": 78,
+      "loF": 62,
       "sr": "07:19",
       "ss": "17:44",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
+      "rain": "pronóstico diario Open-Meteo 28-dic",
       "mm": 0,
-      "prob": 18
+      "prob": 15
     },
     "planB": "La lluvia típica 09-14 cae justo en la franja de cruce de parques: Bourne Stuntacular, Horror Make-Up, Transformers y Mummy son indoor. Con tormenta eléctrica cierran Hulk/VelociCoaster → refugio en Three Broomsticks o almuerzo largo en Mythos; el Hogwarts Express opera bajo lluvia (vagón techado).",
     "ocupacion": {
@@ -962,7 +977,7 @@ const DIAS = [
         "vs": {
           "aFavor": [
             "Pase ilimitado: media jornada en Epic cuesta $0 de entrada",
-            "Battle at the Ministry a la tarde suele bajar respecto al mediodía (verificar cola en la app)",
+            "Battle at the Ministry a la tarde suele bajar respecto al mediodía; la espera de la guía es estimada, no en vivo",
             "Celestial Park de noche es el mejor espectáculo gratis del viaje"
           ],
           "enContra": [
@@ -974,7 +989,7 @@ const DIAS = [
           "baseReco": "El miércoles es el día más flojo de Universal (histórico) y USF+IoA completos aprovechan mejor la semana: Epic ya tiene su día completo el jueves 7"
         },
         "steps": [
-          "15:00 shuttle a Epic: Nintendo World con la cola de la tarde",
+          "15:00 bus incluido de Universal a Epic: Nintendo World con la cola de la tarde",
           "Battle at the Ministry o Stardust Racers según lo que haya quedado corto",
           "Cena ligera en The Oak & Star Tavern y cierre en Celestial Park iluminado"
         ]
@@ -998,20 +1013,20 @@ const DIAS = [
       "Si el pase es Annual/Seasonal, Epic requiere reserva desde 4-ene; límite 2 activas por pasajero."
     ],
     "warnings": [
-      "No asumir acceso a Epic sin revisar tipo de pase y reserva requerida.",
+      "Acceso a Epic condicionado al tipo de entrada y, para Annual/Seasonal, a una reserva válida.",
       "Cena rápida flexible; The Blue Dragon ya se utiliza el 3-ene y no hay otra reserva cargada para hoy."
     ],
-    "transport": "🚌 Shuttle GRATIS del hotel a Epic Universe (~10 min): cero costo de transporte y cero estacionamiento. Último bus de vuelta: confirmar en concierge o usar Uber corto ~$10-15.",
+    "transport": "🚌 Bus incluido del hotel a Epic Universe (~10 min): cero costo de transporte. Regreso en el mismo bus incluido o en Uber corto ≈$10-15.",
     "weather": {
-      "hi": 25.2,
+      "hi": 25.5,
       "lo": 17.1,
-      "hiF": 77,
+      "hiF": 78,
       "loF": 63,
       "sr": "07:19",
       "ss": "17:45",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
-      "mm": 0.1,
-      "prob": 35
+      "rain": "pronóstico diario Open-Meteo 28-dic",
+      "mm": 0,
+      "prob": 21
     },
     "planB": "Ajustar el día a clima, cierres y horarios oficiales; proteger siempre las reservas activas y el regreso al hotel.",
     "ocupacion": {
@@ -1027,7 +1042,7 @@ const DIAS = [
             "h": "08:00-10:00",
             "occ": 50,
             "items": [
-              "Confirmar EPA y estar en turnstiles 45–60 min antes; Ministry sí figuraba en la prueba oct-2026, pero la lista puede cambiar",
+              "EPA publicada 9:00; estar en turnstiles 45–60 min antes. Ministry figuraba en la prueba oct-2026; la lista es variable",
               "Al frente: Mine-Cart Madness→Battle at the Ministry; si no, invertir. Mario Kart/Monsters después según lista y cola real"
             ]
           },
@@ -1103,7 +1118,7 @@ const DIAS = [
           "Si el 3-ene se quedó Battle at the Ministry: intentarlo en la primera hora",
           "ALMUERZO: Spit Fyre Grill (costillas con vista al show de dragones) o repetir The Oak & Star Tavern",
           "Tarde: Nintendo World y Dark Universe a tu ritmo + shows teatrales",
-          "Noche: Celestial Park iluminado + Stardust Racers y shuttle al hotel"
+          "Noche: Celestial Park iluminado + Stardust Racers y bus incluido de Universal al hotel"
         ]
       },
       {
@@ -1127,7 +1142,7 @@ const DIAS = [
           "baseReco": "Epic es la novedad del viaje y el jueves es su segundo mejor día (histórico): dos días completos justifican el pase ilimitado; Disney Springs ya tuvo su noche el lunes y siempre cabe en una tarde suelta"
         },
         "steps": [
-          "10:00 salida hacia Disney Springs (estacionamiento GRATIS si alquilan coche)",
+          "10:00 salida hacia Disney Springs en 2 Uber",
           "Mañana de tiendas: World of Disney, LEGO Store y Disney Store con calma",
           "13:00 almuerzo: The Polite Pig (BBQ, mejor proteína/$ de Springs) o Chicken Guy",
           "16:00 orilla del lago + Waterside Stage (shows en vivo gratis)",
@@ -1157,17 +1172,17 @@ const DIAS = [
       "Cierre 19:00: adelantar almuerzo/cena y no planificar Hogsmeade hasta las 21:00.",
       "No incluir atracciones cerradas ni contar este día como primera visita a IoA."
     ],
-    "transport": "🚌 Shuttle GRATIS del hotel a CityWalk/IoA (~10 min): cero costo. Para EPA: primera salida del bus en concierge (~45-60 min antes de abrir); si no alcanza, Uber corto ~$8-12.",
+    "transport": "🚌 Bus incluido del hotel a CityWalk/IoA (~10 min): cero costo. Para EPA: salida de referencia 45-60 min antes de abrir; alternativa Uber corto ≈$8-12.",
     "weather": {
-      "hi": 26.9,
+      "hi": 21.5,
       "lo": 17.9,
-      "hiF": 80,
+      "hiF": 71,
       "loF": 64,
       "sr": "07:19",
       "ss": "17:46",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
-      "mm": 0.5,
-      "prob": 42
+      "rain": "pronóstico diario Open-Meteo 28-dic",
+      "mm": 7.8,
+      "prob": 48
     },
     "planB": "Lluvia típica 14-18 h: adelantar Hagrid's/VelociCoaster a la mañana (como marca la estrategia) y meter Spider-Man, Forbidden Journey y Kong (indoor) en la tarde. Con tormenta eléctrica cierran Hulk/VelociCoaster: refugio en Three Broomsticks o Mythos. Rides acuáticos con frío + lluvia = hoy no.",
     "ocupacion": {
@@ -1275,25 +1290,25 @@ const DIAS = [
     "events": [
       "USF 10:00–19:00 · IoA 9:00–19:00 con EPA 8:00.",
       "runDisney Half Marathon hoy; cierres viales de madrugada en zona Disney.",
-      "Old Town Kissimmee es opcional: confirmar el car cruise oficial antes de destinar el traslado."
+      "Old Town Kissimmee 9-ene: Classic Car Show desde 13:00 y desfile 20:30, gratis para espectadores; programa semanal oficial sin excepción publicada."
     ],
     "warnings": [
-      "Cierre 19:00: Old Town solo si el evento está confirmado y el grupo conserva energía.",
+      "Cierre 19:00: salida hacia Old Town 16:00 en 2 Uber; el desfile oficial comienza 20:30. Plan nocturno sujeto solo a la energía del grupo.",
       "Si se elige SeaWorld por Ocean Discovery Days (11:00–17:00), comprar entrada aparte y reorganizar el día."
     ],
-    "transport": "Mañana Universal: shuttle GRATIS (cero costo). Opción Old Town Kissimmee: 2 Uber/Lyft ≈ $14-20 por vehículo por trayecto. Opción Gatorland/airboat: ≈ $18-25 por vehículo por trayecto.",
+    "transport": "Mañana Universal: bus incluido (cero costo). Old Town Kissimmee o Gatorland/airboat: 2 Uber en todos los traslados externos. Old Town: exposición 13:00 y desfile 20:30.",
     "weather": {
-      "hi": 25.6,
-      "lo": 17.6,
-      "hiF": 78,
-      "loF": 64,
+      "hi": 24.3,
+      "lo": 15.7,
+      "hiF": 76,
+      "loF": 60,
       "sr": "07:19",
       "ss": "17:47",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
-      "mm": 0.3,
-      "prob": 40
+      "rain": "pronóstico diario Open-Meteo 28-dic",
+      "mm": 0,
+      "prob": 27
     },
-    "planB": "La lluvia típica es nocturna (19-23 h): hacer Old Town solo si el radar está limpio; si no, cambiarlo por CityWalk techado (cine + cena). Refugios Universal: Bourne Stuntacular, Horror Make-Up, Mummy y Transformers (todo indoor).",
+    "planB": "Old Town es al aire libre; el sustituto de lluvia ya definido es CityWalk techado (cine + cena). Refugios Universal: Bourne Stuntacular, Horror Make-Up, Mummy y Transformers (todo indoor).",
     "ocupacion": {
       "pct": 84,
       "rango": "78-90%",
@@ -1307,7 +1322,7 @@ const DIAS = [
             "h": "08:00-10:00",
             "occ": 55,
             "items": [
-              "EPA (verificar qué parque abre temprano en la app): tu estrella pendiente — Hagrid's o VelociCoaster — garantizada antes que nadie"
+              "EPA publicada en IoA 8:00: tu estrella pendiente — Hagrid's o VelociCoaster — antes de la apertura general"
             ]
           },
           {
@@ -1375,7 +1390,7 @@ const DIAS = [
         "steps": [
           "Mañana: favoritas de USF/IoA (con pase ilimitado, entrar tarde sin culpa)",
           "Descanso de tarde en el hotel",
-          "16:00 Old Town Kissimmee: car cruise + rueda de la fortuna + tiendas (gratis)",
+          "16:00 llegada a Old Town en 2 Uber: exposición de clásicos + tiendas; desfile oficial 20:30 (gratis)",
           "Cena en Old Town o regreso a CityWalk"
         ]
       },
@@ -1429,27 +1444,27 @@ const DIAS = [
       "Ocean Discovery Days en SeaWorld 11:00–17:00 es opcional con entrada adicional."
     ],
     "warnings": [
-      "Epic requiere reserva desde 4-ene para Annual/Seasonal Pass; comprobar disponibilidad antes de votarlo.",
+      "Epic requiere reserva desde 4-ene para Annual/Seasonal Pass; si no está disponible, la votación se limita a USF/IoA.",
       "Maletas casi listas y regreso temprano; el vuelo es el 11-ene.",
-      "La cena de despedida no está reservada: elegir Mythos solo tras confirmar mesa."
+      "La cena de despedida no está reservada y no se muestra como confirmada; cualquier elección requiere una reserva nueva."
     ],
-    "transport": "Shuttle Universal según el parque votado; USF/IoA cierran 19:00 y Epic 21:00. Regreso temprano para empacar.",
+    "transport": "Bus incluido de Universal según el parque votado; USF/IoA cierran 19:00 y Epic 21:00. Regreso temprano en el mismo bus para empacar.",
     "weather": {
-      "hi": 26.5,
-      "lo": 19.5,
-      "hiF": 80,
-      "loF": 67,
+      "hi": 24,
+      "lo": 12.8,
+      "hiF": 75,
+      "loF": 55,
       "sr": "07:19",
       "ss": "17:47",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
-      "mm": 1.9,
-      "prob": 15
+      "rain": "pronóstico diario Open-Meteo 28-dic",
+      "mm": 0,
+      "prob": 12
     },
-    "planB": "Hacer los imprescindibles por la mañana y usar shows interiores durante la lluvia. Confirmar reserva Epic si aplica y cenar antes del cierre del parque elegido.",
+    "planB": "Hacer los imprescindibles por la mañana y usar shows interiores durante la lluvia. Epic solo con entrada/reserva válida; en otro caso USF/IoA. Cenar antes del cierre del parque elegido.",
     "ocupacion": {
       "pct": 76,
       "rango": "68-84%",
-      "porQue": "Domingo de cierre: histórico 2022-26 de 70-82% (el lunes la ocupación cae 12-15 puntos, por eso la votación es hoy). Si runDisney maratón cae este fin de semana: cierres viales de madrugada, verificar en la app."
+      "porQue": "Domingo de cierre: histórico 2022-26 de 70-82% (el lunes la ocupación cae 12-15 puntos). runDisney maratón tiene cierres viales de madrugada; el plan ya evita desplazamientos tempranos por zona Disney."
     },
     "estrategias": {
       "garantiza": {
@@ -1574,20 +1589,20 @@ const DIAS = [
     ],
     "warnings": [
       "Salir hacia MCO 3–3,5 h antes del vuelo.",
-      "Mears Connect compartido NO sirve Dockside: usar 2 Uber/Lyft/taxi o cotizar Mears Luxe privado.",
+      "Dockside→MCO únicamente en 2 Uber XL, con recogida 3–3,5 h antes del vuelo.",
       "Check-out y desayuno resueltos antes de pedir los vehículos."
     ],
-    "transport": "Dockside→MCO en 2 Uber XL/Lyft XL o taxi; Mears Luxe solo como servicio privado cotizado. Recogida 3–3,5 h antes del vuelo.",
+    "transport": "Dockside→MCO en 2 Uber XL. Recogida 3–3,5 h antes del vuelo; no se contempla otro medio de transporte.",
     "weather": {
-      "hi": 21.6,
-      "lo": 15.9,
-      "hiF": 71,
-      "loF": 61,
+      "hi": 25.5,
+      "lo": 17,
+      "hiF": 78,
+      "loF": 63,
       "sr": "07:19",
       "ss": "17:48",
-      "rain": "pronóstico diario Open-Meteo 27-dic",
-      "mm": 0.2,
-      "prob": 10
+      "rain": "pronóstico diario Open-Meteo 28-dic",
+      "mm": 0,
+      "prob": 16
     },
     "ocupacion": {
       "pct": 60,
@@ -1601,7 +1616,7 @@ const DIAS = [
         "summary": "Desayuno, check-out, aeropuerto.",
         "steps": [
           "Desayuno tranquilo y check-out 10:00–11:00.",
-          "Maletas listas antes de pedir 2 Uber XL/Lyft XL o taxi; Mears Luxe solo con cotización privada.",
+          "Maletas listas antes de pedir 2 Uber XL; recogida 3–3,5 h antes del vuelo.",
           "Salida de Dockside 3–3,5 h antes del vuelo.",
           "MCO con 3 h de margen."
         ]
@@ -1634,24 +1649,24 @@ const RUTAS_FESTIVAS = {
     "sectores": [
       {"hora":"17:00–17:20", "zona":"Celestial Park · entrada", "que":"Chronos, Luna Overlook y Cosmos Fountain con árboles antes del anochecer; fotos sin alejarse del eje central."},
       {"hora":"17:20–18:20", "zona":"SUPER NINTENDO WORLD", "que":"Figuras de nieve de Mario y Luigi en el portal, guirnaldas con bloques/estrellas/hongos y gráficos de copos en la iluminación. Atracción solo si no desplaza la ruta."},
-      {"hora":"18:20–19:45", "zona":"Isle of Berk · Snoggletog + cena", "que":"Árboles, coronas de cuernos, detalles de manzanas junto a Spit Fyre y ambiente vikingo. Cena rápida en Spit Fyre Grill si está sirviendo según la app; alternativa en Celestial Park sin desplazamiento extra."},
+      {"hora":"18:20–19:45", "zona":"Isle of Berk · Snoggletog + cena", "que":"Árboles, coronas de cuernos, detalles de manzanas junto a Spit Fyre y ambiente vikingo. Cena rápida en Spit Fyre Grill si está sirviendo al pasar; alternativa en Celestial Park sin desplazamiento extra."},
       {"hora":"19:45–20:25", "zona":"Ministry of Magic", "que":"Place Cachée y su paquete de luces navideñas ya de noche; paseo ambiental, sin añadir Ministry si la espera es larga."},
-      {"hora":"20:25–21:00", "zona":"Celestial Park + Pizza Moon", "que":"Árboles iluminados y la decoración temática de Pizza Moon antes del shuttle. No quedarse hasta el cierre si el grupo está agotado."}
+      {"hora":"20:25–21:00", "zona":"Celestial Park + Pizza Moon", "que":"Árboles iluminados y la decoración temática de Pizza Moon antes del bus incluido de Universal. No quedarse hasta el cierre si el grupo está agotado."}
     ],
     "base": "Base: fechas oficiales Universal + reporte fotográfico TouringPlans 19-dic-2026. La decoración es ambiente, no una función con asiento garantizado."
   },
   "2027-01-02": {
     "titulo": "🎄 USF + IoA · anclas festivas sin desvíos innecesarios",
     "badge": "PENÚLTIMO FIN DE SEMANA · crowd 9/10",
-    "regla": "Hoy se sacrifican Bourne, Gringotts y re-rides si compiten con la ruta: se recuperan el 6 o 9; Grinchmas, Celestina, Frog Choir, Macy's y Hogwarts navideño terminan el 3-ene. Shows callejeros dependen de la app y asientos/posiciones no están garantizados.",
+    "regla": "Hoy se sacrifican Bourne, Gringotts y re-rides si compiten con la ruta: se recuperan el 6 o 9; Grinchmas, Celestina, Frog Choir, Macy's y Hogwarts navideño terminan el 3-ene. Shows callejeros con horario variable; asientos/posiciones no están garantizados.",
     "sectores": [
-      {"hora":"07:15–09:30", "zona":"IoA · EPA → Hogsmeade/Jurassic", "que":"Shuttle 7:15; Hagrid's y VelociCoaster según elegibilidad y operación. No añadir Spider-Man si pone en riesgo la llegada a Seuss."},
+      {"hora":"07:15–09:30", "zona":"IoA · EPA → Hogsmeade/Jurassic", "que":"bus incluido de Universal 7:15; Hagrid's y VelociCoaster según elegibilidad y operación. No añadir Spider-Man si pone en riesgo la llegada a Seuss."},
       {"hora":"09:30–10:45", "zona":"Seuss Landing · Grinchmas 10:15", "que":"Fila a las 9:30 (45 min de margen en día cargado), primera función 10:15 y salida aproximada 10:45. La primera función suele ser menos demandada; no hay Express ni asiento reservado incluido."},
       {"hora":"10:45–12:50", "zona":"Seuss → Marvel/Hogsmeade → Mythos", "que":"Decoración y Whos de paso; Forbidden Journey o Spider-Man solo con cola compatible. Baños antes; host de Mythos 12:50 y reserva 13:00 para 8."},
-      {"hora":"14:15–15:10", "zona":"Hogsmeade · Frog Choir navideño", "que":"Primera función compatible publicada en la app, decoración de tiendas y fotos. Después Hogwarts Express a USF si el pase es park-to-park; si no, salida/cruce por CityWalk."},
+      {"hora":"14:15–15:10", "zona":"Hogsmeade · Frog Choir navideño", "que":"Frog Choir si una función está en curso al pasar, decoración de tiendas y fotos. Después Hogwarts Express a USF si el pase es park-to-park; si no, salida/cruce por CityWalk."},
       {"hora":"15:30–16:30", "zona":"Diagon Alley → New York", "que":"Celestina Warbeck en su primera función compatible; decoración de Diagon y Tribute Store 2026 dedicada al centenario de Macy's. Earl solo si el encuentro/cola encaja; Blues Brothers navideño únicamente al pasar."},
       {"hora":"16:30–18:00", "zona":"New York · Macy's 17:30", "que":"Posición 16:30 por ser día 9/10: primera opción frente a Mummy/Palace Arcade junto al árbol; alternativa de último momento, lado de laguna de Transformers. Desfile ≈30 min; no sentarse a comer durante esta ventana."},
-      {"hora":"18:00–19:10", "zona":"CityWalk → IoA · Hogwarts al anochecer", "que":"Salir de USF y reingresar a IoA a pie, sin depender de la cola del tren. Ver The Magic of Christmas at Hogwarts Castle, que suele repetirse desde el anochecer, solo si aparece en la app. Salida obligatoria de Hogsmeade a más tardar 19:10."},
+      {"hora":"18:00–19:10", "zona":"CityWalk → IoA · Hogwarts al anochecer", "que":"Salir de USF y reingresar a IoA a pie, sin depender de la cola del tren. Ver The Magic of Christmas at Hogwarts Castle solo si una función está en curso al llegar. Salida obligatoria de Hogsmeade a más tardar 19:10."},
       {"hora":"19:10–20:00", "zona":"IoA → CityWalk → Hard Rock", "que":"Caminata directa a The Palm; host 19:45 y cena 20:00 para 8. Si el grupo no puede cumplir el límite de 19:10, se omite el castillo antes que arriesgar la reserva."}
     ],
     "base": "Base: Universal fija temporada/funciones; TouringPlans aporta márgenes y posiciones; Orlando Informer y Reddit validan que la noche obliga a elegir entre desfile y castillo. Esta ruta los separa con margen, no los garantiza."
@@ -1661,14 +1676,14 @@ const RUTAS_FESTIVAS = {
     "badge": "ÚLTIMO DÍA HOLIDAYS",
     "regla": "Snoggletog y la decoración no se posponen al 4-ene. Llegada temprana para las dos colas más costosas; shows y decoración durante el pico; Blue Dragon sigue bloqueado a las 19:00.",
     "sectores": [
-      {"hora":"07:15–10:00", "zona":"Entrada → Nintendo/Ministry · EPA 9:00", "que":"Estar en fila de shuttle ≈7:15 y en turnstiles ≈7:30 por día cargado. Confirmar elegibilidad y lista EPA: si están al frente, Mine-Cart Madness→Battle at the Ministry; si no, invertir. Sustituir por Mario Kart/Berk si la lista u operación lo exige."},
+      {"hora":"07:15–10:00", "zona":"Entrada → Nintendo/Ministry · EPA 9:00", "que":"Estar en fila de bus incluido de Universal ≈7:15 y en turnstiles ≈7:30. Elegibilidad individual obligatoria y lista EPA variable: si están al frente, Mine-Cart Madness→Battle at the Ministry; si no, invertir. Sustituir por Mario Kart/Berk si la operación lo exige."},
       {"hora":"10:00–11:00", "zona":"SUPER NINTENDO WORLD", "que":"Figuras Mario/Luigi, guirnaldas temáticas y copos en iluminación mientras ya están en el mundo; no cruzar el parque solo para repetirlas si quedaron completas el 1-ene."},
       {"hora":"11:00–14:00", "zona":"Isle of Berk · Snoggletog completo", "que":"Árboles, coronas, manzanas junto a Spit Fyre y fotos; The Untrainable Dragon en la función publicada que encaje y almuerzo en Spit Fyre. Toothless solo si su cola no sacrifica el show ni el almuerzo."},
       {"hora":"14:00–17:20", "zona":"Ministry/Dark Universe/Celestial · pico", "que":"Le Cirque Arcanus en función publicada, Monsters Unchained o pendientes cortos. Stardust Racers si opera y la espera encaja; evitar consumir toda la tarde en una sola fila."},
       {"hora":"17:20–18:35", "zona":"Celestial Park + Ministry al anochecer", "que":"Árboles de Luna/Cosmos y foto navideña. Si las luces de Ministry quedaron pendientes del 1-ene, hacerlas ahora y salir hacia el restaurante a más tardar 18:25."},
       {"hora":"18:35–cierre", "zona":"The Blue Dragon → Celestial Park", "que":"Host 18:45 y cena 19:00 para 8. Después, última vista de árboles iluminados, detalles de Pizza Moon y cierre tranquilo; no programar otra atracción obligatoria."}
     ],
-    "base": "Base: Universal para último día y app para operación; TouringPlans 29-oct-2026 para EPA y reporte 19-dic-2026 para los detalles por mundo."
+    "base": "Base: horarios oficiales de Universal y operación variable identificada como tal; TouringPlans 29-oct-2026 para EPA y reporte 19-dic-2026 para los detalles por mundo."
   }
 };
 
@@ -2068,13 +2083,13 @@ const ACTIVIDADES = [
     ],
     "desc": "Coaster de Donkey Kong que 'salta' los rieles (efecto visual único).",
     "minAge": 7,
-    "restr": "42\" (107 cm) · verificar",
+    "restr": "42\" (107 cm)",
     "thrill": 3,
     "dur": 3,
     "a": 0,
     "c": null,
     "note": "Incluida",
-    "tips": "Fila larga constante: monitorear en la app.",
+    "tips": "Fila larga constante: la espera de esta guía es estimada, no un dato en vivo.",
     "best": "Mediodía"
   },
   {
@@ -2110,7 +2125,7 @@ const ACTIVIDADES = [
     "a": 0,
     "c": null,
     "note": "Incluido",
-    "tips": "IMPERDIBLE para amantes de musicales. Reservar horario en la app.",
+    "tips": "IMPERDIBLE para amantes de musicales. La entrada puede requerir reserva de horario; no se considera garantizada sin esa reserva.",
     "best": "Según horario"
   },
   {
@@ -2146,7 +2161,7 @@ const ACTIVIDADES = [
     "a": 0,
     "c": null,
     "note": "Entrada EPCOT ya comprada",
-    "tips": "Consultar cola real/virtual en la app; antes de la cena solo si la espera total cabe holgadamente.",
+    "tips": "La cola puede ser standby o virtual; antes de la cena solo si la espera total cabe holgadamente. El acceso virtual no está garantizado.",
     "best": "Virtual queue"
   },
   {
@@ -2238,7 +2253,7 @@ const ACTIVIDADES = [
     "a": 0,
     "c": null,
     "note": "Incluido",
-    "tips": "Las presentaciones musicales son GRATIS e incluidas: revisar horarios en app.",
+    "tips": "Las presentaciones musicales son GRATIS e incluidas; sus horarios son variables y no se fijan en esta guía.",
     "best": "Tarde-noche"
   },
   {
@@ -2397,7 +2412,7 @@ const ACTIVIDADES = [
       "Show calle",
       "Compras"
     ],
-    "desc": "Calle temática años 50: desfile de autos clásicos los sábados (~16:00) GRATIS, tiendas y rueda.",
+    "desc": "Calle temática años 50: exposición de clásicos los sábados desde 13:00 y desfile 20:30 GRATIS para espectadores, tiendas y rueda.",
     "minAge": 3,
     "restr": null,
     "thrill": 1,
@@ -2485,7 +2500,7 @@ const ACTIVIDADES = [
   }
 ];
 
-/* v11.3 · Dirección de cada restaurante/snack (para buscar en Uber/Lyft).
+/* v11.3 · Dirección de cada restaurante/snack (para buscar en Uber).
    Claves por id de COMIDA (r##). `dir` = texto visible; `dest` = destino para Google Maps/Uber.
    Fuera de parques: dirección de calle real. Dentro de parques: parque + zona (el PIN es el parque). */
 const UBICACIONES = {
@@ -3038,13 +3053,13 @@ const COMIDA = [
     "service": "Buffet",
     "a": 19,
     "c": 12,
-    "note": "≈$19 adulto estimado · precio/horario festivo por confirmar",
+    "note": "≈$19 adulto estimado · precio/horario festivo no publicado",
     "protein": 4,
     "proteinNote": "Buffet ilimitado con carnes asadas",
     "dishes": "Buffet completo + carvery",
     "res": "Walk-in",
     "seating": "Mesas grandes",
-    "tips": "Plan alterno 1-ene: walk-in. Llamar al 5535 S Kirkman Rd para confirmar horario y precio de New Year's Day; no hay total garantizado.",
+    "tips": "Plan alterno 1-ene: walk-in. El precio y el horario festivo no están publicados; no hay total garantizado.",
     "priceVerified": false
   },
   {
@@ -3653,7 +3668,7 @@ const COMIDA = [
     "dishes": "Wagyu, sea bass, beef & broccoli, noodles, ramen",
     "res": "App/portal Universal",
     "seating": "Interior neón + terraza sobre Celestial Park",
-    "tips": "CONFIRMADA: 3-ene 19:00 para 8 · ID 639291479245311104. Revisar precio en el restaurante/app; 18% automático.",
+    "tips": "CONFIRMADA: 3-ene 19:00 para 8 · ID 639291479245311104. Menú oficial sin precios publicados; 18% automático.",
     "priceVerified": false
   },
   {
@@ -3739,7 +3754,7 @@ const SHOWS = [
     "park": "EPCOT",
     "name": "Voices of Liberty",
     "type": "Musical",
-    "times": "~12:15-17:15 cada hora (verif.)",
+    "times": "~12:15-17:15 cada hora · horario típico",
     "dur": 15,
     "arrive": "15 min",
     "seat": "SÍ · rotunda techada",
@@ -3789,7 +3804,7 @@ const SHOWS = [
     "park": "USF",
     "name": "Animal Actors on Location",
     "type": "Teatro",
-    "times": "~12:30, 14:00, 15:30 (verif.)",
+    "times": "~12:30, 14:00, 15:30 · horario típico",
     "dur": 20,
     "arrive": "15 min",
     "seat": "SÍ",
@@ -3799,7 +3814,7 @@ const SHOWS = [
     "park": "USF",
     "name": "The Blues Brothers Show",
     "type": "Calle",
-    "times": "Varias veces (verif. app)",
+    "times": "Varias veces · horario variable",
     "dur": 20,
     "arrive": "10 min",
     "seat": "No",
@@ -3821,11 +3836,11 @@ const SHOWS = [
     "park": "USF",
     "name": "Celestina Warbeck and the Banshees · Navidad",
     "type": "Calle/Musical",
-    "times": "Funciones durante el día · repertorio navideño hasta 3-ene; hora exacta en app",
+    "times": "Funciones durante el día · repertorio navideño hasta 3-ene; hora exacta variable",
     "dur": 20,
     "arrive": "10-15 min",
     "seat": "No",
-    "note": "Diagon Alley: elegir la primera función compatible después de Mythos; no cruzar USF solo por una hora no confirmada.",
+    "note": "Diagon Alley: elegir la primera función compatible después de Mythos; no cruzar USF por una hora que esta guía no fija.",
     "validFrom": "2026-11-14",
     "validTo": "2027-01-03"
   },
@@ -3845,7 +3860,7 @@ const SHOWS = [
     "park": "IoA",
     "name": "Frog Choir + Triwizard Spirit Rally",
     "type": "Calle/Musical",
-    "times": "Varias veces (verif. app)",
+    "times": "Varias veces · horario variable",
     "dur": 15,
     "arrive": "10 min",
     "seat": "No",
@@ -3855,7 +3870,7 @@ const SHOWS = [
     "park": "IoA",
     "name": "The Magic of Christmas at Hogwarts Castle",
     "type": "Nocturno",
-    "times": "Desde anochecer hasta cierre · suele repetirse ≈cada 20 min · hasta 3-ene; app manda",
+    "times": "Desde anochecer hasta cierre · suele repetirse ≈cada 20 min · hasta 3-ene; horario variable",
     "dur": 0,
     "arrive": "15 min antes del anochecer",
     "seat": "No",
@@ -3867,7 +3882,7 @@ const SHOWS = [
     "park": "IoA",
     "name": "Oh! The Stories You'll Hear!",
     "type": "Teatro/Musical",
-    "times": "Varias veces (verif. app)",
+    "times": "Varias veces · horario variable",
     "dur": 15,
     "arrive": "10 min",
     "seat": "SÍ",
@@ -3877,7 +3892,7 @@ const SHOWS = [
     "park": "Epic",
     "name": "Le Cirque Arcanus",
     "type": "Teatro",
-    "times": "Funciones programadas (app)",
+    "times": "Funciones de horario variable publicadas por Universal",
     "dur": 30,
     "arrive": "30 min",
     "seat": "SÍ · teatro",
@@ -3887,7 +3902,7 @@ const SHOWS = [
     "park": "Epic",
     "name": "The Untrainable Dragon",
     "type": "Teatro",
-    "times": "Funciones programadas (app)",
+    "times": "Funciones de horario variable publicadas por Universal",
     "dur": 25,
     "arrive": "30 min",
     "seat": "SÍ · teatro",
@@ -3919,7 +3934,7 @@ const SHOWS = [
     "park": "SeaWorld",
     "name": "Orca Encounter",
     "type": "Teatro",
-    "times": "~12:00, 15:30 (verif.)",
+    "times": "~12:00, 15:30 · horario típico",
     "dur": 25,
     "arrive": "20 min",
     "seat": "SÍ · anfiteatro",
@@ -3929,7 +3944,7 @@ const SHOWS = [
     "park": "SeaWorld",
     "name": "Sea Lion & Otter: Flippers, Facts & Fun",
     "type": "Teatro",
-    "times": "Consultar calendario diario",
+    "times": "Horario variable publicado por SeaWorld",
     "dur": 25,
     "arrive": "20 min",
     "seat": "SÍ · anfiteatro",
@@ -3949,7 +3964,7 @@ const SHOWS = [
     "park": "EPCOT",
     "name": "Sergio (Italia) + música de pabellones",
     "type": "Calle",
-    "times": "Según app",
+    "times": "Horario variable",
     "dur": 20,
     "arrive": "10 min",
     "seat": "No",
@@ -3977,11 +3992,48 @@ const SHOWS = [
   }
 ];
 
+const EVENTOS_ORLANDO = [
+  {
+    "id":"old-town-2027-01-09",
+    "date":"2027-01-09",
+    "dateLabel":"Sábado 9 de enero",
+    "icon":"🚗",
+    "name":"Saturday Night Classic Car Show & Cruise · Old Town Kissimmee",
+    "type":"Desfile de autos clásicos",
+    "time":"Exposición desde 13:00 · desfile 20:30",
+    "place":"Old Town Kissimmee",
+    "address":"5770 W Irlo Bronson Memorial Hwy, Kissimmee, FL 34746",
+    "price":"GRATIS para espectadores · comida y atracciones aparte",
+    "family":"Programa semanal para todas las edades",
+    "fit":"RECOMENDADO · encaja con el plan ya elegido",
+    "note":"Llegada 16:00, paseo por la exposición y cena flexible; el desfile comienza 20:30. Vehículos anteriores a 1985; el evento semanal oficial no publica una excepción para esta fecha.",
+    "url":"https://www.myoldtownusa.com/car-shows-events",
+    "recommended":true
+  },
+  {
+    "id":"magic-clippers-2027-01-05",
+    "date":"2027-01-05",
+    "dateLabel":"Martes 5 de enero",
+    "icon":"🏀",
+    "name":"Orlando Magic vs. Los Angeles Clippers",
+    "type":"NBA · baloncesto en vivo",
+    "time":"19:00 · puertas 18:00",
+    "place":"Kia Center",
+    "address":"400 W Church St, Orlando, FL 32801",
+    "price":"Entradas a la venta · no incluidas en el presupuesto",
+    "family":"Alternativa de noche para las niñas y adultos",
+    "fit":"OPCIÓN · sustituye la vuelta opcional a IoA, no se suma",
+    "note":"Evento verificado y a la venta. No hay entradas compradas ni reservadas en la guía. El traslado sería Dockside↔Kia Center en 2 Uber.",
+    "url":"https://www.kiacenter.com/events/detail/orlando-magic-vs-los-angeles-clippers-010527",
+    "recommended":false
+  }
+];
+
 const COMPRAS = [
   {
     "name": "Orlando Vineland Premium Outlets",
     "zone": "Cerca de Disney (20 min de Springs)",
-    "horas": "Lun-Sáb 10:00-21:00 · Dom 10:00-19:00 · 1 ene puede abrir ~11:00 (verificar)",
+    "horas": "Lun-Sáb 10:00-21:00 · Dom 10:00-19:00 · horario especial 1-ene no publicado",
     "tam": "160 tiendas",
     "key": "Disney Character Warehouse AQUÍ: merch oficial de parques con 30-70% dcto. Ir APENAS ABRE.",
     "tiendas": "Disney Character Warehouse, Nike, Adidas, Coach, Kate Spade, Lululemon, Columbia",
@@ -3990,7 +4042,7 @@ const COMPRAS = [
   {
     "name": "Orlando International Premium Outlets",
     "zone": "International Drive",
-    "horas": "Lun-Sáb 10:00-21:00 · Dom 10:00-19:00 · 31 dic puede cerrar ~18:00 (verificar)",
+    "horas": "Lun-Sáb 10:00-21:00 · Dom 10:00-19:00 · horario especial 31-dic no publicado",
     "tam": "180 tiendas (el más grande de Florida)",
     "key": "El más grande: Nike Factory gigante, Coach, Michael Kors, Polo, Saks Off 5th.",
     "tiendas": "Nike, Coach, Michael Kors, Polo Ralph Lauren, Hugo Boss, Saks Off 5th",
@@ -4016,8 +4068,8 @@ const COMPRAS_CERCANAS = [
     "name": "Walmart Supercenter · Turkey Lake",
     "dir": "8990 Turkey Lake Rd, Orlando, FL 32819",
     "dist": "≈2,5 mi · 12 min en coche por W Sand Lake Rd",
-    "horas": "Abierto hasta 0:00 · horario festivo por confirmar el 31-dic/1-ene",
-    "aviso": "Supercenter con despensa, farmacia y óptica; confirmar hora de apertura del 1-ene en la tienda",
+    "horas": "Horario regular hasta 0:00 · horario especial 31-dic/1-ene no publicado",
+    "aviso": "Supercenter con despensa, farmacia y óptica; horario especial del 1-ene no publicado",
     "tel": "(407) 351-2229",
     "nota": "El supermercado completo más cercano al hotel (tienda 8101 S John Young Pkwy es 2.ª opción).",
     "url": "https://www.walmart.com/store/finder"
@@ -4026,7 +4078,7 @@ const COMPRAS_CERCANAS = [
     "name": "Target · Millenia Plaza",
     "dir": "4750 Millenia Plaza Way, Orlando, FL 32839",
     "dist": "≈3,9 mi · 15 min en coche por I-4 E",
-    "horas": "Dom–Sáb hasta 23:00 · festivos reducidos (verificar 1 ene)",
+    "horas": "Dom–Sáb hasta 23:00 · horario especial del 1-ene no publicado",
     "aviso": "Próximo a Apple Millenia (4200 Conroy Rd): misma parada",
     "tel": "(407) 541-0019",
     "nota": "Opción super/objetivo más cercana al hotel sin ir hasta Disney.",
@@ -4037,7 +4089,7 @@ const COMPRAS_CERCANAS = [
     "dir": "8001 S Orange Blossom Trail, Suite 1420B, Orlando, FL 32809",
     "dist": "≈5,3 mi · 19 min en coche",
     "horas": "Dom 11:00–20:00 · Lun–Jue 10:00–20:00 · Vie–Sáb 10:00–21:00 (puede variar festivos)",
-    "aviso": "Confirmar holiday hours en primark.com antes del 1-ene",
+    "aviso": "Horario especial del 1-ene no publicado en la ficha consultada",
     "tel": "(321) 241-9058",
     "nota": "También hay Primark en Vineland Outlets (8249 Vineland Ave) si se hace la salida del 5-ene.",
     "url": "https://www.primark.com/us/en/stores/fl/orlando/florida-mall"
@@ -4047,7 +4099,7 @@ const COMPRAS_CERCANAS = [
     "dir": "8959 International Dr, Orlando, FL 32819",
     "dist": "≈2,2 mi · 9 min en coche · a pie ≈43 min",
     "horas": "Abierto 24 h (farmacia con horario propio)",
-    "aviso": "Farmacia dentro del complejo Pointe Orlando; verificar farmacia de turno en 1-ene",
+    "aviso": "Farmacia dentro del complejo Pointe Orlando; horario de farmacia del 1-ene no publicado",
     "tel": "(407) 345-0473",
     "nota": "Farmacia/viaje 24 h más cercana; alternativas: 6201 International Dr y 9650 Universal Blvd.",
     "url": "https://www.walgreens.com/storelocator"
@@ -4078,12 +4130,12 @@ const SHOPPING_DIAS = [
   {
     "fecha": "5 ene",
     "nivel": "🛍️ Día elegido",
-    "nota": "Vineland + International; verificar clima y ofertas por tienda. Intercambiar con 6-ene si la lluvia se confirma."
+    "nota": "Vineland + International; pronóstico 28-dic 7,8 mm/21%. Compras bajo techo y Bigfire 6-ene protegido; sin intercambio automático."
   },
   {
     "fecha": "9 ene",
     "nivel": "✅ Opcional",
-    "nota": "Solo compras pendientes; cierre Universal 19:00 y Old Town sujeto a confirmación."
+    "nota": "Solo compras pendientes; cierre Universal 19:00. Old Town: exposición 13:00 y desfile 20:30."
   }
 ];
 
@@ -4241,7 +4293,7 @@ const NYE = {
     ],
     [
       "14:00",
-      "Salida estimada hacia Dockside en 2 Uber XL/taxi."
+      "Salida hacia Dockside en 2 Uber XL."
     ],
     [
       "14:35",
@@ -4285,7 +4337,7 @@ const NYE = {
     ],
     [
       "00:30",
-      "Seguir dentro para fiestas hasta 1:00; comparar Uber/Lyft/taxi sin sumarse de inmediato a la avalancha de salida."
+      "Seguir dentro para fiestas hasta 1:00; pedir 2 Uber sin sumarse de inmediato a la avalancha de salida."
     ],
     [
       "1:00",
@@ -4296,7 +4348,7 @@ const NYE = {
     "16:30": {
       "h": 16.5,
       "dec": [
-        "Pedir 2 vehículos 16:15; si no llegan a tiempo, usar la fila oficial de taxi del hotel."
+        "Pedir 2 Uber 16:15 con margen; recogida únicamente en el punto de Uber del hotel."
       ]
     },
     "17:00": {
@@ -4389,7 +4441,7 @@ const NYE = {
     "00:30": {
       "h": 24.5,
       "dec": [
-        "Aprovechar las fiestas hasta el cierre; comparar Uber/Lyft mientras baja la salida y caminar al punto oficial solo cuando la app lo indique."
+        "Aprovechar las fiestas hasta el cierre; pedir 2 Uber al punto oficial de recogida y esperar dentro mientras baja la salida."
       ]
     }
   },
@@ -4401,7 +4453,7 @@ const NYE = {
   ],
   "tips": [
     "No salir de EPCOT por cierre de capacidad: la reserva de cena no garantiza reingreso.",
-    "Pronóstico 27-dic: mínima diaria 9,7°C; consultar sensación térmica antes de decidir guantes/hand warmers.",
+    "Pronóstico 28-dic: mínima diaria 7,8°C; capas ligeras y cortaviento para la espera nocturna.",
     "Dos confirmaciones de cena guardadas en dos teléfonos y también offline.",
     "Punto de encuentro fijo y batería externa para cada subgrupo.",
     "NYE es ambiente, no recuento de atracciones: máximo 3–4 fiestas en una ruta; quedarse dentro hasta 00:45–1:00 ayuda a evitar la primera avalancha."
@@ -4410,8 +4462,8 @@ const NYE = {
 
 const CLAVES = [
   {
-    "t": "🗓️ Actualización 27-dic",
-    "d": "Horarios Universal y EPCOT NYE, eventos, cierres, menús principales, promociones y pronóstico revisados. Los precios Epic no publicados y la afluencia son estimaciones; consulta las fuentes enlazadas abajo."
+    "t": "🗓️ Actualización 28-dic",
+    "d": "Actualización editorial 28-dic: horarios, eventos, reservas, transporte y pronóstico revisados. Los datos no publicados se identifican como tales; afluencia y esperas son estimaciones."
   },
   {
     "t": "💵 Regla de precios del grupo",
@@ -4419,11 +4471,11 @@ const CLAVES = [
   },
   {
     "t": "🔒 Reservas activas",
-    "d": "31-dic La Crêperie 18:10/18:20 (2×4) · 2-ene Mythos 13:00×8 y The Palm 20:00×8 · 3-ene Blue Dragon 19:00×8 · 6-ene Bigfire 20:00×7. No hay otra reserva cargada en el plan."
+    "d": "6 confirmaciones en 5 comidas: La Crêperie 31-dic 18:10/18:20 (2×4) · Mythos 2-ene 13:00×8 · The Palm 2-ene 20:00×8 · Blue Dragon 3-ene 19:00×8 · Bigfire 6-ene 20:00×7. Verde = ya reservado, no reservar de nuevo."
   },
   {
     "t": "🎟️ Entradas y pase",
-    "d": "EPCOT 31-dic comprado para 8 + pase Universal pagado. Confirmar park-to-park. Si es Annual/Seasonal Pass, Epic exige reserva desde 4-ene-2027 (máximo 2 activas y sujeto a disponibilidad/blockouts); un boleto multifecha se rige por sus propias condiciones."
+    "d": "EPCOT 31-dic comprado para 8 + pase Universal pagado. El producto exacto del pase no está visible en la guía: para Annual/Seasonal, Epic exige reserva desde 4-ene-2027; un boleto multifecha se rige por sus propias condiciones. La opción Epic solo aplica cuando la entrada lo permite."
   },
   {
     "t": "📸 Memory Maker confirmado",
@@ -4431,7 +4483,7 @@ const CLAVES = [
   },
   {
     "t": "⚡ EPA confirmado",
-    "d": "IoA: 8:00–9:00 durante el viaje. Epic: 8:00 el 1–2 ene y 9:00 desde el 3-ene. USF no aparece con EPA en el calendario consultado. Revisar atracciones participantes en app."
+    "d": "IoA: 8:00–9:00 durante el viaje. Epic: 8:00 el 1–2 ene y 9:00 desde el 3-ene. USF no aparece con EPA en el calendario consultado. La lista de atracciones participantes es variable y no se presenta como garantizada."
   },
   {
     "t": "🚧 Cierres del viaje",
@@ -4447,19 +4499,19 @@ const CLAVES = [
   },
   {
     "t": "🚕 Transporte sin auto",
-    "d": "Shuttle Universal según horarios del hotel; Uber/Lyft/taxi para Disney, outlets y MCO. Mears Connect compartido NO sirve Dockside; Mears Luxe requiere cotización privada. No afirmar que hay shuttle hotel↔EPCOT."
+    "d": "Solo dos sistemas: buses incluidos de Universal para sus parques y Uber para MCO, Disney, restaurantes, eventos y compras. Recorridos a pie únicamente dentro de parques y complejos; no se usan otros medios."
   },
   {
     "t": "🌡️ Clima fechado",
-    "d": "Open-Meteo 27-dic: NYE 20,9/9,7°C y 11% lluvia. El 5-ene tiene salida de 36,3 mm con solo 18% de probabilidad: revalidar antes de intercambiar con el 6-ene. Ocupación y esperas siguen siendo modelos, no datos en vivo."
+    "d": "Open-Meteo 28-dic: NYE 18,5/7,8°C y 1% lluvia · 5-ene 7,8 mm/21% · 8-ene 7,8 mm/48%. Es pronóstico, no observación en vivo. Ocupación y esperas también son modelos."
   },
   {
     "t": "🛍️ Compras",
-    "d": "El 5-ene sigue siendo el día elegido, pero los porcentajes de liquidación no son garantía. Consultar ofertas por tienda en SIMON+/Premium Outlets; no asumir acumulación de cupones con clearance."
+    "d": "El 5-ene sigue siendo el día elegido. Los porcentajes de liquidación son orientativos, no garantía; no se asume acumulación de cupones con clearance."
   },
   {
     "t": "📱 Antes de salir",
-    "d": "My Disney Experience y Universal con entradas/pases cargados; capturas offline de hotel, vuelos y las 5 reservas; Uber y Lyft instaladas; radar del clima. Verificar disponibilidad Epic antes de votarlo el 7 o 10 ene."
+    "d": "Documentos y confirmaciones guardados offline; Uber activado para traslados externos y buses incluidos de Universal para sus parques. Las entradas Epic se rigen por la condición ya indicada, sin tareas editoriales pendientes."
   }
 ];
 
@@ -4470,16 +4522,12 @@ const VIAJE = {
 
 const VENCIMIENTOS = [
   {
-    "f": "2026-12-28",
-    "label": "URGENTE: identificar tipo de pase Universal y, si es Annual/Seasonal, reservar Epic para 7-ene y posible 10-ene; comparar tarifa Dockside con oferta 25% sin cancelar antes de confirmar."
-  },
-  {
     "f": "2026-12-29",
-    "label": "Reconfirmar en las apps todas las reservas activas y guardar capturas; reservar cena Disney Springs 4-ene y despedida 10-ene solo si se mantienen."
+    "label": "Guardar documentos y confirmaciones offline. Disney Springs 4-ene y despedida 10-ene permanecen explícitamente sin reserva asignada; no se muestran como confirmadas."
   },
   {
     "f": "2026-12-30",
-    "label": "Check-in del vuelo + clima + horarios oficiales; guardar en app Universal las funciones 2/3-ene de Grinchmas, Macy's, Celestina, Frog Choir y Hogwarts; confirmar Mr. & Mrs. Crab y transporte MCO→Dockside."
+    "label": "Check-in del vuelo cuando abra la aerolínea; capas para NYE 18,5/7,8°C y 2 Uber XL para MCO→Dockside. Horarios y eventos ya quedan guardados en esta guía offline."
   },
   {
     "f": "2026-12-31",
@@ -4495,11 +4543,11 @@ const VENCIMIENTOS = [
   },
   {
     "f": "2027-01-03",
-    "label": "Epic fila shuttle ≈7:15/EPA 9:00 · último día Holidays: Nintendo→Snoggletog Berk→Celestial/Ministry · Blue Dragon 19:00×8 (host 18:45)."
+    "label": "Epic fila bus incluido de Universal ≈7:15/EPA 9:00 · último día Holidays: Nintendo→Snoggletog Berk→Celestial/Ministry · Blue Dragon 19:00×8 (host 18:45)."
   },
   {
     "f": "2027-01-05",
-    "label": "Revalidar lluvia: si se confirma, intercambiar compras con parques del 6-ene conservando Bigfire 6-ene 20:00."
+    "label": "Pronóstico 28-dic: 22,7/17°C, 7,8 mm y 21%. Plan B de compras bajo techo; Bigfire 6-ene 20:00 permanece protegido."
   },
   {
     "f": "2027-01-06",
@@ -4507,7 +4555,7 @@ const VENCIMIENTOS = [
   },
   {
     "f": "2027-01-10",
-    "label": "Check-in vuelo de regreso + confirmar Epic si se vota + maletas y transporte MCO para el 11-ene."
+    "label": "Check-in del vuelo de regreso + maletas + 2 Uber XL para MCO el 11-ene. La opción Epic depende de las condiciones de entrada indicadas en Claves."
   },
   {
     "f": "2027-02-14",
@@ -4566,48 +4614,13 @@ const PREVIAJE = [
       },
       {
         "id": "photo-link",
-        "t": "Preparar MagicMobile/MagicBand o tarjeta de entrada; Ivan puede escanear por el grupo. Revisar que Familiares y Amigos compartan fotos y llevar batería",
+        "t": "Preparar MagicMobile/MagicBand o tarjeta de entrada; Ivan puede escanear por el grupo. El uso compartido depende del vínculo Familiares y Amigos; llevar batería",
         "w": "30 dic"
       },
       {
         "id": "photo-download",
         "t": "Descargar y respaldar PhotoPass antes de 45 días por foto; las del 31-dic vencen aproximadamente el 14-feb-2027",
         "w": "14 feb"
-      }
-    ]
-  },
-  {
-    "sec": "⚡ Acciones urgentes de actualización",
-    "items": [
-      {
-        "id": "ver-pase",
-        "t": "Identificar producto exacto del pase Universal y confirmar park-to-park/vigencia",
-        "w": "28 dic"
-      },
-      {
-        "id": "ver-epic-reserve",
-        "t": "Si es Annual/Seasonal: reservar Epic 7-ene y posible 10-ene; revisar blockouts y límite de 2 activas",
-        "w": "28 dic"
-      },
-      {
-        "id": "promo-dockside",
-        "t": "Comparar reserva Dockside con 25% promocional 5+ noches desde 3-ene; no cancelar antes de confirmar nueva tarifa",
-        "w": "28 dic"
-      },
-      {
-        "id": "ver-golden",
-        "t": "Llamar a Mr. & Mrs. Crab Kirkman (3875 S Kirkman Rd, 407-751-4900): horario y precios de New Year's Day para 8; alternativa Golden Corral",
-        "w": "30 dic"
-      },
-      {
-        "id": "ver-clima",
-        "t": "Actualizar pronóstico y radar; decidir si compras 5-ene se intercambia con parques 6-ene",
-        "w": "3 ene"
-      },
-      {
-        "id": "ver-epa",
-        "t": "Revisar cada noche parque y atracciones participantes de EPA; horarios ya cargados como referencia",
-        "w": "en el viaje"
       }
     ]
   },
@@ -4636,7 +4649,7 @@ const PREVIAJE = [
       },
       {
         "id": "doc-transport",
-        "t": "Uber y Lyft activadas; Mears Connect compartido descartado porque no sirve Dockside",
+        "t": "Uber activado con método de pago; buses incluidos de Universal para sus parques",
         "w": ""
       }
     ]
@@ -4707,7 +4720,7 @@ const MAPAS = [
   {
     "name": "SeaWorld Orlando",
     "url": "https://seaworld.com/orlando/park-info/park-map/",
-    "note": "Mapa oficial del parque (opción extra con shuttle gratis desde el hotel)"
+    "note": "Mapa oficial del parque (opción extra con bus incluido de Universal gratis desde el hotel)"
   }
 ];
 
@@ -4763,7 +4776,7 @@ const PRESUPUESTO = [
     "items": [
       {
         "id": "p-uber-disney",
-        "label": "Uber/Lyft: NYE EPCOT + Disney Springs",
+        "label": "Uber: NYE EPCOT + Disney Springs",
         "amt": 220,
         "note": "Incluye margen de demanda NYE; ajustar a tarifas reales."
       },
@@ -4771,7 +4784,7 @@ const PRESUPUESTO = [
         "id": "p-uber-extra",
         "label": "MCO + outlets + Old Town opcional + buffer",
         "amt": 260,
-        "note": "Sin Mears Connect compartido: no sirve Dockside. Old Town solo si se confirma evento."
+        "note": "Traslados externos previstos para 2 Uber. Old Town: desfile oficial 9-ene 20:30."
       }
     ]
   },
@@ -4845,12 +4858,12 @@ const AHORRO = [
     "items": [
       {
         "id": "sv-epa",
-        "prog": "EPA y shuttles de Dockside",
+        "prog": "EPA y buses incluidos de Universal de Dockside",
         "costo": "Incluido con hotel y entrada válida",
         "save": 0,
         "included": true,
         "url": "https://www.universalorlando.com/web/en/us/early-park-admission",
-        "d": "Horarios EPA ya cargados. Annual/Seasonal Pass puede exigir reserva Epic desde 4-ene; revisar condiciones antes de usar el beneficio."
+        "d": "Horarios EPA cargados con fecha de consulta. Annual/Seasonal Pass puede exigir reserva Epic desde 4-ene; el beneficio solo se usa cuando la entrada/reserva lo permite."
       },
       {
         "id": "sv-freestyle",
@@ -4866,7 +4879,7 @@ const AHORRO = [
         "costo": "Registro según programa",
         "save": 0,
         "url": "https://www.premiumoutlets.com/orlando-vineland/deals",
-        "d": "Revisar ofertas por tienda para el 5-ene. No contabilizar 10–25% ni acumulación con clearance sin términos de cada comercio."
+        "d": "Descuentos por tienda no garantizados. No se contabilizan 10–25% ni acumulación con clearance sin términos publicados por cada comercio."
       },
       {
         "id": "sv-publix",
@@ -4898,12 +4911,12 @@ const AHORRO = [
         "costo": "Desde $7.55 · camarón ½ lb $12.95",
         "save": 0,
         "url": "https://mmcseafood.com/menu/",
-        "d": "Lun–Vie 12:00–15:00; no disponible en holidays ni special events. Aplica 4-ene; el 6-ene (Mié) solo si el local no lo marca como holiday/evento — confirmar al llegar o por (407) 751-4900."
+        "d": "Lun–Vie 12:00–15:00; no disponible en holidays ni special events. Aplica dentro de la regla regular; no se da por válido en una fecha festiva sin publicación específica."
       },
       {
         "id": "sv-ftf",
         "prog": "Tarjeta 0% comisión internacional",
-        "costo": "Verificar con el banco",
+        "costo": "Según la comisión del banco emisor",
         "save": 0,
         "included": true,
         "url": "",
@@ -4915,7 +4928,6 @@ const AHORRO = [
 
 /* MAPA_URLS: mapa oficial de restaurantes sin página propia (fuente: página oficial del restaurante) */
 const MAPA_URLS = {
-  "r122": "https://disneyworld.disney.go.com/dining/epcot/creperie-de-paris/"
 };
 /* MENU_URLS: enlace directo al menú de los 6 locales con reserva confirmada en el viaje
    (v11.4.1). Verificado 27-dic-2026 en navegador. */
@@ -4937,11 +4949,19 @@ const KIDS_URLS = {
   "r47":  "https://www.universalorlando.com/web/en/us/things-to-do/dining/toothsome-chocolate-emporium-and-savory-feast-kitchen/kids-menu.html",
   "r48":  "https://www.universalorlando.com/web/en/us/things-to-do/dining/vivo-italian-kitchen/kids-menu.html"
 };
+/* v12.0 · Fuente única de estado visual: 5 servicios / 6 confirmaciones.
+   Estos datos replican reservas-vigentes.json para que el PWA y el HTML único
+   puedan mostrar el estado sin red. No se crean enlaces de reserva para estos IDs. */
+const RESERVAS_CONFIRMADAS = {
+  "r122": {"date":"31 dic 2026","time":"18:10 y 18:20","people":"8 · dos mesas de 4","arrival":"Host stand 17:55","confirmations":"Ivan #356305081685 · Lina #356305087171","count":2},
+  "r3": {"date":"2 ene 2027","time":"13:00","people":"8","arrival":"Llegada 12:50","confirmations":"ID 639283096121236992","count":1},
+  "r114": {"date":"2 ene 2027","time":"20:00","people":"8","arrival":"Llegada 19:45","confirmations":"OpenTable #2110135415","count":1},
+  "r111": {"date":"3 ene 2027","time":"19:00","people":"8","arrival":"Llegada 18:45","confirmations":"ID 639291479245311104","count":1},
+  "r9": {"date":"6 ene 2027","time":"20:00","people":"7","arrival":"Salida hacia CityWalk 19:35","confirmations":"ID 639283093226406400","count":1}
+};
+
 const RES_URLS = {
-  "r122": "https://disneyworld.disney.go.com/dining/epcot/creperie-de-paris/",
-  "r3": "https://www.universalorlando.com/web/en/us/things-to-do/dining/mythos-restaurant/menu.html",
   "r6": "https://www.universalorlando.com/web/en/us/things-to-do/dining/toadstool-cafe",
-  "r9": "https://www.universalorlando.com/web/en/us/things-to-do/dining/bigfire/menu.html",
   "r10": "https://www.universalorlando.com/web/en/us/things-to-do/dining/nbc-sports-grill-brew/menu.html",
   "r11": "https://www.universalorlando.com/web/en/us/things-to-do/dining/antojitos-authentic-mexican-food/menu.html",
   "r12": "https://www.universalorlando.com/web/en/us/things-to-do/dining/the-cowfish/menu.html",
@@ -4953,8 +4973,6 @@ const RES_URLS = {
   "r36": "https://disneyworld.disney.go.com/dining/disney-springs/morimoto-asia/",
   "r37": "https://disneyworld.disney.go.com/dining/disney-springs/wine-bar-george/",
   "r38": "https://disneyworld.disney.go.com/dining/disney-springs/jaleo/",
-  "r111": "https://www.universalorlando.com/web/en/us/things-to-do/dining/the-blue-dragon-pan-asian-restaurant/menu.html",
-  "r114": "https://www.universalorlando.com/web/en/us/things-to-do/dining/the-palm/dinner-menu.html",
   "r42": "https://mmcseafood.com/orlando/"
 };
 
@@ -4965,7 +4983,7 @@ const PERFILES = [
     "dias": "Todo el viaje · 7 personas; 8 con el abuelo 31-dic → 3-ene",
     "pts": [
       "Pagan tarifa adulta en este plan.",
-      "Revisar estatura e intensidad: VelociCoaster/Hulk no se prometen solo por altura.",
+      "La estatura e intensidad se evalúan por persona: VelociCoaster/Hulk no se prometen solo por altura.",
       "Butterbeer $9.99 y Great Feast $74.99 para 4 como referencias actuales.",
       "Desayuno rápido preparado para EPA 8:00."
     ]
@@ -4989,7 +5007,7 @@ const PERFILES = [
       "Rotación para rides y acompañamiento del abuelo.",
       "Cada reserva activa guardada en dos teléfonos.",
       "Mythos/Bigfire/Blue Dragon: 18% automático para 6+ al calcular la cuenta.",
-      "Revisar pase y reservas Epic antes de cambiar días."
+      "El plan protege las reservas existentes; Epic depende de las condiciones de entrada y, cuando aplica, de una reserva válida."
     ]
   },
   {
@@ -4998,7 +5016,7 @@ const PERFILES = [
     "dias": "8 personas: 31-dic → 3-ene",
     "pts": [
       "Pausas sentadas: Grinchmas 10:15, Mythos, shows Epic y cenas confirmadas.",
-      "NYE: mínima diaria 9,7°C según modelo 27-dic; decidir capas con pronóstico actualizado.",
+      "NYE: mínima diaria 7,8°C según modelo 28-dic; capas ligeras y cortaviento para el abuelo.",
       "Movilidad: cotizar ECV/silla directamente con proveedor; no hay precio de alquiler verificado en esta actualización.",
       "Ritmo: pausa sentada al menos cada 2 h y desayuno rápido preparado para EPA."
     ]
@@ -5104,7 +5122,7 @@ const COMIDA_DIA = {
 /* HOTEL_INFO (v11.6): ficha del hotel para la pestaña 🏨 Hotel.
    Verificado 27-dic-2026 en Loews Hotels (operador oficial del hotel) y Universal Orlando
    (páginas de Pier 8 Market y Starbucks) + Orlando Informer (fuente secundaria) para horas,
-   shuttle y Coca-Cola Freestyle. Loews advierte que los horarios de los outlets pueden cambiar
+   bus incluido de Universal y Coca-Cola Freestyle. Loews advierte que los horarios de los outlets pueden cambiar
    sin aviso: revalidar en recepción al llegar. */
 const HOTEL_INFO = {
   "nombre": "Universal's Endless Summer Resort – Dockside Inn & Suites",
@@ -5119,12 +5137,11 @@ const HOTEL_INFO = {
   "habitaciones": "2,050 habitaciones · incl. 1,059 suites de 2 dormitorios (hasta 6 personas)",
   "hermano": "Surfside Inn and Suites (7000 Universal Blvd), justo al lado y de la misma categoría Value",
   "piscinas": "2 piscinas resort-style con pool bars, splash pad infantil y camastros",
-  "horasNota": "La web oficial de Universal muestra en cada outlet \"Hours → Download Mobile App\": los horarios del día solo están en la app de Universal Orlando, y Loews pide consultarlos en recepción. Confirmar al llegar.",
+  "horasNota": "Los horarios diarios de los outlets no están publicados en la web del operador. Esta guía muestra referencias fechadas y deja lo no publicado explícitamente como tal; no inventa horarios.",
   "notas": [
     "Categoría Value Inn & Suites: los huéspedes de Dockside/Surfside NO pueden usar las piscinas de los hoteles Prime Value ni Signature (Loews).",
     "No se admiten mascotas · todas las habitaciones son libres de humo.",
     "3.er adulto en la habitación: $15 por adulto extra por noche.",
-    "Self-parking $28 + impuesto por vehículo/noche (no aplica: el viaje es sin auto).",
     "Correo y paquetes en Luggage Storage: $5 por paquete; no aceptan comestibles ni perecederos.",
     "Early Park Admission: hasta 1 hora antes de la apertura con llave del hotel + boleto válido (atracciones selectas; parque y horario según Universal).",
     "Cunas/Pack 'n Play gratis a pedido (Loews + Universal).",
@@ -5135,7 +5152,7 @@ const HOTEL_INFO = {
       "name": "Pier 8 Market",
       "tipo": "Food court · 5 estaciones",
       "donde": "Junto al lobby, planta principal",
-      "horas": "Desayuno 7:00–11:30 AM · Comida y cena 11:30 AM–11:00 PM · Grab & Go 7:00 AM–11:00 PM (horas publicadas por Orlando Informer: confirmar en el hotel)",
+      "horas": "Desayuno 7:00–11:30 AM · Comida y cena 11:30 AM–11:00 PM · Grab & Go 7:00 AM–11:00 PM (referencia Orlando Informer, consulta 27-dic)",
       "que": "Harbor Grille (desayunos, sándwiches), Pier Point Pizza (pizza y flatbreads), Chicken & Waffles, bowls y ensaladas con barra de ensaladas self-service, y postres. Zona Grab & Go con sándwiches, snacks y bebidas.",
       "precio": "≈$8 menús infantiles · $11–15.50 platos · bucket Chicken & Waffles 8 piezas $27.50 · pizza pepperoni $14.50 (precios IO)",
       "tip": "La opción más barata del resort: 5 estaciones para elegir con el grupo. No acepta reservas.",
@@ -5146,7 +5163,7 @@ const HOTEL_INFO = {
       "name": "Starbucks®",
       "tipo": "Café",
       "donde": "Lobby del hotel",
-      "horas": "No publicadas — confirmar en el hotel",
+      "horas": "No publicadas por el operador",
       "que": "Cafés, tés y snacks (Universal oficial); repostería, sándwiches y smoothies (Loews).",
       "precio": "Precios de Starbucks (no del hotel)",
       "tip": "Si el día arranca con Early Park Admission, el café del lobby puede abrir más tarde: el de los parques abre con el parque.",
@@ -5156,7 +5173,7 @@ const HOTEL_INFO = {
       "name": "Sunset Lounge",
       "tipo": "Lobby bar",
       "donde": "Nivel del lobby",
-      "horas": "Abierto a diario (horario no publicado — confirmar en el hotel)",
+      "horas": "Abierto a diario · horario no publicado por el operador",
       "que": "Cócteles y cerveza artesanal (Universal oficial); solo bebidas, sin platos (Orlando Informer).",
       "tip": "Un trago tranquilo al volver: queda de paso a los elevadores de las habitaciones.",
       "fuente": "Loews (oficial) + Orlando Informer"
@@ -5165,7 +5182,7 @@ const HOTEL_INFO = {
       "name": "Oasis Beach Bar",
       "tipo": "Pool bar",
       "donde": "Junto a la piscina",
-      "horas": "Horario no publicado — confirmar en el hotel",
+      "horas": "Horario no publicado por el operador",
       "que": "Bebidas congeladas, cócteles, vino y cerveza (Universal oficial); smoothies según Loews.",
       "tip": "Solo bebidas (21+ con ID): para el rato de piscina de las niñas, llevar agua/snack del cuarto.",
       "fuente": "Loews (oficial)"
@@ -5174,45 +5191,44 @@ const HOTEL_INFO = {
       "name": "The Wave Maker's Pool Bar",
       "tipo": "Pool bar (2.ª piscina)",
       "donde": "Área de piscinas",
-      "horas": "Horario no publicado — confirmar en el hotel",
+      "horas": "Horario no publicado por el operador",
       "que": "Cócteles de autor, bebidas congeladas, vino, cerveza y smoothies (Universal oficial).",
       "tel": "(407) 503-3463",
-      "tip": "Universal lo publica junto a Oasis Beach Bar: son los dos pool bars del hotel (21+ con ID). Confirmar cuál está abierto al llegar.",
+      "tip": "Universal lo publica junto a Oasis Beach Bar: son los dos pool bars del hotel (21+ con ID). La operación simultánea de ambos no está publicada.",
       "fuente": "Universal (oficial) + Orlando Informer"
     },
     {
       "name": "Pizza delivery a la habitación",
       "tipo": "Entrega a la habitación",
       "donde": "Se pide desde la habitación y lo llevan a la puerta",
-      "horas": "Horario no publicado — confirmar en el hotel",
+      "horas": "Horario no publicado por el operador",
       "que": "Pizza recién hecha (10\" con los toppings que quieras), pollo frito y bebidas; disponible solo en horario limitado (Universal oficial). Especial familiar: pizza + entrada + postre + dos bebidas de 20 oz por menos de $12 por persona (Orlando Informer).",
       "tip": "La mejor opción para la noche de llegada (31-dic) o después de un día largo: nadie sale del cuarto.",
       "fuente": "Loews (oficial) + Orlando Informer"
     }
   ],
   "servicios": [
-    {"icon": "🏊", "t": "Piscinas (2) + splash pad", "d": "Dos piscinas resort-style con pool bars, splash pad infantil y camastros. Horario de piscina no publicado: confirmar en recepción."},
+    {"icon": "🏊", "t": "Piscinas (2) + splash pad", "d": "Dos piscinas resort-style con pool bars, splash pad infantil y camastros. Horario de piscina no publicado por el operador."},
     {"icon": "🏋️", "t": "Fitness center", "d": "Gratuito, con equipos de cardio y vestuarios separados de hombres y mujeres (Loews)."},
     {"icon": "🎮", "t": "Game room", "d": "Sala de juegos dentro del hotel (Loews): buena carta para las niñas de 10."},
     {"icon": "🛎️", "t": "Recepción y seguridad 24 h", "d": "Recepción 24 h, oficiales de seguridad 24 h, ATM/cajero, guarda de equipaje y servicio de despertador (Universal + Loews). Check-in 4:00 PM · check-out 11:00 AM · late check-out con cargo."},
     {"icon": "🧺", "t": "Lavandería en el hotel", "d": "Lavadoras y secadoras a monedas y con tarjeta de crédito (Universal oficial: 'credit and coin-operated washer and dryers')."},
     {"icon": "📦", "t": "Correo y paquetes", "d": "Reciben correo durante la estadía; $5 por paquete en Luggage Storage. No aceptan comestibles ni perecederos."},
-    {"icon": "🚗", "t": "Auto y movilidad", "d": "Self-parking $28 + impuesto por noche (no aplica sin auto). Avis en el Vacation Planning Center, 8 AM–5 PM, 407-503-8156. Scooters solo con los 4 proveedores preferidos."},
+    {"icon": "🚗", "t": "Movilidad elegida", "d": "Sin auto: Uber para todos los traslados externos y buses incluidos de Universal para sus parques. Scooters solo con los 4 proveedores preferidos."},
     {"icon": "🛍️", "t": "Universal Studios Store", "d": "Tienda en el lobby: toallas, camisetas, juguetes, artículos de baño y souvenirs (Loews)."},
     {"icon": "🎟️", "t": "Early Park Admission", "d": "Hasta 1 hora antes de la apertura con llave del hotel + boleto válido; atracciones selectas y parque según el calendario de Universal."}
   ],
   "shuttle": {
-    "resumen": "Shuttles gratuitos entre el hotel y el complejo de Universal (CityWalk, USF, IoA, Volcano Bay y Epic Universe). Endless Summer no tiene camino peatonal ni barco a los parques.",
+    "resumen": "Buses incluidos y gratuitos entre Dockside y los parques de Universal (CityWalk, USF, IoA, Volcano Bay y Epic Universe). Para cualquier destino externo se usa Uber.",
     "frecuencia": "≈cada 15 minutos (Orlando Informer). A la hora de cierre de los parques la fila puede ser larga: calcular 20–30 min de espera.",
     "horario": "Desde 1 hora antes de Early Park Admission hasta las 2:00 AM, todos los días (Orlando Informer).",
     "destinos": [
       {"k": "CityWalk · USF · IoA", "v": "Bus continuo hasta el área de llegada junto a los estacionamientos (≈10–15 min de trayecto)."},
       {"k": "Epic Universe", "v": "Bus dedicado desde Dockside, ≈15–25 min."},
-      {"k": "Volcano Bay", "v": "Shuttle directo, sale ≈cada 15 minutos."},
-      {"k": "SeaWorld · Aquatica", "v": "Connector Shuttle programado (1 salida por la mañana y 1 por la tarde): reservar hora en el Vacation Planning Center."}
+      {"k": "Volcano Bay", "v": "bus incluido de Universal directo, sale ≈cada 15 minutos."},
     ],
-    "tip": "Sin auto, el shuttle es la vía principal. La noche de Nochevieja, confirmar en recepción la hora de la última salida.",
-    "fuente": "Loews (oficial: shuttles a USF, IoA, Volcano Bay y CityWalk) + Orlando Informer (frecuencia y horario)"
+    "tip": "Dentro de Universal, el bus incluido es la vía principal. Para Disney, MCO, restaurantes externos, eventos y compras se usan 2 Uber. Horario de referencia publicado: hasta 2:00.",
+    "fuente": "Loews (oficial: buses incluidos de Universal a USF, IoA, Volcano Bay y CityWalk) + Orlando Informer (frecuencia y horario)"
   },
   "wifi": {
     "gratis": "Wi-Fi gratis en habitaciones, áreas públicas, lobby y piscina: hasta 4 dispositivos por habitación cada 24 h (Loews).",
@@ -5236,25 +5252,25 @@ const HOTEL_INFO = {
     ],
     "promos": "No hay promo multi-día publicada de Freestyle: lo que existe es el descuento por volumen (2 vasos a $17.99 c/u) y los días extra a $12.99.",
     "tip": "Para el grupo: 2 vasos ($35.98 + impuesto) permiten llenar de a dos y evitan pagar $4–5 por refresco. Si el día es corto o fresco, no conviene.",
-    "fuente": "Orlando Informer (consulta 27-dic-2026); los precios pueden cambiar: confirmar en la app de Universal"
+    "fuente": "Orlando Informer (consulta 27-dic-2026); precios de referencia fechada, no tarifa garantizada"
   },
   "roomservice": {
     "tipo": "No hay room service de restaurante completo: la opción es pizza/pollo a la habitación.",
     "detalle": "Loews confirma que se puede pedir pizza a la habitación; Orlando Informer detalla pizza recién hecha + pollo frito, con especial familiar (pizza 10\" + entrada + postre + 2 bebidas de 20 oz por menos de $12 por persona).",
-    "horas": "Horario de entrega no publicado: confirmar en el hotel.",
+    "horas": "Horario de entrega no publicado por el operador.",
     "tip": "Perfecto para el 31-dic (llegada) o una noche de lluvia; se pide desde la habitación."
   },
   "tienda": {
     "name": "Universal Studios Store",
     "donde": "Lobby del hotel",
     "que": "Toallas, camisetas, juguetes, artículos de baño y souvenirs (Loews).",
-    "horas": "Horario no publicado: confirmar en el hotel.",
+    "horas": "Horario no publicado por el operador.",
     "tip": "Resolver olvidos (cepillo, protector solar, cargador) sin salir del resort."
   },
   "pendientes": [
-    "Horarios de los outlets y de piscina/gimnasio/game room: la web oficial solo dice \"Download Mobile App\" y Loews remite a recepción → ver la app de Universal Orlando o preguntar al llegar.",
-    "Precio y condiciones del vaso de refrescos del hotel en Pier 8 Market (no publicado).",
-    "Confirmar cuál de los 2 pool bars (Oasis / Wave Maker's) está operativo esos días.",
-    "Hora de la última salida del shuttle la noche de Nochevieja (¿se mantiene 2:00 AM el 31-dic?)."
+    "Horarios diarios de outlets, piscina, gimnasio y game room no publicados en la web del operador; se muestran solo las referencias fechadas disponibles.",
+    "Precio y condiciones del vaso de refrescos del hotel no publicados; no se calcula un ahorro como si estuvieran confirmados.",
+    "La operación de los 2 pool bars (Oasis / Wave Maker's) no está publicada por día; no se promete apertura simultánea.",
+    "El horario de referencia del bus incluido llega hasta 2:00 AM; para EPCOT se usa Uber, no el bus de Universal."
   ]
 };
