@@ -217,6 +217,25 @@ function dayFoodHTML(d){
     + `</ul></div>`;
 }
 
+/* v11.9 · lenguaje visual de recorrido: una paleta por parque y pasos reales,
+   no solo viñetas. Los colores viven en .day-card y se heredan en todas las rutas. */
+function parkRouteTheme(d){
+  const parks = d.parks || [];
+  if(parks.includes("EPCOT")) return "epcot";
+  if(parks.includes("Epic")) return "epic";
+  if(parks.includes("SeaWorld")) return "seaworld";
+  if(parks.some(p=>["USF","IoA","Volcano","CityWalk"].includes(p))) return "universal";
+  if(parks.some(p=>["MK","HS","AK","Springs"].includes(p))) return "disney";
+  return "orlando";
+}
+const stepNo = n => String(n+1).padStart(2,"0");
+function festStopKind(s){
+  const text = (s.zona+" "+s.que).toLowerCase();
+  if(/^variante/i.test(s.hora)) return {cls:"is-choice",label:"SUSTITUYE · NO SUMAR"};
+  if(/cena protegida|cheers|mythos|the palm|blue dragon|grinchmas 10:15|macy's 17:30|snoggletog/.test(text)) return {cls:"is-anchor",label:"ANCLA · NO MOVER"};
+  return {cls:"",label:"SIGUIENTE PARADA"};
+}
+
 function renderItinerario(){
   const altDays = DIAS.filter(d=>{ const r=d.options.findIndex(o=>o.reco); return typeof alts[d.date]==="number" && alts[d.date]!==r && d.options[alts[d.date]]; });
   const chips = `<span class="chip">⚖️ En cada día: compara la opción recomendada con la alternativa y elige tu plan (✅) — se guarda en este navegador</span>`
@@ -243,7 +262,7 @@ function renderItinerario(){
       <div class="option ${o.reco?"reco":""} ${chosen?"chosen":""}">
         <h4>${o.reco?"⭐ RECOMENDADO":""}${chosen?`<span class="chosen-tag">${o.reco?"ACTIVO":"PLAN ELEGIDO"}</span>`:""} · ${esc(o.title)}</h4>
         <p>${esc(o.summary)}</p>
-        <ol>${(o.steps||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+        <ol class="option-steps" aria-label="Pasos del plan">${(o.steps||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
         ${multi?`<div class="opt-actions">
           ${!chosen?`<button class="btn btn-pick" data-pick="${d.date}:${i}">✅ Usar este plan</button>`
                    :(o.reco?"":`<button class="btn btn-pick" data-pick="${d.date}:${recoIdx}">↩ Volver al recomendado</button>`)}
@@ -277,23 +296,28 @@ function renderItinerario(){
         <p class="tip">${esc(d.ocupacion.porQue)}</p>
         <p class="muted small">Modelo histórico orientativo, no aforo ni espera en vivo. Usar la app oficial para decidir colas y cierres del día.</p>
       </div>` : "";
+    const theme = parkRouteTheme(d);
     const fest = (typeof RUTAS_FESTIVAS!=="undefined" && RUTAS_FESTIVAS[d.date]) || null;
-    const festBox = fest ? `<section class="fest-route" aria-label="Ruta festiva por sectores">
-      <div class="fest-head"><h5>${esc(fest.titulo)}</h5><span class="fest-badge">${esc(fest.badge)}</span></div>
-      <p class="fest-rule"><strong>Regla del día:</strong> ${esc(fest.regla)}</p>
-      <ol class="fest-stops">${fest.sectores.map(s=>`<li class="fest-stop"><span class="fest-time">${esc(s.hora)}</span><strong class="fest-zone">${esc(s.zona)}</strong><span class="fest-what">${esc(s.que)}</span></li>`).join("")}</ol>
+    const festBox = fest ? `<section class="fest-route" aria-label="Ruta festiva numerada por sectores">
+      <div class="fest-head"><div class="route-heading"><span class="route-eyebrow">MAPA DE RUTA · ${fest.sectores.length} PARADAS EN ORDEN</span><h5>${esc(fest.titulo)}</h5></div><div class="route-head-tags"><span class="fest-badge">${esc(fest.badge)}</span><span class="route-order" aria-label="Seguir del paso 1 al ${fest.sectores.length}">01 <b>→</b> ${stepNo(fest.sectores.length-1)}</span></div></div>
+      <p class="fest-rule"><span class="fest-rule-star" aria-hidden="true">★</span><span><strong>Regla del día:</strong> ${esc(fest.regla)}</span></p>
+      <ol class="fest-stops" aria-label="Pasos del recorrido">${fest.sectores.map((s,i)=>{
+        const kind = festStopKind(s);
+        return `<li class="fest-stop ${kind.cls}"><span class="fest-number"><span class="sr-only">Paso </span>${stepNo(i)}</span><div class="fest-stop-main"><div class="fest-stop-top"><span class="fest-time">${esc(s.hora)}</span><span class="fest-kind">${kind.label}</span></div><strong class="fest-zone">${esc(s.zona)}</strong><p class="fest-what">${esc(s.que)}</p></div></li>`;
+      }).join("")}</ol>
       <p class="fest-base">🔎 ${esc(fest.base)}</p></section>` : "";
     const stg = d.estrategias ? d.estrategias[strat] : null;
+    const stgSteps = stg ? stg.pasos.slice().sort((a,b)=>a.occ-b.occ) : [];
     const sbox = stg ? `
-      <div class="strat-box">
-        <h5>🧭 ${strat==="garantiza"?"🎯 Atracción mayor garantizada":"📊 Mayor cantidad de atracciones"} <small>· ventanas de MENOR a MAYOR ocupación proyectada</small></h5>
-        <p class="tip">${esc(stg.desc)}</p>
-        <ol class="strat-win">${stg.pasos.slice().sort((a,b)=>a.occ-b.occ).map(w=>`
-          <li><div class="win-top"><span class="win-h">⏱️ ${esc(w.h)}</span><span class="win-occ ${w.occ>=80?"occ-hi":w.occ>=65?"occ-mid":"occ-lo"}">📊 ${w.occ}%</span></div>
-            <ul class="tight">${w.items.map(it=>`<li>${esc(it)}</li>`).join("")}</ul></li>`).join("")}
+      <div class="strat-box" aria-label="Recorrido numerado de atracciones">
+        <div class="strat-head"><div class="route-heading"><span class="route-eyebrow">RECORRIDO OPERATIVO · ${stgSteps.length} ETAPAS</span><h5>${strat==="garantiza"?"🎯 Atracción mayor garantizada":"📊 Mayor cantidad de atracciones"} <small>· de menor a mayor ocupación</small></h5></div><span class="route-order" aria-label="Seguir del paso 1 al ${stgSteps.length}">01 <b>→</b> ${stepNo(stgSteps.length-1)}</span></div>
+        <p class="tip strat-brief">${esc(stg.desc)}</p>
+        <ol class="strat-win" aria-label="Etapas de la estrategia">${stgSteps.map((w,i)=>`
+          <li class="strat-step"><span class="strat-number"><span class="sr-only">Paso </span>${stepNo(i)}</span><div class="strat-step-main"><div class="win-top"><span class="win-h">⏱️ ${esc(w.h)}</span><span class="win-occ ${w.occ>=80?"occ-hi":w.occ>=65?"occ-mid":"occ-lo"}">📊 ${w.occ}% ocupación</span></div>
+            <ul class="strat-actions">${w.items.map(it=>`<li><span class="strat-action-arrow" aria-hidden="true">›</span><span>${esc(it)}</span></li>`).join("")}</ul></div></li>`).join("")}
         </ol>
       </div>` : "";
-    h += `<article class="day-card${d.date===HOY_ISO?" hoy":""}${mobDays&&i>0?" collapsed":""}">
+    h += `<article class="day-card route-${theme}${d.date===HOY_ISO?" hoy":""}${mobDays&&i>0?" collapsed":""}" data-park-theme="${theme}">
       <header class="day-head"><h3>${esc(d.label)}</h3><span class="theme">${esc(d.theme)}</span>${crowdDots(d.crowd)}${d.date===HOY_ISO?`<span class="chip chip-hoy">📍 HOY</span>`:""}<span class="day-chev" aria-hidden="true">▾</span></header>
       <div class="day-grid">${occ}
         <div>${hours?`<h5>🕐 Horarios publicados · consulta 27-dic</h5><table class="mini-table">${hours}</table>`:`<h5>🕐 Sin parque programado</h5><p class="muted small">No aplica horario de parque en el plan vigente.</p>`}</div>
